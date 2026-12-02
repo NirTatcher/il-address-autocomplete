@@ -5,6 +5,7 @@ import {
   type City,
   type Street,
 } from "@il-address/core";
+import { initAnalytics } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { formatBuildDate, formatGovDate } from "../shared/dates";
 import { renderDemoLinks } from "../shared/links";
@@ -264,4 +265,5 @@ function main(): void {
   renderSelection(null, null);
 }
 
+initAnalytics();
 main();

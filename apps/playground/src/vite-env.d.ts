@@ -2,8 +2,9 @@
 
 interface ImportMetaEnv {
   readonly VITE_SITE_ORIGIN?: string;
-  /** Injected at build via transformIndexHtml (Netlify env). */
-  readonly VITE_GOOGLE_SITE_VERIFICATION?: string;
+  readonly VITE_GOATCOUNTER_COUNT_URL?: string;
+  readonly VITE_GOATCOUNTER_SCRIPT?: string;
+  readonly VITE_ANALYTICS_DEV?: string;
 }
 
 interface ImportMeta {

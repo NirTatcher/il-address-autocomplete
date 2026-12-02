@@ -6,6 +6,7 @@ import {
 } from "../shared/changelog-stats";
 import { parseChangelog, renderChangelogBody } from "../shared/changelog";
 import { formatBuildDate, formatGovDate } from "../shared/dates";
+import { initAnalytics, trackDataTab } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { GITHUB_URL, NPM_PACKAGES } from "../shared/links";
 import { absoluteUrl, SITE_NAME, SITE_ORIGIN } from "../shared/site-meta";
@@ -15,6 +16,8 @@ import { buildTopCitiesByStreets } from "../shared/top-cities";
 import { computeDatasetInsights, formatNumber } from "../shared/dataset-insights";
 import { buildGeoAnswers, renderGeoAnswersHtml } from "../shared/geo-answers";
 import "../styles.css";
+
+initAnalytics();
 
 function renderSourcesTable(manifest: ReturnType<typeof getDataManifest>): string {
   const rows = [
@@ -339,7 +342,11 @@ openCityStreetsExport = exportApi.openCityStreets;
 const browse = mountBrowsePanel(app.querySelector("#panel-browse")!, toolCtx);
 
 app.querySelectorAll<HTMLButtonElement>("[data-goto-panel]").forEach((btn) => {
-  btn.addEventListener("click", () => toolCtx.onNavigate(btn.dataset.gotoPanel as DataPanel));
+  btn.addEventListener("click", () => {
+    const panel = btn.dataset.gotoPanel as DataPanel;
+    toolCtx.onNavigate(panel);
+    trackDataTab(panel);
+  });
 });
 
 app.querySelectorAll<HTMLButtonElement>(".btn-explore-city").forEach((btn) => {
