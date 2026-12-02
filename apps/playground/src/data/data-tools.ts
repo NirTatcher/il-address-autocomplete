@@ -6,6 +6,13 @@ import {
   type DataManifest,
   type Street,
 } from "@il-address/core";
+import {
+  trackBrowseCity,
+  trackBrowseRegion,
+  trackDataTab,
+  trackExportAction,
+  trackExportBrowseJump,
+} from "../shared/analytics";
 import { copyToClipboard, downloadText } from "../shared/export";
 import {
   buildDatasetExport,
@@ -66,7 +73,11 @@ export function mountDataTabs(root: HTMLElement): void {
   };
 
   tabs.forEach((tab) => {
-    tab.addEventListener("click", () => activate(tab.dataset.dataTab as DataPanel));
+    tab.addEventListener("click", () => {
+      const id = tab.dataset.dataTab as DataPanel;
+      activate(id);
+      trackDataTab(id);
+    });
   });
 
   const fromHash = location.hash.replace("#", "");
@@ -172,6 +183,7 @@ export function mountBrowsePanel(panel: HTMLElement, ctx: ToolContext): {
     status.textContent = "טוען רשימת רחובות…";
     list.innerHTML = "";
     allStreets = await loadStreets(city.code);
+    trackBrowseCity(city.code);
     syncExportButton();
     if (!allStreets.length) {
       status.textContent = `${city.nameHe}: אין רחובות במאגר.`;
@@ -209,6 +221,7 @@ export function mountBrowsePanel(panel: HTMLElement, ctx: ToolContext): {
   });
 
   regionSelect.addEventListener("change", () => {
+    trackBrowseRegion(regionSelect.value);
     const city = picker.getCity();
     if (city && getBrowseRegion() && city.regionName !== getBrowseRegion()) {
       resetForNoCity();
@@ -218,7 +231,10 @@ export function mountBrowsePanel(panel: HTMLElement, ctx: ToolContext): {
   });
 
   exportStreetsBtn?.addEventListener("click", () => {
-    if (currentCity && ctx.onExportStreets) ctx.onExportStreets(currentCity);
+    if (currentCity && ctx.onExportStreets) {
+      trackExportBrowseJump();
+      ctx.onExportStreets(currentCity);
+    }
   });
 
   filterInput.addEventListener("input", () => {
@@ -432,6 +448,7 @@ export function mountExportPanel(
     if (!lastBuilt?.text) return;
     const ok = await copyToClipboard(lastBuilt.text);
     if (ok) {
+      trackExportAction("copy", getScope(), getFormat());
       copyBtn.textContent = "הועתק!";
       window.setTimeout(() => {
         copyBtn.textContent = "העתק הכל";
@@ -441,6 +458,7 @@ export function mountExportPanel(
 
   dlBtn.addEventListener("click", () => {
     if (!lastBuilt) return;
+    trackExportAction("download", getScope(), getFormat());
     downloadText(lastBuilt.filename, lastBuilt.text, lastBuilt.mime);
   });
 

@@ -2,6 +2,7 @@ import changelogRaw from "@il-address/data/CHANGELOG.md?raw";
 import { getCities, getDataManifest } from "@il-address/core";
 import { parseChangelog, renderChangelogBody } from "../shared/changelog";
 import { formatBuildDate } from "../shared/dates";
+import { initAnalytics, trackEvent } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { copyToClipboard } from "../shared/export";
 import { GITHUB_URL, NPM_PACKAGES } from "../shared/links";
@@ -11,6 +12,8 @@ import {
   renderSyncStatsHtml,
 } from "../shared/changelog-stats";
 import "../styles.css";
+
+initAnalytics();
 
 const manifest = getDataManifest();
 const cities = getCities();
@@ -118,6 +121,7 @@ for (const button of app.querySelectorAll<HTMLButtonElement>(".btn-copy-entry"))
     const text = `## ${entry.date}\n\n${entry.body}`;
     const ok = await copyToClipboard(text);
     if (ok) {
+      trackEvent(`event/changes/copy/${entry.date}`, "changelog copy");
       const prev = button.textContent;
       button.textContent = "הועתק!";
       window.setTimeout(() => {

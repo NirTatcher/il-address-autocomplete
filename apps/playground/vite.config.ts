@@ -11,22 +11,6 @@ const reactSrc = path.resolve(__dirname, "../../packages/react/src/index.ts");
 const manifestPath = path.resolve(__dirname, "../../packages/data/manifest.json");
 const SITE_ORIGIN = process.env.VITE_SITE_ORIGIN ?? "https://il-address.netlify.app";
 
-function googleSiteVerificationPlugin(): Plugin {
-  const token = process.env.VITE_GOOGLE_SITE_VERIFICATION?.trim();
-  return {
-    name: "google-site-verification",
-    transformIndexHtml(html) {
-      if (!token) return html;
-      if (html.includes("google-site-verification")) return html;
-      const escaped = token.replace(/"/g, "&quot;");
-      return html.replace(
-        "</head>",
-        `    <meta name="google-site-verification" content="${escaped}" />\n  </head>`,
-      );
-    },
-  };
-}
-
 function sitemapLastmodPlugin(): Plugin {
   return {
     name: "sitemap-lastmod",
@@ -58,7 +42,7 @@ ${paths
 }
 
 export default defineConfig({
-  plugins: [react(), googleSiteVerificationPlugin(), sitemapLastmodPlugin()],
+  plugins: [react(), sitemapLastmodPlugin()],
   server: {
     port: 5173,
     fs: {
