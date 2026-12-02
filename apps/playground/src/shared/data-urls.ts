@@ -13,3 +13,8 @@ export function dataBrowseUrl(cityCode?: number): string {
 export function streetPageUrl(nameHe: string): string {
   return `/street.html?street=${encodeURIComponent(nameHe)}`;
 }
+
+/** Region detail page — pass logical Hebrew region name (e.g. after displayHebrew). */
+export function regionPageUrl(regionName: string): string {
+  return `/regions.html?region=${encodeURIComponent(regionName)}`;
+}

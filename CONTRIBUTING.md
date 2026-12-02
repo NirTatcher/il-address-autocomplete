@@ -53,7 +53,20 @@ Create the hook under Netlify → Site configuration → Build & deploy → Buil
 
 **Live site:** [https://il-address.netlify.app](https://il-address.netlify.app) (canonical). If the old `il-address-autocomplete.netlify.app` hostname remains attached to the same Netlify site, configure it to **redirect to the primary domain** in Domain management.
 
-**GoatCounter (optional):** set `VITE_GOATCOUNTER_COUNT_URL` (e.g. `https://il-address.goatcounter.com/count`). The client loads `count.js` at runtime — no script in HTML. Optional: `VITE_GOATCOUNTER_SCRIPT` (default `https://gc.zgo.at/count.js`), `VITE_ANALYTICS_DEV=true` to send hits from `pnpm dev`.
+**GoatCounter (optional):** set `VITE_GOATCOUNTER_COUNT_URL` (e.g. `https://il-address.goatcounter.com/count`). The client loads `count.js` at runtime — no script in HTML. Optional: `VITE_GOATCOUNTER_SCRIPT` (default `https://gc.zgo.at/count.js`), `VITE_ANALYTICS_DEV=true` to send hits from `pnpm dev`. Implementations live in `apps/playground/src/shared/analytics.ts`.
+
+Custom **events** (path prefix `event/`, `event: true` in GoatCounter):
+
+| Area | Path pattern | Trigger |
+|------|----------------|---------|
+| Export | `event/export/{download\|copy}/{scope}/{format}` | Export page bulk actions |
+| City | `event/city/{code}/streets-{download\|copy}` | City page street list CSV |
+| Street | `event/street/{name}/localities-csv` | Street hub localities CSV |
+| Street | `event/street/jump-search` | Street hub jump-to-name search |
+| Changelog | `event/changes/copy/{YYYY-MM-DD}` | Copy full markdown entry |
+| Demo | `event/demo/{react\|vanilla}/address/{cityCode}/{streetCode}` | Picked city + street in demo |
+
+Page views use the real URL (pathname, query, hash), not under `event/`.
 
 **Explore stats JSON:** after data changes, `pnpm --filter @il-address/data stats:streets` rebuilds `generated/street-name-index.json` and `region-stats.json` (also written on full `data:build`).
 

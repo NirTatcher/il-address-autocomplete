@@ -1,6 +1,9 @@
+import changelogRaw from "@il-address/data/CHANGELOG.md?raw";
 import regionStats from "@il-address/data/region-stats.json";
 import { getCities, getDataManifest, loadStreets, type Street } from "@il-address/core";
-import { initAnalytics } from "../shared/analytics";
+import { parseChangelog } from "../shared/changelog";
+import { findLatestCityChangelogHit } from "../shared/changelog-city";
+import { initAnalytics, trackCityStreetsFile } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
 import { formatNumber } from "../shared/dataset-insights";
@@ -8,8 +11,11 @@ import { copyToClipboard, downloadText } from "../shared/export";
 import { renderBreadcrumb } from "../shared/breadcrumb";
 import { renderCityInsightChips } from "../shared/insight-chips";
 import { mountTableListControls } from "../shared/paginated-table";
+import { focusDataPageContent } from "../shared/page-focus";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN } from "../shared/page-seo";
+import { streetPageUrl } from "../shared/data-urls";
 import { absoluteUrl, DATA_OVERVIEW_PATH } from "../shared/site-meta";
+import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
 import "../styles.css";
 
 initAnalytics();
@@ -36,7 +42,8 @@ function computeStreetInsights(streets: Street[]) {
 }
 
 function regionStreetLeader(regionName: string) {
-  const region = regionStats.regions.find((r) => r.regionName === regionName);
+  const normalized = displayHebrew(regionName);
+  const region = regionStats.regions.find((r) => displayHebrew(r.regionName) === normalized);
   return region?.topStreetNames[0] ?? null;
 }
 
@@ -62,8 +69,8 @@ function renderStreetsTable(streets: Street[]): string {
               .join(" ")}${s.aliases.length > 3 ? ` <span class="hint">+${s.aliases.length - 3}</span>` : ""}`
           : "—";
       return `<tr>
-        <td><bdi class="hebrew-label" dir="auto">${s.nameHe}</bdi></td>
-        <td dir="ltr">${s.code}</td>
+        <td class="data-table__hebrew"><a href="${streetPageUrl(s.nameHe)}" title="שם הרחוב בכל הארץ">${hebrewLabelHtml(s.nameHe)}</a></td>
+        <td class="data-table__code-col" dir="ltr">${s.code}</td>
         <td>${aliases}</td>
       </tr>`;
     })
@@ -103,6 +110,9 @@ async function main() {
   const streets = streetCount > 0 ? await loadStreets(city.code) : [];
   const streetInsights = computeStreetInsights(streets);
   const regionLeader = regionStreetLeader(city.regionName);
+  const changelogEntries = parseChangelog(changelogRaw);
+  const latestChangelogDate = changelogEntries[0]?.date;
+  const lastChangelogHit = findLatestCityChangelogHit(city.code, changelogEntries);
 
   const chips = renderCityInsightChips({
     streetCount,
@@ -111,21 +121,23 @@ async function main() {
     maxAliasStreet: streetInsights.maxAlias,
     regionName: city.regionName,
     regionStreetLeader: regionLeader,
+    lastChangelogHit,
+    latestChangelogDate,
   });
 
   const canonicalPath = `/city.html?code=${city.code}`;
   const description = `רשימת ${formatNumber(streetCount)} רחובות רשומים ב${city.nameHe} (קוד ${city.code}), מחוז ${city.regionName} — נתוני data.gov.il.`;
 
-  app.innerHTML = `${renderDemoNav("catalog")}
+  app.innerHTML = `${renderDemoNav("catalog", { compact: true })}
   <article class="page-stack">
     ${renderBreadcrumb([
       { href: DATA_OVERVIEW_PATH, label: "מאגר" },
       { href: "/catalog.html", label: "יישובים" },
-      { label: city.nameHe },
+      { label: displayHebrew(city.nameHe) },
     ])}
     <section class="card">
-      <h1>${city.nameHe}</h1>
-      <p class="insight-lead">קוד ישוב ${city.code} · מחוז <a href="/regions.html?region=${encodeURIComponent(city.regionName)}">${city.regionName}</a> (קוד ${city.regionCode})</p>
+      <h1>${hebrewLabelHtml(city.nameHe)}</h1>
+      <p class="insight-lead">קוד ישוב ${city.code} · מחוז <a href="/regions.html?region=${encodeURIComponent(displayHebrew(city.regionName))}">${hebrewLabelHtml(city.regionName)}</a> (קוד ${city.regionCode})</p>
       ${chips}
       <div class="action-bar">
         ${streets.length > 0 ? `<button type="button" class="btn btn--primary" id="city-streets-download">הורד רשימת רחובות (CSV)</button>
@@ -173,9 +185,11 @@ async function main() {
   if (streets.length > 0) {
     const csv = streetsCsv(streets);
     app.querySelector<HTMLButtonElement>("#city-streets-copy")?.addEventListener("click", async () => {
-      await copyToClipboard(csv);
+      const ok = await copyToClipboard(csv);
+      if (ok) trackCityStreetsFile(city.code, "copy");
     });
     app.querySelector<HTMLButtonElement>("#city-streets-download")?.addEventListener("click", () => {
+      trackCityStreetsFile(city.code, "download");
       downloadText(`streets-${city.code}.csv`, csv, "text/csv;charset=utf-8");
     });
 
@@ -199,7 +213,11 @@ async function main() {
       requestAnimationFrame(() => {
         document.getElementById("city-streets")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
+    } else {
+      focusDataPageContent(app);
     }
+  } else {
+    focusDataPageContent(app);
   }
 }
 

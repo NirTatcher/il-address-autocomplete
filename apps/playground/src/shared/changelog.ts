@@ -33,56 +33,10 @@ export function parseChangelog(markdown: string): ChangelogEntry[] {
   return entries;
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
 import { localizeChangelogBody } from "./changelog-he";
+import { renderChangelogBodyRich } from "./changelog-render";
 
-/** Minimal markdown for automated changelog bullets (no full MD parser). */
+/** Rich Hebrew layout for automated changelog entries (KPIs + delta tables). */
 export function renderChangelogBody(body: string): string {
-  body = localizeChangelogBody(body);
-  const parts: string[] = [];
-  let inList = false;
-
-  const closeList = () => {
-    if (inList) {
-      parts.push("</ul>");
-      inList = false;
-    }
-  };
-
-  for (const line of body.split("\n")) {
-    const trimmed = line.trim();
-    if (!trimmed) {
-      closeList();
-      continue;
-    }
-    if (trimmed.startsWith("### ")) {
-      closeList();
-      parts.push(`<h3>${escapeHtml(trimmed.slice(4))}</h3>`);
-      continue;
-    }
-    if (trimmed.startsWith("- ")) {
-      if (!inList) {
-        parts.push("<ul>");
-        inList = true;
-      }
-      parts.push(`<li>${escapeHtml(trimmed.slice(2))}</li>`);
-      continue;
-    }
-    if (trimmed.startsWith("_") && trimmed.endsWith("_")) {
-      closeList();
-      parts.push(`<p class="changelog-note"><em>${escapeHtml(trimmed.slice(1, -1))}</em></p>`);
-      continue;
-    }
-    closeList();
-    parts.push(`<p>${escapeHtml(trimmed)}</p>`);
-  }
-  closeList();
-  return parts.join("\n");
+  return renderChangelogBodyRich(localizeChangelogBody(body));
 }

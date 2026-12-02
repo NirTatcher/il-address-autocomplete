@@ -4,6 +4,7 @@ import type { City, Street } from "@il-address/core";
 import { DemoNav } from "./DemoNav";
 import { SiteFooter } from "./SiteFooter";
 import { DemoLinks } from "./DemoLinks";
+import { trackDemoAddressComplete } from "./shared/analytics";
 import { formatBuildDate, formatGovDate } from "./shared/dates";
 
 function SuggestionList<T extends City | Street>({
@@ -49,7 +50,9 @@ export function App() {
   const manifest = getDataManifest();
   const address = useAddressAutocomplete({
     onAddressChange: ({ city, street }) => {
-      console.log("Address changed:", { city, street });
+      if (city && street) {
+        trackDemoAddressComplete("react", city.code, street.code);
+      }
     },
   });
 

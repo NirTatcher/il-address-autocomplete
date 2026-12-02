@@ -1,3 +1,4 @@
+import { normalizeHebrew } from "@il-address/core";
 import indexUrl from "@il-address/data/street-name-index.json?url";
 
 export interface StreetNameIndexEntry {
@@ -42,10 +43,12 @@ export function searchStreetNames(
 ): StreetNameIndexEntry[] {
   const q = query.trim();
   if (!q) return index.entries.slice(0, limit);
-  const normalized = q.toLowerCase();
+  const nq = normalizeHebrew(q);
   const matches: StreetNameIndexEntry[] = [];
   for (const entry of index.entries) {
-    if (entry.nameHe.includes(q) || entry.nameHe.toLowerCase().includes(normalized)) {
+    const raw = entry.nameHe.includes(q);
+    const norm = nq && normalizeHebrew(entry.nameHe).includes(nq);
+    if (raw || norm) {
       matches.push(entry);
       if (matches.length >= limit) break;
     }

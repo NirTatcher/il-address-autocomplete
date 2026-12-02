@@ -7,6 +7,7 @@ import {
 import { parseChangelog, renderChangelogBody } from "../shared/changelog";
 import { formatBuildDate, formatGovDate } from "../shared/dates";
 import { initAnalytics } from "../shared/analytics";
+import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
 import { GITHUB_URL } from "../shared/links";
@@ -55,7 +56,7 @@ function renderRegionTable(insights: ReturnType<typeof computeDatasetInsights>):
   return insights.regionsByStreets
     .map(
       (row) => `<tr>
-        <td><a href="/regions.html?region=${encodeURIComponent(row.regionName)}">${row.regionName}</a></td>
+        <td><a href="/regions.html?region=${encodeURIComponent(displayHebrew(row.regionName))}">${hebrewLabelHtml(row.regionName)}</a></td>
         <td dir="ltr">${row.regionCode}</td>
         <td>${formatNumber(row.cityCount)}</td>
         <td>${formatNumber(row.streetCount)}</td>

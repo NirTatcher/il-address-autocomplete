@@ -1,10 +1,13 @@
 import { getCities, getDataManifest } from "@il-address/core";
-import { initAnalytics } from "../shared/analytics";
+import { initAnalytics, trackStreetJumpSearch, trackStreetLocalitiesCsv } from "../shared/analytics";
 import { renderBreadcrumb } from "../shared/breadcrumb";
 import { renderDemoNav } from "../shared/demo-nav";
+import { focusDataPageContent } from "../shared/page-focus";
 import { renderSiteFooter } from "../shared/site-footer";
 import { formatNumber } from "../shared/dataset-insights";
-import { streetPageUrl } from "../shared/data-urls";
+import { cityPageUrl, regionPageUrl, streetPageUrl } from "../shared/data-urls";
+import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
+import { mountTableListControls } from "../shared/paginated-table";
 import { downloadText } from "../shared/export";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN } from "../shared/page-seo";
 import {
@@ -14,6 +17,7 @@ import {
   type StreetNameIndexEntry,
   type StreetNameIndexFile,
 } from "../shared/street-name-index";
+import { mountStreetNamePicker } from "../shared/street-name-picker";
 import {
   buildTopStreetNamesJsonLd,
   mountStreetNameRankings,
@@ -72,21 +76,25 @@ function renderLandingShell(): string {
     ])}
     <section class="card card--streets-hub">
       <h1>שם רחוב</h1>
-      <p class="section-lead">כמה יישובים משתמשים באותו שם רחוב רשמי? התפלגות לפי מחוז — ללא כפילויות בתוך אותו ישוב.</p>
+      <p class="section-lead">כמה יישובים משתמשים באותו שם רחוב רשמי? פירוט לפי מחוז ורשימת יישובים — ללא כפילויות בתוך אותו ישוב.</p>
       <form class="street-jump" id="street-search-form">
-        <p class="street-jump__title">קפיצה לשם מדויק</p>
+        <p class="street-jump__title">חיפוש שם במאגר</p>
         <div class="street-jump__row">
-          <input
-            type="search"
-            name="street"
-            id="street-search-input"
-            class="input input--search street-jump__input"
-            placeholder="לדוגמה: הרצל, הזית…"
-            autocomplete="off"
-            aria-label="שם רחוב"
-          />
-          <button type="submit" class="btn btn--primary street-jump__submit">לעמוד השם</button>
+          <div class="street-jump__combo">
+            <input
+              type="search"
+              name="street"
+              id="street-search-input"
+              class="input input--search input--rtl street-jump__input"
+              placeholder="הקלידו שם רחוב — רק שמות מהמאגר"
+              autocomplete="off"
+              aria-label="שם רחוב"
+            />
+            <ul id="street-search-suggestions" class="suggestions hidden" role="listbox" aria-label="הצעות שמות רחוב"></ul>
+          </div>
+          <button type="submit" class="btn btn--primary street-jump__submit" id="street-search-submit">לעמוד השם</button>
         </div>
+        <p class="hint street-jump__hint hidden" id="street-jump-hint" role="status"></p>
       </form>
     </section>
     <div class="street-rankings-placeholder card" id="street-rankings-loading" role="status">
@@ -104,7 +112,23 @@ function mountLanding(index: StreetNameIndexFile): void {
 
   stack.insertAdjacentHTML("beforeend", renderStreetRankingsSection(index));
   mountStreetNameRankings(stack, index);
-  wireLanding();
+  wireLanding(index);
+}
+
+function renderLocalityRows(entry: StreetNameIndexEntry): string {
+  return [...entry.cityCodes]
+    .map((code) => cityByCode.get(code))
+    .filter((city): city is NonNullable<typeof city> => Boolean(city))
+    .sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"))
+    .map((city) => {
+      const region = displayHebrew(city.regionName);
+      return `<tr>
+        <td class="data-table__hebrew"><a href="${cityPageUrl(city.code)}">${hebrewLabelHtml(city.nameHe)}</a></td>
+        <td class="data-table__code-col" dir="ltr">${city.code}</td>
+        <td class="data-table__hebrew"><a href="${regionPageUrl(region)}">${hebrewLabelHtml(city.regionName)}</a></td>
+      </tr>`;
+    })
+    .join("\n");
 }
 
 function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexFile): string {
@@ -115,11 +139,13 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
     : "0";
 
   const sortedRegions = [...entry.regions].sort((a, b) => b[1] - a[1]);
+  const topRegion = sortedRegions[0];
   const regionRows = sortedRegions
     .map(([name, count]) => {
       const pct = entry.localityCount ? Math.round((count / entry.localityCount) * 100) : 0;
+      const region = displayHebrew(name);
       return `<tr>
-        <td><a href="/regions.html?region=${encodeURIComponent(name)}">${name}</a></td>
+        <td><a href="${regionPageUrl(region)}">${hebrewLabelHtml(name)}</a></td>
         <td>${formatNumber(count)}</td>
         <td>${pct}%</td>
       </tr>`;
@@ -134,7 +160,7 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
         ? "זהו השם הנפוץ ביותר במאגר (לפי מספר יישובים)."
         : "";
 
-  return `${renderDemoNav("streets")}
+  return `${renderDemoNav("streets", { compact: true })}
   <article class="page-stack">
     ${renderBreadcrumb([
       { href: DATA_OVERVIEW_PATH, label: "מאגר" },
@@ -143,17 +169,18 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
     ])}
     <section class="card">
       <h1>רחוב «${nameSafe}»</h1>
-      <p class="insight-lead">שם רשמי שמופיע ב־<strong>${formatNumber(entry.localityCount)}</strong> יישובים — כ־${sharePct}% מכל הישובים שיש להם רחובות במאגר.</p>
+      <p class="insight-lead">שם רשמי שמופיע ב־<strong>${formatNumber(entry.localityCount)}</strong> יישובים (פעם אחת לכל יישוב במניין) — כ־${sharePct}% מכל הישובים שיש להם רחובות במאגר.</p>
       <ul class="insight-chips" role="list">
         ${
           rank
             ? `<li><span class="insight-chips__label">דירוג ארצי</span> <span class="insight-chips__meta">#${rank}</span></li>`
             : ""
         }
+        <li><span class="insight-chips__label">יישובים עם השם</span> <a class="insight-chips__meta insight-chips__jump" href="#street-localities">${formatNumber(entry.localityCount)}</a></li>
         <li><span class="insight-chips__label">מחוזות עם השם</span> <span class="insight-chips__meta">${formatNumber(sortedRegions.length)}</span></li>
         ${
-          sortedRegions[0]
-            ? `<li><span class="insight-chips__label">הכי חזק ב</span> <a href="/regions.html?region=${encodeURIComponent(sortedRegions[0][0])}">${sortedRegions[0][0]}</a> <span class="insight-chips__meta">(${formatNumber(sortedRegions[0][1])})</span></li>`
+          topRegion
+            ? `<li><span class="insight-chips__label">הכי נפוץ במחוז</span> <a href="${regionPageUrl(displayHebrew(topRegion[0]))}">${hebrewLabelHtml(topRegion[0])}</a> <span class="insight-chips__meta">(${formatNumber(topRegion[1])} יישובים)</span></li>`
             : ""
         }
       </ul>
@@ -162,7 +189,7 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
 
     <section class="card">
       <h2>התפלגות לפי מחוז</h2>
-      <p class="section-lead">כמה יישובים במחוז נושאים את השם «${nameSafe}», ואחוז מתוך סך היישובים עם השם בארץ.</p>
+      <p class="section-lead">כמה <em>יישובים</em> במחוז (לא מספר רחובות באותו יישוב) נושאים את השם «${nameSafe}», ואחוז מתוך סך היישובים עם השם בארץ.</p>
       <div class="table-wrap table-wrap--compact">
         <table class="data-table">
           <thead><tr><th>מחוז</th><th>יישובים</th><th>מסך השם בארץ</th></tr></thead>
@@ -171,9 +198,31 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
       </div>
     </section>
 
+    <section class="card" id="street-localities">
+      <h2 class="street-localities__title">יישובים עם רחוב בשם ${hebrewLabelHtml(entry.nameHe)}</h2>
+      <p class="section-lead">כל היישובים במאגר שבהם רשום שם רחוב זה (פעם אחת ליישוב במניין; פירוט מלא בעמוד היישוב).</p>
+      <div class="table-toolbar">
+        <label class="field field--grow street-localities__search">
+          <span class="label">חיפוש בטבלה</span>
+          <input type="search" id="street-localities-search" class="input input--search input--rtl" placeholder="שם יישוב, קוד או מחוז…" autocomplete="off" />
+        </label>
+      </div>
+      <div class="table-wrap table-wrap--compact">
+        <table class="data-table data-table--localities" id="street-localities-table">
+          <thead><tr><th scope="col">יישוב</th><th scope="col" class="data-table__code-col">קוד</th><th scope="col">מחוז</th></tr></thead>
+          <tbody>${renderLocalityRows(entry)}</tbody>
+        </table>
+      </div>
+      <p class="hint" id="street-localities-status"></p>
+      <div class="btn-row catalog-pager">
+        <button type="button" class="btn" id="street-localities-prev">הקודם</button>
+        <button type="button" class="btn" id="street-localities-next">הבא</button>
+      </div>
+    </section>
+
     <section class="card card--export-aside">
-      <h2>רשימת יישובים (קבצים)</h2>
-      <p class="section-lead">רשימת כל היישובים עם שם רחוב זה — בקובץ CSV (קוד ישוב, שם, מחוז). לעיון ברחובות בישוב בודד עברו לעמוד היישוב מהקובץ או מ<a href="/catalog.html">טבלת היישובים</a>.</p>
+      <h2>ייצוא רשימת יישובים</h2>
+      <p class="section-lead">הורדת CSV (קוד ישוב, שם, מחוז) לכל ${formatNumber(entry.localityCount)} היישובים מהטבלה למעלה.</p>
       <div class="action-bar action-bar--single">
         <button type="button" class="btn btn--primary" id="street-cities-download">הורד CSV — ${formatNumber(entry.localityCount)} יישובים</button>
       </div>
@@ -183,20 +232,74 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
   ${renderSiteFooter()}`;
 }
 
-function wireLanding(): void {
-  app.querySelector<HTMLFormElement>("#street-search-form")?.addEventListener("submit", (e) => {
+function wireLanding(index: StreetNameIndexFile): void {
+  const input = app.querySelector<HTMLInputElement>("#street-search-input");
+  const list = app.querySelector<HTMLUListElement>("#street-search-suggestions");
+  const hint = app.querySelector<HTMLElement>("#street-jump-hint");
+  const form = app.querySelector<HTMLFormElement>("#street-search-form");
+  if (!input || !list || !form) return;
+
+  const picker = mountStreetNamePicker({
+    input,
+    list,
+    index,
+    onSelect: (entry) => {
+      if (hint) {
+        hint.classList.add("hidden");
+        hint.textContent = "";
+      }
+      if (entry) {
+        trackStreetJumpSearch();
+        location.href = streetPageUrl(entry.nameHe);
+      }
+    },
+  });
+
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const q = app.querySelector<HTMLInputElement>("#street-search-input")?.value.trim();
+    const q = input.value.trim();
     if (!q) return;
-    location.href = streetPageUrl(q);
+
+    const picked = picker.getSelected();
+    const entry = picked ?? findStreetNameExact(index, q);
+    if (entry) {
+      trackStreetJumpSearch();
+      location.href = streetPageUrl(entry.nameHe);
+      return;
+    }
+
+    picker.refreshSuggestions();
+    if (hint) {
+      hint.textContent =
+        "לא נמצא שם רשום במאגר. בחרו שורה מהרשימה (עם מספר היישובים) או התאימו את החיפוש.";
+      hint.classList.remove("hidden");
+    }
+    input.focus();
   });
 }
 
 function wireDetail(entry: StreetNameIndexEntry): void {
   const csv = localitiesCsv(entry);
   app.querySelector<HTMLButtonElement>("#street-cities-download")?.addEventListener("click", () => {
+    trackStreetLocalitiesCsv(entry.nameHe);
     downloadText(`street-${entry.nameHe}-localities.csv`, csv, "text/csv;charset=utf-8");
   });
+
+  const table = app.querySelector<HTMLTableElement>("#street-localities-table");
+  const prev = app.querySelector<HTMLButtonElement>("#street-localities-prev");
+  const next = app.querySelector<HTMLButtonElement>("#street-localities-next");
+  const status = app.querySelector<HTMLElement>("#street-localities-status");
+  const search = app.querySelector<HTMLInputElement>("#street-localities-search");
+  if (table && prev && next) {
+    mountTableListControls({
+      table,
+      pageSize: 50,
+      searchInput: search ?? undefined,
+      prevBtn: prev,
+      nextBtn: next,
+      statusEl: status ?? undefined,
+    });
+  }
 }
 
 function landingJsonLd(index: StreetNameIndexFile): object[] {
@@ -269,7 +372,12 @@ async function main() {
         loading.innerHTML =
           '<p class="street-rankings-placeholder__text">לא ניתן לטעון את דירוג שמות הרחוב.</p>';
       }
-      wireLanding();
+      try {
+        const index = await loadStreetNameIndex();
+        wireLanding(index);
+      } catch {
+        /* index unavailable */
+      }
     }
     return;
   }
@@ -283,7 +391,7 @@ async function main() {
     const entry = findStreetNameExact(index, streetQuery);
     if (!entry) {
       const suggestions = searchStreetNames(index, streetQuery, 12);
-      app.innerHTML = `${renderDemoNav("streets")}
+      app.innerHTML = `${renderDemoNav("streets", { compact: true })}
       <article class="page-stack">
         ${renderBreadcrumb([
           { href: DATA_OVERVIEW_PATH, label: "מאגר" },
@@ -303,14 +411,16 @@ async function main() {
         </section>
       </article>
       ${renderSiteFooter()}`;
+      focusDataPageContent(app);
       return;
     }
 
     app.innerHTML = renderStreetDetail(entry, index);
     wireDetail(entry);
+    focusDataPageContent(app);
 
     const canonicalPath = `/street.html?street=${encodeURIComponent(entry.nameHe)}`;
-    const description = `שם הרחוב «${entry.nameHe}» מופיע ב־${entry.localityCount} יישובים בישראל — התפלגות לפי מחוז, נתוני data.gov.il.`;
+    const description = `שם הרחוב «${entry.nameHe}» מופיע ב־${entry.localityCount} יישובים בישראל — לפי מחוז ורשימת יישובים, נתוני data.gov.il.`;
 
     setPageSeo({
       title: `רחוב ${entry.nameHe} — ${entry.localityCount} יישובים | ${SITE_NAME}`,

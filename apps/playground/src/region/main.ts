@@ -9,6 +9,12 @@ import { renderRegionInsightChips } from "../shared/insight-chips";
 import { mountTableListControls } from "../shared/paginated-table";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN } from "../shared/page-seo";
 import { absoluteUrl, DATA_OVERVIEW_PATH } from "../shared/site-meta";
+import { focusDataPageContent } from "../shared/page-focus";
+import {
+  displayHebrew,
+  hebrewLabelHtml,
+  regionQueryMatches,
+} from "../shared/hebrew-display";
 import "../styles.css";
 
 initAnalytics();
@@ -22,14 +28,14 @@ const regionQuery = params.get("region")?.trim() ?? "";
 const app = document.querySelector<HTMLElement>("#app")!;
 
 function regionUrl(name: string): string {
-  return `/regions.html?region=${encodeURIComponent(name)}`;
+  return `/regions.html?region=${encodeURIComponent(displayHebrew(name))}`;
 }
 
 function renderRegionList(regions: RegionEntry[]): string {
   const rows = regions
     .map(
       (r) => `<tr>
-        <td><a href="${regionUrl(r.regionName)}">${r.regionName}</a></td>
+        <td><a href="${regionUrl(r.regionName)}">${hebrewLabelHtml(r.regionName)}</a></td>
         <td dir="ltr">${r.regionCode}</td>
         <td>${formatNumber(r.cityCount)}</td>
         <td>${formatNumber(r.citiesWithStreets)}</td>
@@ -68,7 +74,7 @@ function renderRegionDetail(region: RegionEntry): string {
     .sort((a, b) => b.streetCount - a.streetCount || a.nameHe.localeCompare(b.nameHe, "he"))
     .map(
       (c) => `<tr>
-        <td><a href="/city.html?code=${c.code}">${c.nameHe}</a></td>
+        <td><a href="/city.html?code=${c.code}">${hebrewLabelHtml(c.nameHe)}</a></td>
         <td dir="ltr">${c.code}</td>
         <td>${formatNumber(c.streetCount)}</td>
         <td><a class="btn btn--small" href="${cityPageUrl(c.code, { focusStreets: true })}">רחובות</a></td>
@@ -81,10 +87,10 @@ function renderRegionDetail(region: RegionEntry): string {
   return `${renderBreadcrumb([
     { href: DATA_OVERVIEW_PATH, label: "מאגר" },
     { href: "/regions.html", label: "מחוזות" },
-    { label: region.regionName },
+    { label: displayHebrew(region.regionName) },
   ])}
   <section class="card">
-    <h1>מחוז ${region.regionName}</h1>
+    <h1>מחוז ${hebrewLabelHtml(region.regionName)}</h1>
     <p class="insight-lead">${formatNumber(region.cityCount)} יישובים · ${formatNumber(region.citiesWithStreets)} עם רחובות · ${formatNumber(region.streetCount)} רחובות במאגר.</p>
     ${chips}
   </section>
@@ -111,26 +117,28 @@ function renderRegionDetail(region: RegionEntry): string {
 }
 
 const selected =
-  regionQuery && regionStats.regions.find((r) => r.regionName === regionQuery);
+  regionQuery &&
+  regionStats.regions.find((r) => regionQueryMatches(r.regionName, regionQuery));
 
-app.innerHTML = `${renderDemoNav("regions")}
+app.innerHTML = `${renderDemoNav("regions", { compact: Boolean(selected) })}
 <article class="page-stack">
   ${selected ? renderRegionDetail(selected) : renderRegionList(regionStats.regions)}
 </article>
 ${renderSiteFooter()}`;
 
 if (selected) {
-  const canonicalPath = `/regions.html?region=${encodeURIComponent(selected.regionName)}`;
+  const regionLabel = displayHebrew(selected.regionName);
+  const canonicalPath = `/regions.html?region=${encodeURIComponent(regionLabel)}`;
   const topCity = [...selected.cities].sort((a, b) => b.streetCount - a.streetCount)[0];
   const topCityAnswer = topCity
-    ? `${topCity.nameHe} (קוד ${topCity.code}) — ${formatNumber(topCity.streetCount)} רחובות רשומים במאגר, לפי הסנכרון האחרון מול data.gov.il.`
-    : `אין נתון יישוב מוביל במחוז ${selected.regionName} במאגר הנוכחי.`;
+    ? `${displayHebrew(topCity.nameHe)} (קוד ${topCity.code}) — ${formatNumber(topCity.streetCount)} רחובות רשומים במאגר, לפי הסנכרון האחרון מול data.gov.il.`
+    : `אין נתון יישוב מוביל במחוז ${regionLabel} במאגר הנוכחי.`;
   const description = topCity
-    ? `מחוז ${selected.regionName}: ${formatNumber(selected.cityCount)} יישובים, ${formatNumber(selected.streetCount)} רחובות. היישוב עם הכי הרבה רחובות: ${topCity.nameHe} (${formatNumber(topCity.streetCount)}).`
-    : `מחוז ${selected.regionName}: ${formatNumber(selected.cityCount)} יישובים, ${formatNumber(selected.streetCount)} רחובות במאגר מ-data.gov.il.`;
+    ? `מחוז ${regionLabel}: ${formatNumber(selected.cityCount)} יישובים, ${formatNumber(selected.streetCount)} רחובות. היישוב עם הכי הרבה רחובות: ${displayHebrew(topCity.nameHe)} (${formatNumber(topCity.streetCount)}).`
+    : `מחוז ${regionLabel}: ${formatNumber(selected.cityCount)} יישובים, ${formatNumber(selected.streetCount)} רחובות במאגר מ-data.gov.il.`;
 
   setPageSeo({
-    title: `מחוז ${selected.regionName} — יישובים ורחובות | ${SITE_NAME}`,
+    title: `מחוז ${regionLabel} — יישובים ורחובות | ${SITE_NAME}`,
     description,
     canonicalPath,
   });
@@ -138,7 +146,7 @@ if (selected) {
   injectJsonLd([
     {
       "@type": "WebPage",
-      name: `מחוז ${selected.regionName}`,
+      name: `מחוז ${regionLabel}`,
       description,
       url: absoluteUrl(canonicalPath),
       inLanguage: "he",
@@ -149,15 +157,15 @@ if (selected) {
       mainEntity: [
         {
           "@type": "Question",
-          name: `כמה רחובות יש במחוז ${selected.regionName}?`,
+          name: `כמה רחובות יש במחוז ${regionLabel}?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `${formatNumber(selected.streetCount)} רחובות במאגר, ב־${formatNumber(selected.citiesWithStreets)} יישובים עם רשימת רחובות (מחוז ${selected.regionName}).`,
+            text: `${formatNumber(selected.streetCount)} רחובות במאגר, ב־${formatNumber(selected.citiesWithStreets)} יישובים עם רשימת רחובות (מחוז ${regionLabel}).`,
           },
         },
         {
           "@type": "Question",
-          name: `באיזה יישוב יש הכי הרבה רחובות במחוז ${selected.regionName}?`,
+          name: `באיזה יישוב יש הכי הרבה רחובות במחוז ${regionLabel}?`,
           acceptedAnswer: {
             "@type": "Answer",
             text: topCityAnswer,
@@ -182,6 +190,7 @@ if (selected) {
       statusEl: status ?? undefined,
     });
   }
+  focusDataPageContent(app);
 } else {
   const description =
     "סיכום מחוזות, ערים ורחובות במאגר לפי נתוני data.gov.il.";

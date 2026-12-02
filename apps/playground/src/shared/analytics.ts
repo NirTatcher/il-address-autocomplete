@@ -1,6 +1,9 @@
 /**
  * GoatCounter — enabled when VITE_GOATCOUNTER_COUNT_URL is set at build time.
  * Skipped in Vite dev unless VITE_ANALYTICS_DEV=true.
+ *
+ * Page views: automatic on script load (pathname + search + hash).
+ * Custom events: paths under `/event/...` with `event: true`.
  */
 
 type GoatCountVars = {
@@ -32,6 +35,11 @@ function analyticsEnabled(): boolean {
   return true;
 }
 
+/** Safe single path segment for event URLs (Hebrew names, dates, etc.). */
+function seg(value: string): string {
+  return encodeURIComponent(value);
+}
+
 export function initAnalytics(): void {
   if (!analyticsEnabled() || initialized) return;
   initialized = true;
@@ -56,7 +64,7 @@ export function trackPageView(path?: string): void {
   });
 }
 
-/** GoatCounter event (aggregated under path; not a separate page view). */
+/** Low-level GoatCounter event (not a page view). */
 export function trackEvent(eventPath: string, title?: string): void {
   if (!analyticsEnabled()) return;
   const normalized = eventPath.startsWith("/") ? eventPath : `/${eventPath}`;
@@ -67,27 +75,50 @@ export function trackEvent(eventPath: string, title?: string): void {
   });
 }
 
-export function trackDataTab(tab: string): void {
-  trackEvent(`event/data/tab/${tab}`, `data tab: ${tab}`);
-}
+// --- Data site: export (export.html) ---
 
 export function trackExportAction(
   action: "download" | "copy",
   scope: string,
   format: string,
 ): void {
-  trackEvent(`event/export/${action}/${scope}/${format}`, `export ${action} ${scope} ${format}`);
+  trackEvent(`event/export/${action}/${seg(scope)}/${seg(format)}`, `export ${action} ${scope} ${format}`);
 }
 
-export function trackBrowseCity(cityCode: number): void {
-  trackEvent(`event/browse/city/${cityCode}`, `browse city ${cityCode}`);
+// --- Data site: city streets CSV ---
+
+export function trackCityStreetsFile(cityCode: number, action: "download" | "copy"): void {
+  trackEvent(`event/city/${cityCode}/streets-${action}`, `city ${cityCode} streets ${action}`);
 }
 
-export function trackBrowseRegion(regionName: string): void {
-  const slug = regionName || "all";
-  trackEvent(`event/browse/region/${encodeURIComponent(slug)}`, `browse region ${slug}`);
+// --- Data site: street name explorer ---
+
+export function trackStreetLocalitiesCsv(streetName: string): void {
+  trackEvent(
+    `event/street/${seg(streetName)}/localities-csv`,
+    "street localities csv",
+  );
 }
 
-export function trackExportBrowseJump(): void {
-  trackEvent("event/browse/export-jump", "browse → export");
+export function trackStreetJumpSearch(): void {
+  trackEvent("event/street/jump-search", "street jump search submit");
+}
+
+// --- Data site: changelog ---
+
+export function trackChangelogCopy(syncDate: string): void {
+  trackEvent(`event/changes/copy/${seg(syncDate.replaceAll("/", "-"))}`, "changelog copy");
+}
+
+// --- Library demos (React / Vanilla pages) ---
+
+export function trackDemoAddressComplete(
+  surface: "react" | "vanilla",
+  cityCode: number,
+  streetCode: number,
+): void {
+  trackEvent(
+    `event/demo/${surface}/address/${cityCode}/${streetCode}`,
+    `demo ${surface} city+street`,
+  );
 }

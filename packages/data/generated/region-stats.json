@@ -662,7 +662,7 @@
         },
         {
           "code": 989,
-          "nameHe": "סואעד (כמאנה) (שבט)",
+          "nameHe": "סואעד (כמאנה( )שבט)",
           "streetCount": 1
         },
         {
@@ -7617,7 +7617,7 @@
     },
     {
       "regionCode": 75,
-      "regionName": "ירדן )יריחו(",
+      "regionName": "ירדן (יריחו)",
       "cityCount": 38,
       "citiesWithStreets": 38,
       "streetCount": 105,

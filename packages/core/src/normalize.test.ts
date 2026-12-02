@@ -6,6 +6,7 @@ describe("fixGovHebrewParens", () => {
   it("unwraps gov RTL parenthetical segments", () => {
     expect(fixGovHebrewParens("אבו ג'ווייעד )שבט(")).toBe("אבו ג'ווייעד (שבט)");
     expect(fixGovHebrewParens("תל אביב (יפו)")).toBe("תל אביב (יפו)");
+    expect(fixGovHebrewParens("ירדן )יריחו(")).toBe("ירדן (יריחו)");
   });
 });
 

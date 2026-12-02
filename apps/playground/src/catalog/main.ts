@@ -4,6 +4,7 @@ import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
 import { formatNumber } from "../shared/dataset-insights";
 import { cityPageUrl } from "../shared/data-urls";
+import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
 import { absoluteUrl } from "../shared/site-meta";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN as SEO_SITE_ORIGIN } from "../shared/page-seo";
 import "../styles.css";
@@ -16,7 +17,7 @@ const cities = getCities();
 const counts = manifest.built.streetCountByCity;
 
 const params = new URLSearchParams(location.search);
-let regionFilter = params.get("region")?.trim() ?? "";
+let regionFilter = displayHebrew(params.get("region")?.trim() ?? "");
 let sort: "name" | "streets" = params.get("sort") === "streets" ? "streets" : "name";
 let searchQuery = params.get("q")?.trim() ?? "";
 let page = Math.max(1, Number(params.get("page") ?? "1") || 1);
@@ -70,9 +71,9 @@ function syncUrl() {
 function cityRowHtml(city: (typeof cities)[number]): string {
   const sc = counts[String(city.code)] ?? 0;
   return `<tr>
-        <td><a href="/city.html?code=${city.code}">${city.nameHe}</a></td>
+        <td><a href="/city.html?code=${city.code}">${hebrewLabelHtml(city.nameHe)}</a></td>
         <td dir="ltr">${city.code}</td>
-        <td><a href="/regions.html?region=${encodeURIComponent(city.regionName)}">${city.regionName}</a></td>
+        <td><a href="/regions.html?region=${encodeURIComponent(displayHebrew(city.regionName))}">${hebrewLabelHtml(city.regionName)}</a></td>
         <td>${formatNumber(sc)}</td>
         <td><a class="btn btn--small" href="${cityPageUrl(city.code, { focusStreets: true })}">רחובות</a></td>
       </tr>`;

@@ -30,12 +30,14 @@ import {
 } from "./utils.ts";
 
 function transformCity(record: RawCityRecord): BuiltCity {
+  const nameHe = trimOrNull(record.city_name_he) ?? "";
+  const regionName = trimOrNull(record.region_name) ?? "";
   return {
     code: parseIntField(record.city_code),
-    nameHe: trimOrNull(record.city_name_he) ?? "",
+    nameHe: fixGovHebrewParens(nameHe),
     nameEn: trimOrNull(record.city_name_en),
     regionCode: parseIntField(record.region_code),
-    regionName: trimOrNull(record.region_name) ?? "",
+    regionName: fixGovHebrewParens(regionName),
   };
 }
 

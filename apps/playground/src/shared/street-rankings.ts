@@ -129,14 +129,14 @@ export function renderStreetRankingsSection(index: StreetNameIndexFile): string 
       </div>`
           : ""
       }
-      <div class="street-rankings__toolbar">
-        <label class="field field--grow">
+      <div class="street-rankings__toolbar table-toolbar">
+        <label class="field field--grow street-rankings__filter">
           <span class="label">סינון</span>
-          <input type="search" id="street-rankings-filter" class="input input--search" placeholder="הקלידו שם רחוב…" autocomplete="off" />
+          <input type="search" id="street-rankings-filter" class="input input--search input--rtl" placeholder="הקלידו שם רחוב…" autocomplete="off" />
         </label>
-        <label class="filter-pill">
+        <label class="field field--check street-rankings__multi">
           <input type="checkbox" id="street-rankings-multi-only" />
-          <span>רק ב־2+ יישובים</span>
+          <span class="label">רק ב־<span dir="ltr">2+</span> יישובים</span>
         </label>
       </div>
       <p class="street-rankings__status" id="street-rankings-status"></p>

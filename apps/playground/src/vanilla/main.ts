@@ -5,7 +5,7 @@ import {
   type City,
   type Street,
 } from "@il-address/core";
-import { initAnalytics } from "../shared/analytics";
+import { initAnalytics, trackDemoAddressComplete } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
 import { formatBuildDate, formatGovDate } from "../shared/dates";
@@ -169,6 +169,9 @@ function main(): void {
     streetInput.value = street.nameHe;
     closeStreetList();
     renderSelection(selectedCity, selectedStreet);
+    if (selectedCity) {
+      trackDemoAddressComplete("vanilla", selectedCity.code, street.code);
+    }
   }
 
   function moveHighlight(state: AutocompleteState<City | Street>, direction: 1 | -1): void {

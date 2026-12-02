@@ -35,10 +35,16 @@ function renderNavLink(link: NavLink, active: DemoTab): string {
   return `<a href="${link.href}" class="site-nav__link${linkActive ? " site-nav__link--active" : ""}" title="${link.title}"${linkActive ? ' aria-current="page"' : ""}>${link.label}</a>`;
 }
 
-export function renderDemoNav(active: DemoTab): string {
-  const primary = PRIMARY_NAV.map((link) => renderNavLink(link, active)).join("\n      ");
+export type DemoNavOptions = {
+  /** Less chrome on city / region / street detail pages */
+  compact?: boolean;
+};
 
-  return `<header class="site-header">
+export function renderDemoNav(active: DemoTab, options?: DemoNavOptions): string {
+  const primary = PRIMARY_NAV.map((link) => renderNavLink(link, active)).join("\n      ");
+  const compactClass = options?.compact ? " site-header--compact" : "";
+
+  return `<header class="site-header${compactClass}">
   <div class="site-header__lead">
     <a class="site-header__brand" href="${BRAND_HREF}">${BRAND_LABEL}</a>
     <p class="site-header__tagline">${TAGLINE}</p>

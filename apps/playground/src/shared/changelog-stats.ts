@@ -1,4 +1,6 @@
 import type { City } from "@il-address/core";
+import { cityPageUrl, regionPageUrl } from "./data-urls";
+import { displayHebrew, hebrewLabelHtml } from "./hebrew-display";
 
 export interface CityDelta {
   code: number;
@@ -148,30 +150,35 @@ export function renderSyncStatsHtml(stats: SyncStatsAnalysis): string {
   if (stats.regions.length === 0 && stats.topCities.length === 0) return "";
 
   const regionRows = stats.regions
-    .map(
-      (row) => `<tr>
-        <td>${row.regionName}</td>
+    .map((row) => {
+      const region = displayHebrew(row.regionName);
+      return `<tr>
+        <td><a class="sync-stats__link" href="${regionPageUrl(region)}">${hebrewLabelHtml(row.regionName)}</a></td>
         <td>${row.cityCount.toLocaleString("he-IL")}</td>
-        <td><strong>+${row.streetDelta.toLocaleString("he-IL")}</strong></td>
-      </tr>`,
-    )
+        <td><span class="delta-badge delta-badge--up" dir="ltr">+${row.streetDelta.toLocaleString("he-IL")}</span></td>
+      </tr>`;
+    })
     .join("");
 
   const cityRows = stats.topCities
     .slice(0, 8)
-    .map(
-      (row) => `<tr>
-        <td>${row.nameHe}</td>
-        <td>${row.regionName}</td>
-        <td><strong>+${row.streetDelta.toLocaleString("he-IL")}</strong></td>
-      </tr>`,
-    )
+    .map((row) => {
+      const region = displayHebrew(row.regionName);
+      return `<tr>
+        <td><a class="sync-stats__link" href="${cityPageUrl(row.code)}">${hebrewLabelHtml(row.nameHe)}</a> <a class="sync-stats__code" href="${cityPageUrl(row.code)}" dir="ltr">${row.code}</a></td>
+        <td><a class="sync-stats__link sync-stats__link--muted" href="${regionPageUrl(region)}">${hebrewLabelHtml(row.regionName)}</a></td>
+        <td><span class="delta-badge delta-badge--up" dir="ltr">+${row.streetDelta.toLocaleString("he-IL")}</span></td>
+      </tr>`;
+    })
     .join("");
 
   const addedBlock =
     stats.citiesAdded.length > 0
       ? `<p class="sync-stats__added">ערים חדשות במאגר: ${stats.citiesAdded
-          .map((c) => `${c.nameHe} (מחוז ${c.regionName})`)
+          .map((c) => {
+            const region = displayHebrew(c.regionName);
+            return `<a class="sync-stats__link" href="${cityPageUrl(c.code)}">${hebrewLabelHtml(c.nameHe)}</a> (מחוז <a class="sync-stats__link" href="${regionPageUrl(region)}">${hebrewLabelHtml(c.regionName)}</a>)`;
+          })
           .join(" · ")}</p>`
       : "";
 
