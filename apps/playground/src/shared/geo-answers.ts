@@ -1,5 +1,7 @@
 import type { DatasetInsights } from "./dataset-insights";
 import { formatNumber } from "./dataset-insights";
+import { buildTopStreetNamesFaqAnswer } from "./top-street-names";
+import { renderStreetRankTable } from "./street-rank-table";
 
 export interface GeoAnswer {
   question: string;
@@ -46,10 +48,9 @@ export function buildGeoAnswers(insights: DatasetInsights): GeoAnswer[] {
 
   const topNames = insights.topStreetNamesByLocality;
   if (topNames.length > 0) {
-    const leader = topNames[0];
     answers.push({
       question: "אילו שמות רחוב הכי נפוצים בישראל (לפי מספר יישובים)?",
-      answer: `נספר לכל יישוב פעם אחת לכל שם רשמי (nameHe) מ־data.gov.il. מוביל: «${leader.nameHe}» — ב־${formatNumber(leader.localityCount)} יישובים. טבלת עשרה ראשונים מופיעה מתחת.`,
+      answer: buildTopStreetNamesFaqAnswer(topNames),
     });
   }
 
@@ -71,35 +72,14 @@ export function renderTopStreetNamesTable(
   rows: { nameHe: string; localityCount: number }[],
   limit = 10,
 ): string {
-  const slice = rows.slice(0, limit);
-  if (!slice.length) return "";
-
-  const body = slice
-    .map(
-      (row, index) => `<tr>
-        <td>${index + 1}</td>
-        <td>${row.nameHe}</td>
-        <td>${formatNumber(row.localityCount)}</td>
-      </tr>`,
-    )
-    .join("\n");
-
-  return `<section class="top-street-names" aria-labelledby="top-street-names-heading">
-    <h3 id="top-street-names-heading">שמות רחוב לפי מספר יישובים (10 ראשונים)</h3>
-    <p class="hint">לכל שורה: בכמה יישובים מופיע לפחות רחוב אחד עם אותו שם רשמי.</p>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th scope="col">#</th>
-            <th scope="col">שם רחוב</th>
-            <th scope="col">יישובים</th>
-          </tr>
-        </thead>
-        <tbody>${body}</tbody>
-      </table>
-    </div>
-  </section>`;
+  return renderStreetRankTable(rows, {
+    limit,
+    tableId: "top-street-names",
+    title: "שמות רחוב לפי מספר יישובים (10 ראשונים)",
+    hint:
+      'לכל שורה: בכמה יישובים מופיע לפחות רחוב אחד עם אותו שם רשמי. לחצו על שם לפרטים · <a href="/regions.html">לפי מחוז</a> · <a href="/catalog.html">כל היישובים</a>',
+    showCopyAll: true,
+  });
 }
 
 export function renderGeoAnswersHtml(answers: GeoAnswer[]): string {

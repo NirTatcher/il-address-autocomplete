@@ -7,6 +7,11 @@ const FINAL_LETTER_MAP: Record<string, string> = {
   ץ: "צ",
 };
 
+/** Gov street rows often store RTL parentheticals as )text( — normalize to logical (text). */
+export function fixGovHebrewParens(value: string): string {
+  return value.replace(/\)([^()]*)\(/g, "($1)");
+}
+
 export function normalizeHebrew(value: string): string {
   return value
     .normalize("NFKC")

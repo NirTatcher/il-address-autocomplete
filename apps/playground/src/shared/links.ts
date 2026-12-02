@@ -1,3 +1,5 @@
+import { DATA_OVERVIEW_PATH } from "./site-meta";
+
 export const GITHUB_URL =
   "https://github.com/NirTatcher/il-address-autocomplete";
 
@@ -18,7 +20,7 @@ export type NpmPackage = keyof typeof NPM_PACKAGES;
 
 export function renderDemoLinks(npmPackage: NpmPackage): string {
   return `<p class="demo-links">
-  <a href="/data.html">מאגר הנתונים</a>
+  <a href="${DATA_OVERVIEW_PATH}">מאגר הנתונים</a>
   <span class="demo-links__sep" aria-hidden="true">·</span>
   <a href="${GITHUB_URL}" target="_blank" rel="noreferrer">GitHub</a>
   <span class="demo-links__sep" aria-hidden="true">·</span>

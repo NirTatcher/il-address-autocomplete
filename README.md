@@ -13,7 +13,7 @@
 
 Headless Israeli city & street autocomplete for JavaScript and React. Data sourced from the official [data.gov.il](https://data.gov.il) CKAN API (Population & Immigration Authority).
 
-**[Live demo](https://il-address.netlify.app)** · [Vanilla JS demo](https://il-address.netlify.app/vanilla.html) · [Playground source](./apps/playground)
+**[Data site](https://il-address.netlify.app)** · [React demo](https://il-address.netlify.app/react.html) · [Vanilla JS demo](https://il-address.netlify.app/vanilla.html) · [Playground source](./apps/playground)
 
 ## Install
 
@@ -99,7 +99,7 @@ function AddressForm() {
 
 Hooks are **headless** — you own the markup and styling.
 
-**Live examples:** [React demo](https://il-address.netlify.app) · [Vanilla JS demo](https://il-address.netlify.app/vanilla.html) · [source](./apps/playground)
+**Live examples:** [React demo](https://il-address.netlify.app/react.html) · [Vanilla JS demo](https://il-address.netlify.app/vanilla.html) · [source](./apps/playground)
 
 ## Data model
 

@@ -21,7 +21,17 @@ function sitemapLastmodPlugin(): Plugin {
       };
       const lastmod = manifest.built.generatedAt.slice(0, 10);
       const base = SITE_ORIGIN;
-      const paths = ["/", "/vanilla.html", "/data.html", "/changes.html"];
+      const paths = [
+        "/",
+        "/react.html",
+        "/vanilla.html",
+        "/changes.html",
+        "/regions.html",
+        "/catalog.html",
+        "/city.html",
+        "/street.html",
+        "/export.html",
+      ];
       const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths
@@ -53,9 +63,14 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, "index.html"),
+        react: path.resolve(__dirname, "react.html"),
         vanilla: path.resolve(__dirname, "vanilla.html"),
-        data: path.resolve(__dirname, "data.html"),
         changes: path.resolve(__dirname, "changes.html"),
+        regions: path.resolve(__dirname, "regions.html"),
+        catalog: path.resolve(__dirname, "catalog.html"),
+        city: path.resolve(__dirname, "city.html"),
+        street: path.resolve(__dirname, "street.html"),
+        export: path.resolve(__dirname, "export.html"),
       },
     },
   },
@@ -68,6 +83,14 @@ export default defineConfig({
       {
         find: "@il-address/data/manifest.json",
         replacement: path.join(dataRoot, "manifest.json"),
+      },
+      {
+        find: "@il-address/data/street-name-index.json",
+        replacement: path.join(dataRoot, "generated/street-name-index.json"),
+      },
+      {
+        find: "@il-address/data/region-stats.json",
+        replacement: path.join(dataRoot, "generated/region-stats.json"),
       },
       {
         find: "@il-address/data/CHANGELOG.md",

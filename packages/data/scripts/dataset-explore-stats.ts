@@ -1,0 +1,202 @@
+import path from "node:path";
+import type { BuiltCity, BuiltStreet } from "../src/types.ts";
+import type { TopStreetNameByLocality } from "./street-name-stats.ts";
+import { computeTopStreetNamesByLocality } from "./street-name-stats.ts";
+import { GENERATED_DIR, MANIFEST_PATH, writeJsonFile, readJsonFile } from "./utils.ts";
+import type { DataManifest } from "../src/types.ts";
+
+export interface StreetNameIndexEntry {
+  nameHe: string;
+  localityCount: number;
+  /** [regionName, number of localities in that region with this street name] */
+  regions: [string, number][];
+  cityCodes: number[];
+}
+
+export interface StreetNameIndexFile {
+  generatedAt: string;
+  entryCount: number;
+  entries: StreetNameIndexEntry[];
+  /** nameHe → index in entries (for names appearing in 2+ localities only, plus all top 500 by count) */
+  lookup: Record<string, number>;
+}
+
+export interface RegionCityRow {
+  code: number;
+  nameHe: string;
+  streetCount: number;
+}
+
+export interface RegionStatsEntry {
+  regionCode: number;
+  regionName: string;
+  cityCount: number;
+  citiesWithStreets: number;
+  streetCount: number;
+  topStreetNames: TopStreetNameByLocality[];
+  cities: RegionCityRow[];
+}
+
+export interface RegionStatsFile {
+  generatedAt: string;
+  regions: RegionStatsEntry[];
+}
+
+type NameAccumulator = {
+  cityCodes: number[];
+  regions: Map<string, number>;
+};
+
+function accumulateStreetNames(
+  citiesByCode: Map<number, BuiltCity>,
+  streetsByCity: Map<number, BuiltStreet[]>,
+): Map<string, NameAccumulator> {
+  const byName = new Map<string, NameAccumulator>();
+
+  for (const [cityCode, streets] of streetsByCity) {
+    const city = citiesByCode.get(cityCode);
+    const regionName = city?.regionName ?? "לא ידוע";
+    const seenInCity = new Set<string>();
+
+    for (const street of streets) {
+      const name = street.nameHe.trim();
+      if (!name || seenInCity.has(name)) continue;
+      seenInCity.add(name);
+
+      let acc = byName.get(name);
+      if (!acc) {
+        acc = { cityCodes: [], regions: new Map() };
+        byName.set(name, acc);
+      }
+      acc.cityCodes.push(cityCode);
+      acc.regions.set(regionName, (acc.regions.get(regionName) ?? 0) + 1);
+    }
+  }
+
+  return byName;
+}
+
+export function buildStreetNameIndex(
+  cities: BuiltCity[],
+  streetsByCity: Map<number, BuiltStreet[]>,
+  generatedAt: string,
+): StreetNameIndexFile {
+  const citiesByCode = new Map(cities.map((c) => [c.code, c]));
+  const byName = accumulateStreetNames(citiesByCode, streetsByCity);
+
+  const entries: StreetNameIndexEntry[] = [...byName.entries()]
+    .map(([nameHe, acc]) => ({
+      nameHe,
+      localityCount: acc.cityCodes.length,
+      regions: [...acc.regions.entries()].sort((a, b) => b[1] - a[1]),
+      cityCodes: acc.cityCodes.sort((a, b) => a - b),
+    }))
+    .sort((a, b) => {
+      const diff = b.localityCount - a.localityCount;
+      if (diff !== 0) return diff;
+      return a.nameHe.localeCompare(b.nameHe, "he");
+    });
+
+  const lookup: Record<string, number> = {};
+  entries.forEach((entry, index) => {
+    lookup[entry.nameHe] = index;
+  });
+
+  return {
+    generatedAt,
+    entryCount: entries.length,
+    entries,
+    lookup,
+  };
+}
+
+function topNamesInRegion(
+  streetsByCity: Map<number, BuiltStreet[]>,
+  cityCodes: number[],
+  limit: number,
+): TopStreetNameByLocality[] {
+  const counts = new Map<string, number>();
+  for (const code of cityCodes) {
+    const streets = streetsByCity.get(code);
+    if (!streets) continue;
+    const seen = new Set<string>();
+    for (const s of streets) {
+      const name = s.nameHe.trim();
+      if (!name || seen.has(name)) continue;
+      seen.add(name);
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .map(([nameHe, localityCount]) => ({ nameHe, localityCount }))
+    .sort((a, b) => b.localityCount - a.localityCount || a.nameHe.localeCompare(b.nameHe, "he"))
+    .slice(0, limit);
+}
+
+export function buildRegionStats(
+  cities: BuiltCity[],
+  streetsByCity: Map<number, BuiltStreet[]>,
+  streetCountByCity: Record<string, number>,
+  generatedAt: string,
+): RegionStatsFile {
+  const byRegion = new Map<string, BuiltCity[]>();
+  for (const city of cities) {
+    const list = byRegion.get(city.regionName) ?? [];
+    list.push(city);
+    byRegion.set(city.regionName, list);
+  }
+
+  const regions: RegionStatsEntry[] = [...byRegion.entries()]
+    .map(([regionName, regionCities]) => {
+      const regionCode = regionCities[0]?.regionCode ?? 0;
+      let streetCount = 0;
+      let citiesWithStreets = 0;
+      const cityRows: RegionCityRow[] = [];
+
+      for (const city of regionCities) {
+        const sc = streetCountByCity[String(city.code)] ?? 0;
+        if (sc > 0) citiesWithStreets += 1;
+        streetCount += sc;
+        cityRows.push({ code: city.code, nameHe: city.nameHe, streetCount: sc });
+      }
+
+      cityRows.sort((a, b) => b.streetCount - a.streetCount || a.nameHe.localeCompare(b.nameHe, "he"));
+      const codesWithStreets = cityRows.filter((c) => c.streetCount > 0).map((c) => c.code);
+
+      return {
+        regionCode,
+        regionName,
+        cityCount: regionCities.length,
+        citiesWithStreets,
+        streetCount,
+        topStreetNames: topNamesInRegion(streetsByCity, codesWithStreets, 10),
+        cities: cityRows,
+      };
+    })
+    .sort((a, b) => b.streetCount - a.streetCount);
+
+  return { generatedAt, regions };
+}
+
+const STREET_INDEX_PATH = path.join(GENERATED_DIR, "street-name-index.json");
+const REGION_STATS_PATH = path.join(GENERATED_DIR, "region-stats.json");
+
+export async function writeExploreStats(
+  cities: BuiltCity[],
+  streetsByCity: Map<number, BuiltStreet[]>,
+  streetCountByCity: Record<string, number>,
+  generatedAt: string,
+): Promise<{ topStreetNames: TopStreetNameByLocality[] }> {
+  const topStreetNames = computeTopStreetNamesByLocality(streetsByCity, 15);
+  const streetIndex = buildStreetNameIndex(cities, streetsByCity, generatedAt);
+  const regionStats = buildRegionStats(cities, streetsByCity, streetCountByCity, generatedAt);
+
+  await writeJsonFile(STREET_INDEX_PATH, streetIndex);
+  await writeJsonFile(REGION_STATS_PATH, regionStats);
+
+  const manifest = await readJsonFile<DataManifest>(MANIFEST_PATH);
+  manifest.built.topStreetNamesByLocality = topStreetNames;
+  await writeJsonFile(MANIFEST_PATH, manifest);
+
+  return { topStreetNames };
+}

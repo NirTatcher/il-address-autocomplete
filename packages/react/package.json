@@ -9,7 +9,7 @@
     "url": "https://github.com/NirTatcher/il-address-autocomplete.git",
     "directory": "packages/react"
   },
-  "homepage": "https://il-address.netlify.app",
+  "homepage": "https://il-address.netlify.app/react.html",
   "bugs": {
     "url": "https://github.com/NirTatcher/il-address-autocomplete/issues"
   },

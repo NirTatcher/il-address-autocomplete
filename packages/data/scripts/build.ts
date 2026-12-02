@@ -13,6 +13,7 @@ import {
   type PreviousBuiltState,
 } from "./sync-summary.ts";
 import { computeTopStreetNamesByLocality } from "./street-name-stats.ts";
+import { writeExploreStats } from "./dataset-explore-stats.ts";
 import {
   CHANGELOG_PATH,
   ensureDir,
@@ -23,6 +24,7 @@ import {
   readJsonFile,
   sha256,
   STREETS_DIR,
+  fixGovHebrewParens,
   trimOrNull,
   writeJsonFile,
 } from "./utils.ts";
@@ -81,10 +83,13 @@ function buildStreetsByCity(records: RawStreetRecord[]): Map<number, BuiltStreet
       const nameHe = data.officialName ?? [...data.aliases][0];
       if (!nameHe) continue;
 
-      const aliases = [...data.aliases].filter((alias) => alias !== nameHe).sort();
+      const aliases = [...data.aliases]
+        .filter((alias) => alias !== nameHe)
+        .map(fixGovHebrewParens)
+        .sort();
       streets.push({
         code: officialCode,
-        nameHe,
+        nameHe: fixGovHebrewParens(nameHe),
         aliases,
       });
     }
@@ -347,6 +352,7 @@ async function main(): Promise<void> {
   }
 
   const generatedAt = new Date().toISOString();
+  await writeExploreStats(cities, streetsByCity, streetCountByCity, generatedAt);
   const generatedAtDate = formatGeneratedAtDate(generatedAt);
   const manifest: DataManifest = {
     sources,

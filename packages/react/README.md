@@ -7,7 +7,7 @@
 
 Headless React hooks for Israeli city & street autocomplete. You own the markup and CSS.
 
-**[Live React demo](https://il-address.netlify.app)** · [source](https://github.com/NirTatcher/il-address-autocomplete/tree/main/apps/playground)
+**[Live React demo](https://il-address.netlify.app/react.html)** · [source](https://github.com/NirTatcher/il-address-autocomplete/tree/main/apps/playground)
 
 ## Install
 

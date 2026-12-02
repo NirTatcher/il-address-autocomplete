@@ -7,6 +7,7 @@ import {
 } from "@il-address/core";
 import { initAnalytics } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
+import { renderSiteFooter } from "../shared/site-footer";
 import { formatBuildDate, formatGovDate } from "../shared/dates";
 import { renderDemoLinks } from "../shared/links";
 import "../styles.css";
@@ -90,6 +91,9 @@ function renderSelection(city: City | null, street: Street | null): void {
 function main(): void {
   const navHost = document.getElementById("demo-nav");
   if (navHost) navHost.innerHTML = renderDemoNav("vanilla");
+
+  const footerHost = document.getElementById("site-footer");
+  if (footerHost) footerHost.innerHTML = renderSiteFooter("vanilla");
 
   const linksHost = document.getElementById("demo-links");
   if (linksHost) linksHost.innerHTML = renderDemoLinks("core");

@@ -2,6 +2,7 @@ import { getDataManifest } from "@il-address/core";
 import { useAddressAutocomplete } from "@il-address/react";
 import type { City, Street } from "@il-address/core";
 import { DemoNav } from "./DemoNav";
+import { SiteFooter } from "./SiteFooter";
 import { DemoLinks } from "./DemoLinks";
 import { formatBuildDate, formatGovDate } from "./shared/dates";
 
@@ -124,6 +125,8 @@ export function App() {
           {formatGovDate(manifest.sources.streets.lastModified)}
         </p>
       </footer>
+
+      <SiteFooter active="react" />
     </main>
   );
 }

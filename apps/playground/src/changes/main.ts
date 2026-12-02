@@ -4,6 +4,7 @@ import { parseChangelog, renderChangelogBody } from "../shared/changelog";
 import { formatBuildDate } from "../shared/dates";
 import { initAnalytics, trackEvent } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
+import { renderSiteFooter } from "../shared/site-footer";
 import { copyToClipboard } from "../shared/export";
 import { GITHUB_URL, NPM_PACKAGES } from "../shared/links";
 import { absoluteUrl, SITE_NAME, SITE_ORIGIN } from "../shared/site-meta";
@@ -78,6 +79,8 @@ app.innerHTML = `
   }
 
   ${historyBlock}
+
+  ${renderSiteFooter()}
 `;
 
 const changelogJsonLd = {

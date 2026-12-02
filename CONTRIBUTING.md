@@ -57,6 +57,8 @@ Create the hook under Netlify → Site configuration → Build & deploy → Buil
 
 **GoatCounter (optional):** set `VITE_GOATCOUNTER_COUNT_URL` (e.g. `https://il-address.goatcounter.com/count`). The client loads `count.js` at runtime — no script in HTML. Optional: `VITE_GOATCOUNTER_SCRIPT` (default `https://gc.zgo.at/count.js`), `VITE_ANALYTICS_DEV=true` to send hits from `pnpm dev`.
 
+**Explore stats JSON:** after data changes, `pnpm --filter @il-address/data stats:streets` rebuilds `generated/street-name-index.json` and `region-stats.json` (also written on full `data:build`).
+
 ### Validation
 
 `pnpm data:validate` checks:

@@ -1,0 +1,7860 @@
+{
+  "generatedAt": "2026-11-01T10:23:39.509Z",
+  "regions": [
+    {
+      "regionCode": 24,
+      "regionName": "עכו",
+      "cityCount": 132,
+      "citiesWithStreets": 132,
+      "streetCount": 7204,
+      "topStreetNames": [
+        {
+          "nameHe": "הזית",
+          "localityCount": 20
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 19
+        },
+        {
+          "nameHe": "הגפן",
+          "localityCount": 17
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 14
+        },
+        {
+          "nameHe": "אלביאדר",
+          "localityCount": 13
+        },
+        {
+          "nameHe": "האלה",
+          "localityCount": 13
+        },
+        {
+          "nameHe": "האלון",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "החרוב",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "אלזיתון",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "אלכרום",
+          "localityCount": 11
+        }
+      ],
+      "cities": [
+        {
+          "code": 8800,
+          "nameHe": "שפרעם",
+          "streetCount": 870
+        },
+        {
+          "code": 7600,
+          "nameHe": "עכו",
+          "streetCount": 427
+        },
+        {
+          "code": 531,
+          "nameHe": "עראבה",
+          "streetCount": 380
+        },
+        {
+          "code": 8900,
+          "nameHe": "טמרה",
+          "streetCount": 375
+        },
+        {
+          "code": 9100,
+          "nameHe": "נהריה",
+          "streetCount": 316
+        },
+        {
+          "code": 516,
+          "nameHe": "מג'ד אל-כרום",
+          "streetCount": 306
+        },
+        {
+          "code": 1063,
+          "nameHe": "מעלות-תרשיחא",
+          "streetCount": 305
+        },
+        {
+          "code": 480,
+          "nameHe": "בית ג'ן",
+          "streetCount": 304
+        },
+        {
+          "code": 502,
+          "nameHe": "ירכא",
+          "streetCount": 272
+        },
+        {
+          "code": 1139,
+          "nameHe": "כרמיאל",
+          "streetCount": 255
+        },
+        {
+          "code": 473,
+          "nameHe": "אבו סנאן",
+          "streetCount": 161
+        },
+        {
+          "code": 1292,
+          "nameHe": "ג'דיידה-מכר",
+          "streetCount": 157
+        },
+        {
+          "code": 1295,
+          "nameHe": "יאנוח-ג'ת",
+          "streetCount": 156
+        },
+        {
+          "code": 522,
+          "nameHe": "נחף",
+          "streetCount": 144
+        },
+        {
+          "code": 1296,
+          "nameHe": "כסרא-סמיע",
+          "streetCount": 143
+        },
+        {
+          "code": 507,
+          "nameHe": "כפר יאסיף",
+          "streetCount": 124
+        },
+        {
+          "code": 485,
+          "nameHe": "ג'ולס",
+          "streetCount": 119
+        },
+        {
+          "code": 492,
+          "nameHe": "דייר חנא",
+          "streetCount": 119
+        },
+        {
+          "code": 543,
+          "nameHe": "ראמה",
+          "streetCount": 114
+        },
+        {
+          "code": 496,
+          "nameHe": "חורפיש",
+          "streetCount": 110
+        },
+        {
+          "code": 7500,
+          "nameHe": "סח'נין",
+          "streetCount": 104
+        },
+        {
+          "code": 536,
+          "nameHe": "פקיעין (בוקייעה)",
+          "streetCount": 104
+        },
+        {
+          "code": 1263,
+          "nameHe": "כפר ורדים",
+          "streetCount": 90
+        },
+        {
+          "code": 812,
+          "nameHe": "שלומי",
+          "streetCount": 89
+        },
+        {
+          "code": 504,
+          "nameHe": "כאבול",
+          "streetCount": 87
+        },
+        {
+          "code": 490,
+          "nameHe": "דייר אל-אסד",
+          "streetCount": 72
+        },
+        {
+          "code": 998,
+          "nameHe": "ביר אל-מכסור",
+          "streetCount": 70
+        },
+        {
+          "code": 518,
+          "nameHe": "מעיליא",
+          "streetCount": 56
+        },
+        {
+          "code": 517,
+          "nameHe": "מזרעה",
+          "streetCount": 54
+        },
+        {
+          "code": 538,
+          "nameHe": "שעב",
+          "streetCount": 52
+        },
+        {
+          "code": 1245,
+          "nameHe": "סלמה",
+          "streetCount": 51
+        },
+        {
+          "code": 535,
+          "nameHe": "פסוטה",
+          "streetCount": 51
+        },
+        {
+          "code": 574,
+          "nameHe": "גשר הזיו",
+          "streetCount": 43
+        },
+        {
+          "code": 282,
+          "nameHe": "שבי ציון",
+          "streetCount": 41
+        },
+        {
+          "code": 525,
+          "nameHe": "סאג'ור",
+          "streetCount": 39
+        },
+        {
+          "code": 546,
+          "nameHe": "עין אל-אסד",
+          "streetCount": 38
+        },
+        {
+          "code": 1256,
+          "nameHe": "אשרת",
+          "streetCount": 37
+        },
+        {
+          "code": 390,
+          "nameHe": "רגבה",
+          "streetCount": 34
+        },
+        {
+          "code": 1226,
+          "nameHe": "יובלים",
+          "streetCount": 32
+        },
+        {
+          "code": 1174,
+          "nameHe": "מנוף",
+          "streetCount": 31
+        },
+        {
+          "code": 1068,
+          "nameHe": "אדמית",
+          "streetCount": 30
+        },
+        {
+          "code": 1272,
+          "nameHe": "חלוץ",
+          "streetCount": 27
+        },
+        {
+          "code": 1204,
+          "nameHe": "גילון",
+          "streetCount": 26
+        },
+        {
+          "code": 662,
+          "nameHe": "חוסן",
+          "streetCount": 25
+        },
+        {
+          "code": 1199,
+          "nameHe": "עדי",
+          "streetCount": 24
+        },
+        {
+          "code": 1179,
+          "nameHe": "קורנית",
+          "streetCount": 23
+        },
+        {
+          "code": 529,
+          "nameHe": "אעבלין",
+          "streetCount": 22
+        },
+        {
+          "code": 1314,
+          "nameHe": "נווה זיו",
+          "streetCount": 22
+        },
+        {
+          "code": 658,
+          "nameHe": "שייח' דנון",
+          "streetCount": 22
+        },
+        {
+          "code": 1228,
+          "nameHe": "רקפת",
+          "streetCount": 20
+        },
+        {
+          "code": 1172,
+          "nameHe": "תובל",
+          "streetCount": 20
+        },
+        {
+          "code": 589,
+          "nameHe": "בצת",
+          "streetCount": 19
+        },
+        {
+          "code": 1207,
+          "nameHe": "לבון",
+          "streetCount": 19
+        },
+        {
+          "code": 1112,
+          "nameHe": "יודפת",
+          "streetCount": 18
+        },
+        {
+          "code": 510,
+          "nameHe": "כפר מנדא",
+          "streetCount": 18
+        },
+        {
+          "code": 1178,
+          "nameHe": "מורשת",
+          "streetCount": 18
+        },
+        {
+          "code": 813,
+          "nameHe": "עין יעקב",
+          "streetCount": 18
+        },
+        {
+          "code": 1221,
+          "nameHe": "צורית",
+          "streetCount": 18
+        },
+        {
+          "code": 432,
+          "nameHe": "שמרת",
+          "streetCount": 18
+        },
+        {
+          "code": 1317,
+          "nameHe": "דמיידה",
+          "streetCount": 17
+        },
+        {
+          "code": 483,
+          "nameHe": "בענה",
+          "streetCount": 16
+        },
+        {
+          "code": 1203,
+          "nameHe": "הררית",
+          "streetCount": 16
+        },
+        {
+          "code": 1181,
+          "nameHe": "טל-אל",
+          "streetCount": 16
+        },
+        {
+          "code": 1202,
+          "nameHe": "מכמנים",
+          "streetCount": 16
+        },
+        {
+          "code": 892,
+          "nameHe": "עבדון",
+          "streetCount": 16
+        },
+        {
+          "code": 559,
+          "nameHe": "בוסתן הגליל",
+          "streetCount": 15
+        },
+        {
+          "code": 280,
+          "nameHe": "חניתה",
+          "streetCount": 15
+        },
+        {
+          "code": 603,
+          "nameHe": "אלקוש",
+          "streetCount": 14
+        },
+        {
+          "code": 1201,
+          "nameHe": "כמון",
+          "streetCount": 14
+        },
+        {
+          "code": 1220,
+          "nameHe": "אבירים",
+          "streetCount": 13
+        },
+        {
+          "code": 712,
+          "nameHe": "בן עמי",
+          "streetCount": 12
+        },
+        {
+          "code": 1138,
+          "nameHe": "יעד",
+          "streetCount": 12
+        },
+        {
+          "code": 1205,
+          "nameHe": "מנות",
+          "streetCount": 12
+        },
+        {
+          "code": 1045,
+          "nameHe": "שתולה",
+          "streetCount": 12
+        },
+        {
+          "code": 785,
+          "nameHe": "אחיהוד",
+          "streetCount": 11
+        },
+        {
+          "code": 755,
+          "nameHe": "גורן",
+          "streetCount": 11
+        },
+        {
+          "code": 579,
+          "nameHe": "כפר ראש הנקרה",
+          "streetCount": 11
+        },
+        {
+          "code": 708,
+          "nameHe": "עמקה",
+          "streetCount": 11
+        },
+        {
+          "code": 917,
+          "nameHe": "עצמון שגב",
+          "streetCount": 11
+        },
+        {
+          "code": 1335,
+          "nameHe": "ערב אל נעים",
+          "streetCount": 11
+        },
+        {
+          "code": 1275,
+          "nameHe": "אבטליון",
+          "streetCount": 10
+        },
+        {
+          "code": 1171,
+          "nameHe": "לוטם",
+          "streetCount": 10
+        },
+        {
+          "code": 614,
+          "nameHe": "שומרה",
+          "streetCount": 10
+        },
+        {
+          "code": 795,
+          "nameHe": "יערה",
+          "streetCount": 9
+        },
+        {
+          "code": 1163,
+          "nameHe": "מורן",
+          "streetCount": 9
+        },
+        {
+          "code": 570,
+          "nameHe": "מעונה",
+          "streetCount": 9
+        },
+        {
+          "code": 792,
+          "nameHe": "נתיב השיירה",
+          "streetCount": 9
+        },
+        {
+          "code": 281,
+          "nameHe": "פקיעין חדשה",
+          "streetCount": 9
+        },
+        {
+          "code": 774,
+          "nameHe": "צוריאל",
+          "streetCount": 9
+        },
+        {
+          "code": 1209,
+          "nameHe": "חרשים",
+          "streetCount": 8
+        },
+        {
+          "code": 1130,
+          "nameHe": "כפר רוזנואלד (זרעית)",
+          "streetCount": 8
+        },
+        {
+          "code": 1147,
+          "nameHe": "נטועה",
+          "streetCount": 8
+        },
+        {
+          "code": 1180,
+          "nameHe": "צביה",
+          "streetCount": 8
+        },
+        {
+          "code": 1208,
+          "nameHe": "הילה",
+          "streetCount": 7
+        },
+        {
+          "code": 1081,
+          "nameHe": "אבן מנחם",
+          "streetCount": 6
+        },
+        {
+          "code": 1219,
+          "nameHe": "גורנות הגליל",
+          "streetCount": 6
+        },
+        {
+          "code": 1173,
+          "nameHe": "לפידות",
+          "streetCount": 6
+        },
+        {
+          "code": 1184,
+          "nameHe": "מתת",
+          "streetCount": 6
+        },
+        {
+          "code": 1298,
+          "nameHe": "אתגר",
+          "streetCount": 2
+        },
+        {
+          "code": 1153,
+          "nameHe": "כישור",
+          "streetCount": 2
+        },
+        {
+          "code": 294,
+          "nameHe": "אילון",
+          "streetCount": 1
+        },
+        {
+          "code": 313,
+          "nameHe": "אפק",
+          "streetCount": 1
+        },
+        {
+          "code": 1276,
+          "nameHe": "אשבל",
+          "streetCount": 1
+        },
+        {
+          "code": 1188,
+          "nameHe": "אשחר",
+          "streetCount": 1
+        },
+        {
+          "code": 572,
+          "nameHe": "בית העמק",
+          "streetCount": 1
+        },
+        {
+          "code": 1206,
+          "nameHe": "גיתה",
+          "streetCount": 1
+        },
+        {
+          "code": 463,
+          "nameHe": "געתון",
+          "streetCount": 1
+        },
+        {
+          "code": 948,
+          "nameHe": "חוג'ייראת (ד'הרה)",
+          "streetCount": 1
+        },
+        {
+          "code": 1332,
+          "nameHe": "חוסנייה",
+          "streetCount": 1
+        },
+        {
+          "code": 409,
+          "nameHe": "יחיעם",
+          "streetCount": 1
+        },
+        {
+          "code": 575,
+          "nameHe": "יסעור",
+          "streetCount": 1
+        },
+        {
+          "code": 505,
+          "nameHe": "כאוכב אבו אל-היג'א",
+          "streetCount": 1
+        },
+        {
+          "code": 576,
+          "nameHe": "כברי",
+          "streetCount": 1
+        },
+        {
+          "code": 1183,
+          "nameHe": "כליל",
+          "streetCount": 1
+        },
+        {
+          "code": 1331,
+          "nameHe": "כמאנה",
+          "streetCount": 1
+        },
+        {
+          "code": 297,
+          "nameHe": "כפר מסריק",
+          "streetCount": 1
+        },
+        {
+          "code": 595,
+          "nameHe": "לוחמי הגיטאות",
+          "streetCount": 1
+        },
+        {
+          "code": 674,
+          "nameHe": "לימן",
+          "streetCount": 1
+        },
+        {
+          "code": 325,
+          "nameHe": "מצובה",
+          "streetCount": 1
+        },
+        {
+          "code": 1222,
+          "nameHe": "מצפה אבי\"ב",
+          "streetCount": 1
+        },
+        {
+          "code": 1143,
+          "nameHe": "נס עמים",
+          "streetCount": 1
+        },
+        {
+          "code": 942,
+          "nameHe": "סואעד (חמירה)",
+          "streetCount": 1
+        },
+        {
+          "code": 989,
+          "nameHe": "סואעד (כמאנה) (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 454,
+          "nameHe": "סער",
+          "streetCount": 1
+        },
+        {
+          "code": 376,
+          "nameHe": "עברון",
+          "streetCount": 1
+        },
+        {
+          "code": 289,
+          "nameHe": "עין המפרץ",
+          "streetCount": 1
+        },
+        {
+          "code": 1246,
+          "nameHe": "עראמשה",
+          "streetCount": 1
+        },
+        {
+          "code": 1185,
+          "nameHe": "פלך",
+          "streetCount": 1
+        },
+        {
+          "code": 1334,
+          "nameHe": "ראס אל-עין",
+          "streetCount": 1
+        },
+        {
+          "code": 1235,
+          "nameHe": "שורשים",
+          "streetCount": 1
+        },
+        {
+          "code": 527,
+          "nameHe": "שזור",
+          "streetCount": 1
+        },
+        {
+          "code": 1160,
+          "nameHe": "שכניה",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 62,
+      "regionName": "באר שבע",
+      "cityCount": 181,
+      "citiesWithStreets": 181,
+      "streetCount": 5926,
+      "topStreetNames": [
+        {
+          "nameHe": "רימון",
+          "localityCount": 13
+        },
+        {
+          "nameHe": "גפן",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "סביון",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "צבעוני",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "רקפת",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "תאנה",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "תמר",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "בית ראשון במולדת",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "זית",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "חרצית",
+          "localityCount": 10
+        }
+      ],
+      "cities": [
+        {
+          "code": 9000,
+          "nameHe": "באר שבע",
+          "streetCount": 1301
+        },
+        {
+          "code": 2600,
+          "nameHe": "אילת",
+          "streetCount": 790
+        },
+        {
+          "code": 31,
+          "nameHe": "אופקים",
+          "streetCount": 472
+        },
+        {
+          "code": 2200,
+          "nameHe": "דימונה",
+          "streetCount": 424
+        },
+        {
+          "code": 1161,
+          "nameHe": "רהט",
+          "streetCount": 348
+        },
+        {
+          "code": 246,
+          "nameHe": "נתיבות",
+          "streetCount": 278
+        },
+        {
+          "code": 2560,
+          "nameHe": "ערד",
+          "streetCount": 265
+        },
+        {
+          "code": 831,
+          "nameHe": "ירוחם",
+          "streetCount": 184
+        },
+        {
+          "code": 1268,
+          "nameHe": "מיתר",
+          "streetCount": 163
+        },
+        {
+          "code": 666,
+          "nameHe": "עומר",
+          "streetCount": 152
+        },
+        {
+          "code": 1303,
+          "nameHe": "חורה",
+          "streetCount": 148
+        },
+        {
+          "code": 1060,
+          "nameHe": "לקיה",
+          "streetCount": 137
+        },
+        {
+          "code": 1271,
+          "nameHe": "להבים",
+          "streetCount": 132
+        },
+        {
+          "code": 1192,
+          "nameHe": "ערערה-בנגב",
+          "streetCount": 91
+        },
+        {
+          "code": 99,
+          "nameHe": "מצפה רמון",
+          "streetCount": 83
+        },
+        {
+          "code": 1286,
+          "nameHe": "שגב-שלום",
+          "streetCount": 79
+        },
+        {
+          "code": 1140,
+          "nameHe": "מדרשת בן גוריון",
+          "streetCount": 66
+        },
+        {
+          "code": 1054,
+          "nameHe": "תל שבע",
+          "streetCount": 53
+        },
+        {
+          "code": 849,
+          "nameHe": "דביר",
+          "streetCount": 51
+        },
+        {
+          "code": 21,
+          "nameHe": "באר אורה",
+          "streetCount": 43
+        },
+        {
+          "code": 1177,
+          "nameHe": "טללים",
+          "streetCount": 37
+        },
+        {
+          "code": 1082,
+          "nameHe": "מעגלים",
+          "streetCount": 36
+        },
+        {
+          "code": 2023,
+          "nameHe": "להב",
+          "streetCount": 34
+        },
+        {
+          "code": 1059,
+          "nameHe": "כסיפה",
+          "streetCount": 29
+        },
+        {
+          "code": 1255,
+          "nameHe": "לוטן",
+          "streetCount": 27
+        },
+        {
+          "code": 1376,
+          "nameHe": "באר גנים",
+          "streetCount": 26
+        },
+        {
+          "code": 1349,
+          "nameHe": "דריג'את",
+          "streetCount": 26
+        },
+        {
+          "code": 1346,
+          "nameHe": "תראבין א-צאנע(ישוב)",
+          "streetCount": 24
+        },
+        {
+          "code": 1311,
+          "nameHe": "אבשלום",
+          "streetCount": 20
+        },
+        {
+          "code": 1152,
+          "nameHe": "אשלים",
+          "streetCount": 20
+        },
+        {
+          "code": 396,
+          "nameHe": "נבטים",
+          "streetCount": 18
+        },
+        {
+          "code": 1344,
+          "nameHe": "גבעות בר",
+          "streetCount": 16
+        },
+        {
+          "code": 1260,
+          "nameHe": "רתמים",
+          "streetCount": 16
+        },
+        {
+          "code": 1176,
+          "nameHe": "ספיר",
+          "streetCount": 15
+        },
+        {
+          "code": 1156,
+          "nameHe": "סמר",
+          "streetCount": 14
+        },
+        {
+          "code": 1080,
+          "nameHe": "מבועים",
+          "streetCount": 12
+        },
+        {
+          "code": 2061,
+          "nameHe": "תדהר",
+          "streetCount": 11
+        },
+        {
+          "code": 1065,
+          "nameHe": "זמרת",
+          "streetCount": 10
+        },
+        {
+          "code": 1240,
+          "nameHe": "עין הבשור",
+          "streetCount": 10
+        },
+        {
+          "code": 1377,
+          "nameHe": "שבי דרום",
+          "streetCount": 10
+        },
+        {
+          "code": 665,
+          "nameHe": "תקומה",
+          "streetCount": 9
+        },
+        {
+          "code": 803,
+          "nameHe": "יושיביה",
+          "streetCount": 8
+        },
+        {
+          "code": 2059,
+          "nameHe": "פעמי תש\"ז",
+          "streetCount": 8
+        },
+        {
+          "code": 1287,
+          "nameHe": "שני",
+          "streetCount": 8
+        },
+        {
+          "code": 1151,
+          "nameHe": "פארן",
+          "streetCount": 7
+        },
+        {
+          "code": 865,
+          "nameHe": "שיבולים",
+          "streetCount": 7
+        },
+        {
+          "code": 1129,
+          "nameHe": "גרופית",
+          "streetCount": 6
+        },
+        {
+          "code": 1241,
+          "nameHe": "דקל",
+          "streetCount": 6
+        },
+        {
+          "code": 354,
+          "nameHe": "רביבים",
+          "streetCount": 6
+        },
+        {
+          "code": 2062,
+          "nameHe": "תאשור",
+          "streetCount": 6
+        },
+        {
+          "code": 956,
+          "nameHe": "הוזייל (שבט)",
+          "streetCount": 5
+        },
+        {
+          "code": 1223,
+          "nameHe": "שדי אברהם",
+          "streetCount": 5
+        },
+        {
+          "code": 961,
+          "nameHe": "אבו רוקייק (שבט)",
+          "streetCount": 4
+        },
+        {
+          "code": 1227,
+          "nameHe": "יתד",
+          "streetCount": 4
+        },
+        {
+          "code": 1057,
+          "nameHe": "נווה זוהר",
+          "streetCount": 4
+        },
+        {
+          "code": 2042,
+          "nameHe": "עין גדי",
+          "streetCount": 4
+        },
+        {
+          "code": 1231,
+          "nameHe": "פרי גן",
+          "streetCount": 4
+        },
+        {
+          "code": 789,
+          "nameHe": "רנן",
+          "streetCount": 4
+        },
+        {
+          "code": 2742,
+          "nameHe": "זבארגה (שבט)",
+          "streetCount": 3
+        },
+        {
+          "code": 395,
+          "nameHe": "משמר הנגב",
+          "streetCount": 3
+        },
+        {
+          "code": 413,
+          "nameHe": "צאלים",
+          "streetCount": 3
+        },
+        {
+          "code": 1378,
+          "nameHe": "שיזף",
+          "streetCount": 3
+        },
+        {
+          "code": 709,
+          "nameHe": "תפרח",
+          "streetCount": 3
+        },
+        {
+          "code": 966,
+          "nameHe": "אבו רובייעה (שבט)",
+          "streetCount": 2
+        },
+        {
+          "code": 403,
+          "nameHe": "אורים",
+          "streetCount": 2
+        },
+        {
+          "code": 736,
+          "nameHe": "גילת",
+          "streetCount": 2
+        },
+        {
+          "code": 13,
+          "nameHe": "חצבה",
+          "streetCount": 2
+        },
+        {
+          "code": 1158,
+          "nameHe": "יהל",
+          "streetCount": 2
+        },
+        {
+          "code": 866,
+          "nameHe": "יטבתה",
+          "streetCount": 2
+        },
+        {
+          "code": 840,
+          "nameHe": "כיסופים",
+          "streetCount": 2
+        },
+        {
+          "code": 1291,
+          "nameHe": "כמהין",
+          "streetCount": 2
+        },
+        {
+          "code": 1198,
+          "nameHe": "כרמים",
+          "streetCount": 2
+        },
+        {
+          "code": 1340,
+          "nameHe": "מרחב עם",
+          "streetCount": 2
+        },
+        {
+          "code": 421,
+          "nameHe": "משאבי שדה",
+          "streetCount": 2
+        },
+        {
+          "code": 1195,
+          "nameHe": "ניצנה (קהילת חינוך)",
+          "streetCount": 2
+        },
+        {
+          "code": 676,
+          "nameHe": "עין השלושה",
+          "streetCount": 2
+        },
+        {
+          "code": 1136,
+          "nameHe": "צוחר",
+          "streetCount": 2
+        },
+        {
+          "code": 885,
+          "nameHe": "שדה בוקר",
+          "streetCount": 2
+        },
+        {
+          "code": 394,
+          "nameHe": "שובל",
+          "streetCount": 2
+        },
+        {
+          "code": 970,
+          "nameHe": "תראבין א-צאנע (שבט)",
+          "streetCount": 2
+        },
+        {
+          "code": 967,
+          "nameHe": "אבו ג'ווייעד (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 935,
+          "nameHe": "אבו סריחאן (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 958,
+          "nameHe": "אבו עבדון (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 1042,
+          "nameHe": "אבו עמאר (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 932,
+          "nameHe": "אבו עמרה (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 968,
+          "nameHe": "אבו קורינאת (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 1342,
+          "nameHe": "אבו קרינאת (יישוב)",
+          "streetCount": 1
+        },
+        {
+          "code": 1375,
+          "nameHe": "אבו תלול",
+          "streetCount": 1
+        },
+        {
+          "code": 1046,
+          "nameHe": "אוהד",
+          "streetCount": 1
+        },
+        {
+          "code": 1358,
+          "nameHe": "אום בטין",
+          "streetCount": 1
+        },
+        {
+          "code": 965,
+          "nameHe": "אטרש (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 1126,
+          "nameHe": "אילות",
+          "streetCount": 1
+        },
+        {
+          "code": 1359,
+          "nameHe": "אל סייד",
+          "streetCount": 1
+        },
+        {
+          "code": 1248,
+          "nameHe": "אליפז",
+          "streetCount": 1
+        },
+        {
+          "code": 960,
+          "nameHe": "אסד (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 963,
+          "nameHe": "אעצם (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 959,
+          "nameHe": "אפיניש (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 71,
+          "nameHe": "אשבול",
+          "streetCount": 1
+        },
+        {
+          "code": 2021,
+          "nameHe": "אשל הנשיא",
+          "streetCount": 1
+        },
+        {
+          "code": 1278,
+          "nameHe": "באר מילכה",
+          "streetCount": 1
+        },
+        {
+          "code": 399,
+          "nameHe": "בארי",
+          "streetCount": 1
+        },
+        {
+          "code": 762,
+          "nameHe": "בטחה",
+          "streetCount": 1
+        },
+        {
+          "code": 1348,
+          "nameHe": "ביר הדאג'",
+          "streetCount": 1
+        },
+        {
+          "code": 723,
+          "nameHe": "בית הגדי",
+          "streetCount": 1
+        },
+        {
+          "code": 598,
+          "nameHe": "בית קמה",
+          "streetCount": 1
+        },
+        {
+          "code": 1363,
+          "nameHe": "בני נצרים",
+          "streetCount": 1
+        },
+        {
+          "code": 2060,
+          "nameHe": "ברוש",
+          "streetCount": 1
+        },
+        {
+          "code": 976,
+          "nameHe": "ג'נאביב (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 352,
+          "nameHe": "גבולות",
+          "streetCount": 1
+        },
+        {
+          "code": 2014,
+          "nameHe": "גבעולים",
+          "streetCount": 1
+        },
+        {
+          "code": 1169,
+          "nameHe": "הוואשלה (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 1261,
+          "nameHe": "הר עמשא",
+          "streetCount": 1
+        },
+        {
+          "code": 2064,
+          "nameHe": "זרועה",
+          "streetCount": 1
+        },
+        {
+          "code": 1239,
+          "nameHe": "חולית",
+          "streetCount": 1
+        },
+        {
+          "code": 397,
+          "nameHe": "חצרים",
+          "streetCount": 1
+        },
+        {
+          "code": 1232,
+          "nameHe": "יבול",
+          "streetCount": 1
+        },
+        {
+          "code": 916,
+          "nameHe": "ישע",
+          "streetCount": 1
+        },
+        {
+          "code": 1367,
+          "nameHe": "כחלה",
+          "streetCount": 1
+        },
+        {
+          "code": 1095,
+          "nameHe": "כפר מימון",
+          "streetCount": 1
+        },
+        {
+          "code": 1085,
+          "nameHe": "כרם שלום",
+          "streetCount": 1
+        },
+        {
+          "code": 829,
+          "nameHe": "מבטחים",
+          "streetCount": 1
+        },
+        {
+          "code": 695,
+          "nameHe": "מגן",
+          "streetCount": 1
+        },
+        {
+          "code": 1418,
+          "nameHe": "מחנה טלי",
+          "streetCount": 1
+        },
+        {
+          "code": 1416,
+          "nameHe": "מחנה יוכבד",
+          "streetCount": 1
+        },
+        {
+          "code": 1415,
+          "nameHe": "מחנה יפה",
+          "streetCount": 1
+        },
+        {
+          "code": 1196,
+          "nameHe": "מחנה יתיר",
+          "streetCount": 1
+        },
+        {
+          "code": 1343,
+          "nameHe": "מכחול",
+          "streetCount": 1
+        },
+        {
+          "code": 2044,
+          "nameHe": "מלילות",
+          "streetCount": 1
+        },
+        {
+          "code": 748,
+          "nameHe": "מסלול",
+          "streetCount": 1
+        },
+        {
+          "code": 939,
+          "nameHe": "מסעודין אל-עזאזמה",
+          "streetCount": 1
+        },
+        {
+          "code": 1124,
+          "nameHe": "נאות הכיכר",
+          "streetCount": 1
+        },
+        {
+          "code": 1197,
+          "nameHe": "נאות סמדר",
+          "streetCount": 1
+        },
+        {
+          "code": 1366,
+          "nameHe": "נווה",
+          "streetCount": 1
+        },
+        {
+          "code": 1279,
+          "nameHe": "נווה חריף",
+          "streetCount": 1
+        },
+        {
+          "code": 1280,
+          "nameHe": "ניצני סיני",
+          "streetCount": 1
+        },
+        {
+          "code": 402,
+          "nameHe": "ניר יצחק",
+          "streetCount": 1
+        },
+        {
+          "code": 2047,
+          "nameHe": "ניר משה",
+          "streetCount": 1
+        },
+        {
+          "code": 69,
+          "nameHe": "ניר עוז",
+          "streetCount": 1
+        },
+        {
+          "code": 2048,
+          "nameHe": "ניר עקיבא",
+          "streetCount": 1
+        },
+        {
+          "code": 602,
+          "nameHe": "נירים",
+          "streetCount": 1
+        },
+        {
+          "code": 1041,
+          "nameHe": "נצאצרה (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 1238,
+          "nameHe": "סופה",
+          "streetCount": 1
+        },
+        {
+          "code": 1170,
+          "nameHe": "סייד (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 419,
+          "nameHe": "סעד",
+          "streetCount": 1
+        },
+        {
+          "code": 1360,
+          "nameHe": "סעוה",
+          "streetCount": 1
+        },
+        {
+          "code": 957,
+          "nameHe": "עוקבי (בנו עוקבה)",
+          "streetCount": 1
+        },
+        {
+          "code": 328,
+          "nameHe": "עזוז",
+          "streetCount": 1
+        },
+        {
+          "code": 969,
+          "nameHe": "עטאוונה (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 1175,
+          "nameHe": "עידן",
+          "streetCount": 1
+        },
+        {
+          "code": 1053,
+          "nameHe": "עין חצבה",
+          "streetCount": 1
+        },
+        {
+          "code": 806,
+          "nameHe": "עין יהב",
+          "streetCount": 1
+        },
+        {
+          "code": 1251,
+          "nameHe": "עין תמר",
+          "streetCount": 1
+        },
+        {
+          "code": 1187,
+          "nameHe": "עיר אובות",
+          "streetCount": 1
+        },
+        {
+          "code": 1146,
+          "nameHe": "עלומים",
+          "streetCount": 1
+        },
+        {
+          "code": 318,
+          "nameHe": "עמיעוז",
+          "streetCount": 1
+        },
+        {
+          "code": 750,
+          "nameHe": "פדויים",
+          "streetCount": 1
+        },
+        {
+          "code": 749,
+          "nameHe": "פטיש",
+          "streetCount": 1
+        },
+        {
+          "code": 1150,
+          "nameHe": "צופר",
+          "streetCount": 1
+        },
+        {
+          "code": 1262,
+          "nameHe": "צוקים",
+          "streetCount": 1
+        },
+        {
+          "code": 1234,
+          "nameHe": "קבועה (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 964,
+          "nameHe": "קודייראת א-צאנע(שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 972,
+          "nameHe": "קוואעין (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 1052,
+          "nameHe": "קטורה",
+          "streetCount": 1
+        },
+        {
+          "code": 414,
+          "nameHe": "קלחים",
+          "streetCount": 1
+        },
+        {
+          "code": 1347,
+          "nameHe": "קצר א-סר",
+          "streetCount": 1
+        },
+        {
+          "code": 1341,
+          "nameHe": "רוח מדבר",
+          "streetCount": 1
+        },
+        {
+          "code": 713,
+          "nameHe": "רעים",
+          "streetCount": 1
+        },
+        {
+          "code": 1058,
+          "nameHe": "שדה ניצן",
+          "streetCount": 1
+        },
+        {
+          "code": 2049,
+          "nameHe": "שדה צבי",
+          "streetCount": 1
+        },
+        {
+          "code": 761,
+          "nameHe": "שובה",
+          "streetCount": 1
+        },
+        {
+          "code": 1265,
+          "nameHe": "שומריה",
+          "streetCount": 1
+        },
+        {
+          "code": 415,
+          "nameHe": "שוקדה",
+          "streetCount": 1
+        },
+        {
+          "code": 1266,
+          "nameHe": "שחרות",
+          "streetCount": 1
+        },
+        {
+          "code": 1267,
+          "nameHe": "שיטים",
+          "streetCount": 1
+        },
+        {
+          "code": 1373,
+          "nameHe": "שלווה במדבר",
+          "streetCount": 1
+        },
+        {
+          "code": 1364,
+          "nameHe": "שלומית",
+          "streetCount": 1
+        },
+        {
+          "code": 398,
+          "nameHe": "שרשרת",
+          "streetCount": 1
+        },
+        {
+          "code": 1083,
+          "nameHe": "תושיה",
+          "streetCount": 1
+        },
+        {
+          "code": 1051,
+          "nameHe": "תלמי אליהו",
+          "streetCount": 1
+        },
+        {
+          "code": 2050,
+          "nameHe": "תלמי ביל\"ו",
+          "streetCount": 1
+        },
+        {
+          "code": 1237,
+          "nameHe": "תלמי יוסף",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 11,
+      "regionName": "ירושלים",
+      "cityCount": 70,
+      "citiesWithStreets": 70,
+      "streetCount": 5754,
+      "topStreetNames": [
+        {
+          "nameHe": "השקד",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "הגפן",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "האלה",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "הברוש",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "האגוז",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "החרוב",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "התמר",
+          "localityCount": 6
+        }
+      ],
+      "cities": [
+        {
+          "code": 3000,
+          "nameHe": "ירושלים",
+          "streetCount": 4383
+        },
+        {
+          "code": 2610,
+          "nameHe": "בית שמש",
+          "streetCount": 461
+        },
+        {
+          "code": 1015,
+          "nameHe": "מבשרת ציון",
+          "streetCount": 186
+        },
+        {
+          "code": 1113,
+          "nameHe": "צור הדסה",
+          "streetCount": 78
+        },
+        {
+          "code": 472,
+          "nameHe": "אבו גוש",
+          "streetCount": 69
+        },
+        {
+          "code": 521,
+          "nameHe": "עין נקובא",
+          "streetCount": 62
+        },
+        {
+          "code": 514,
+          "nameHe": "עין ראפה",
+          "streetCount": 56
+        },
+        {
+          "code": 693,
+          "nameHe": "נתיב הל\"ה",
+          "streetCount": 42
+        },
+        {
+          "code": 1137,
+          "nameHe": "קרית יערים",
+          "streetCount": 35
+        },
+        {
+          "code": 405,
+          "nameHe": "נווה אילן",
+          "streetCount": 27
+        },
+        {
+          "code": 1362,
+          "nameHe": "גבעות עדן",
+          "streetCount": 20
+        },
+        {
+          "code": 208,
+          "nameHe": "מוצא עילית",
+          "streetCount": 20
+        },
+        {
+          "code": 780,
+          "nameHe": "אורה",
+          "streetCount": 18
+        },
+        {
+          "code": 710,
+          "nameHe": "בית זית",
+          "streetCount": 18
+        },
+        {
+          "code": 771,
+          "nameHe": "מבוא ביתר",
+          "streetCount": 18
+        },
+        {
+          "code": 779,
+          "nameHe": "עמינדב",
+          "streetCount": 17
+        },
+        {
+          "code": 364,
+          "nameHe": "כפר אוריה",
+          "streetCount": 16
+        },
+        {
+          "code": 825,
+          "nameHe": "נס הרים",
+          "streetCount": 16
+        },
+        {
+          "code": 787,
+          "nameHe": "גבעת יערים",
+          "streetCount": 15
+        },
+        {
+          "code": 52,
+          "nameHe": "לוזית",
+          "streetCount": 15
+        },
+        {
+          "code": 1114,
+          "nameHe": "שריגים (לי-און)",
+          "streetCount": 15
+        },
+        {
+          "code": 796,
+          "nameHe": "צלפון",
+          "streetCount": 14
+        },
+        {
+          "code": 456,
+          "nameHe": "שורש",
+          "streetCount": 14
+        },
+        {
+          "code": 783,
+          "nameHe": "אבן ספיר",
+          "streetCount": 13
+        },
+        {
+          "code": 462,
+          "nameHe": "טל שחר",
+          "streetCount": 13
+        },
+        {
+          "code": 1134,
+          "nameHe": "יד השמונה",
+          "streetCount": 12
+        },
+        {
+          "code": 672,
+          "nameHe": "בית נקופה",
+          "streetCount": 11
+        },
+        {
+          "code": 776,
+          "nameHe": "מחסיה",
+          "streetCount": 10
+        },
+        {
+          "code": 742,
+          "nameHe": "מסילת ציון",
+          "streetCount": 8
+        },
+        {
+          "code": 741,
+          "nameHe": "שואבה",
+          "streetCount": 8
+        },
+        {
+          "code": 823,
+          "nameHe": "בר גיורא",
+          "streetCount": 7
+        },
+        {
+          "code": 809,
+          "nameHe": "נחם",
+          "streetCount": 7
+        },
+        {
+          "code": 799,
+          "nameHe": "זכריה",
+          "streetCount": 5
+        },
+        {
+          "code": 127,
+          "nameHe": "רמת רחל",
+          "streetCount": 4
+        },
+        {
+          "code": 752,
+          "nameHe": "תעוז",
+          "streetCount": 4
+        },
+        {
+          "code": 751,
+          "nameHe": "בית מאיר",
+          "streetCount": 2
+        },
+        {
+          "code": 465,
+          "nameHe": "צובה",
+          "streetCount": 2
+        },
+        {
+          "code": 1070,
+          "nameHe": "אביעזר",
+          "streetCount": 1
+        },
+        {
+          "code": 1123,
+          "nameHe": "אדרת",
+          "streetCount": 1
+        },
+        {
+          "code": 886,
+          "nameHe": "איתנים",
+          "streetCount": 1
+        },
+        {
+          "code": 740,
+          "nameHe": "אשתאול",
+          "streetCount": 1
+        },
+        {
+          "code": 864,
+          "nameHe": "בקוע",
+          "streetCount": 1
+        },
+        {
+          "code": 919,
+          "nameHe": "גבעת ישעיהו",
+          "streetCount": 1
+        },
+        {
+          "code": 566,
+          "nameHe": "גבעת שמש",
+          "streetCount": 1
+        },
+        {
+          "code": 1043,
+          "nameHe": "גיזו",
+          "streetCount": 1
+        },
+        {
+          "code": 39,
+          "nameHe": "גפן",
+          "streetCount": 1
+        },
+        {
+          "code": 493,
+          "nameHe": "דייר ראפאת",
+          "streetCount": 1
+        },
+        {
+          "code": 464,
+          "nameHe": "הראל",
+          "streetCount": 1
+        },
+        {
+          "code": 816,
+          "nameHe": "זנוח",
+          "streetCount": 1
+        },
+        {
+          "code": 1144,
+          "nameHe": "ידידה",
+          "streetCount": 1
+        },
+        {
+          "code": 805,
+          "nameHe": "ישעי",
+          "streetCount": 1
+        },
+        {
+          "code": 859,
+          "nameHe": "כסלון",
+          "streetCount": 1
+        },
+        {
+          "code": 1325,
+          "nameHe": "כפר זוהרים",
+          "streetCount": 1
+        },
+        {
+          "code": 822,
+          "nameHe": "מטע",
+          "streetCount": 1
+        },
+        {
+          "code": 286,
+          "nameHe": "מעלה החמישה",
+          "streetCount": 1
+        },
+        {
+          "code": 1071,
+          "nameHe": "נווה מיכאל",
+          "streetCount": 1
+        },
+        {
+          "code": 1259,
+          "nameHe": "נווה שלום",
+          "streetCount": 1
+        },
+        {
+          "code": 59,
+          "nameHe": "נחושה",
+          "streetCount": 1
+        },
+        {
+          "code": 777,
+          "nameHe": "נחשון",
+          "streetCount": 1
+        },
+        {
+          "code": 1254,
+          "nameHe": "נטף",
+          "streetCount": 1
+        },
+        {
+          "code": 794,
+          "nameHe": "עגור",
+          "streetCount": 1
+        },
+        {
+          "code": 1056,
+          "nameHe": "עין כרם-בי\"ס חקלאי",
+          "streetCount": 1
+        },
+        {
+          "code": 1079,
+          "nameHe": "צפרירים",
+          "streetCount": 1
+        },
+        {
+          "code": 567,
+          "nameHe": "צרעה",
+          "streetCount": 1
+        },
+        {
+          "code": 2039,
+          "nameHe": "קרית יערים(מוסד)",
+          "streetCount": 1
+        },
+        {
+          "code": 78,
+          "nameHe": "קרית ענבים",
+          "streetCount": 1
+        },
+        {
+          "code": 460,
+          "nameHe": "רמת רזיאל",
+          "streetCount": 1
+        },
+        {
+          "code": 27,
+          "nameHe": "שדות מיכה",
+          "streetCount": 1
+        },
+        {
+          "code": 10,
+          "nameHe": "תירוש",
+          "streetCount": 1
+        },
+        {
+          "code": 778,
+          "nameHe": "תרום",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 42,
+      "regionName": "פתח תקווה",
+      "cityCount": 54,
+      "citiesWithStreets": 54,
+      "streetCount": 4545,
+      "topStreetNames": [
+        {
+          "nameHe": "הגפן",
+          "localityCount": 15
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 14
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "הברוש",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "הכלנית",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "הערבה",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "הדקל",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "התמר",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "הבנים",
+          "localityCount": 9
+        }
+      ],
+      "cities": [
+        {
+          "code": 7900,
+          "nameHe": "פתח תקווה",
+          "streetCount": 1170
+        },
+        {
+          "code": 6900,
+          "nameHe": "כפר סבא",
+          "streetCount": 587
+        },
+        {
+          "code": 9700,
+          "nameHe": "הוד השרון",
+          "streetCount": 471
+        },
+        {
+          "code": 2640,
+          "nameHe": "ראש העין",
+          "streetCount": 448
+        },
+        {
+          "code": 8700,
+          "nameHe": "רעננה",
+          "streetCount": 410
+        },
+        {
+          "code": 634,
+          "nameHe": "כפר קאסם",
+          "streetCount": 184
+        },
+        {
+          "code": 9400,
+          "nameHe": "יהוד-מונוסון",
+          "streetCount": 168
+        },
+        {
+          "code": 1224,
+          "nameHe": "כוכב יאיר-צור יגאל",
+          "streetCount": 143
+        },
+        {
+          "code": 681,
+          "nameHe": "גבעת שמואל",
+          "streetCount": 117
+        },
+        {
+          "code": 587,
+          "nameHe": "סביון",
+          "streetCount": 91
+        },
+        {
+          "code": 627,
+          "nameHe": "ג'לג'וליה",
+          "streetCount": 87
+        },
+        {
+          "code": 229,
+          "nameHe": "גני תקווה",
+          "streetCount": 80
+        },
+        {
+          "code": 1309,
+          "nameHe": "אלעד",
+          "streetCount": 71
+        },
+        {
+          "code": 633,
+          "nameHe": "כפר ברא",
+          "streetCount": 40
+        },
+        {
+          "code": 206,
+          "nameHe": "רמות השבים",
+          "streetCount": 34
+        },
+        {
+          "code": 1315,
+          "nameHe": "מתן",
+          "streetCount": 26
+        },
+        {
+          "code": 2038,
+          "nameHe": "ברקת",
+          "streetCount": 21
+        },
+        {
+          "code": 284,
+          "nameHe": "שדה ורבורג",
+          "streetCount": 20
+        },
+        {
+          "code": 722,
+          "nameHe": "מגשימים",
+          "streetCount": 19
+        },
+        {
+          "code": 2035,
+          "nameHe": "עדנים",
+          "streetCount": 18
+        },
+        {
+          "code": 1148,
+          "nameHe": "צור נתן",
+          "streetCount": 18
+        },
+        {
+          "code": 2015,
+          "nameHe": "שדי חמד",
+          "streetCount": 18
+        },
+        {
+          "code": 841,
+          "nameHe": "אלישמע",
+          "streetCount": 17
+        },
+        {
+          "code": 239,
+          "nameHe": "גן חיים",
+          "streetCount": 17
+        },
+        {
+          "code": 606,
+          "nameHe": "מזור",
+          "streetCount": 16
+        },
+        {
+          "code": 198,
+          "nameHe": "צופית",
+          "streetCount": 16
+        },
+        {
+          "code": 616,
+          "nameHe": "רינתיה",
+          "streetCount": 16
+        },
+        {
+          "code": 717,
+          "nameHe": "חגור",
+          "streetCount": 15
+        },
+        {
+          "code": 183,
+          "nameHe": "ירקונה",
+          "streetCount": 15
+        },
+        {
+          "code": 98,
+          "nameHe": "כפר מל\"ל",
+          "streetCount": 15
+        },
+        {
+          "code": 249,
+          "nameHe": "כפר סירקין",
+          "streetCount": 15
+        },
+        {
+          "code": 802,
+          "nameHe": "גבעת כ\"ח",
+          "streetCount": 14
+        },
+        {
+          "code": 718,
+          "nameHe": "ירחיב",
+          "streetCount": 14
+        },
+        {
+          "code": 1236,
+          "nameHe": "נירית",
+          "streetCount": 14
+        },
+        {
+          "code": 218,
+          "nameHe": "גני עם",
+          "streetCount": 13
+        },
+        {
+          "code": 686,
+          "nameHe": "נווה ימין",
+          "streetCount": 13
+        },
+        {
+          "code": 449,
+          "nameHe": "נחלים",
+          "streetCount": 13
+        },
+        {
+          "code": 448,
+          "nameHe": "בני עטרות",
+          "streetCount": 12
+        },
+        {
+          "code": 1345,
+          "nameHe": "צור יצחק",
+          "streetCount": 12
+        },
+        {
+          "code": 207,
+          "nameHe": "גבעת ח\"ן",
+          "streetCount": 11
+        },
+        {
+          "code": 230,
+          "nameHe": "מעש",
+          "streetCount": 10
+        },
+        {
+          "code": 257,
+          "nameHe": "נופך",
+          "streetCount": 10
+        },
+        {
+          "code": 858,
+          "nameHe": "נווה ירק",
+          "streetCount": 9
+        },
+        {
+          "code": 128,
+          "nameHe": "גת רימון",
+          "streetCount": 5
+        },
+        {
+          "code": 450,
+          "nameHe": "בארות יצחק",
+          "streetCount": 2
+        },
+        {
+          "code": 1076,
+          "nameHe": "בית ברל",
+          "streetCount": 2
+        },
+        {
+          "code": 716,
+          "nameHe": "אייל",
+          "streetCount": 1
+        },
+        {
+          "code": 870,
+          "nameHe": "גבעת השלושה",
+          "streetCount": 1
+        },
+        {
+          "code": 355,
+          "nameHe": "חורשים",
+          "streetCount": 1
+        },
+        {
+          "code": 663,
+          "nameHe": "טירת יהודה",
+          "streetCount": 1
+        },
+        {
+          "code": 705,
+          "nameHe": "נחשונים",
+          "streetCount": 1
+        },
+        {
+          "code": 808,
+          "nameHe": "ניר אליהו",
+          "streetCount": 1
+        },
+        {
+          "code": 871,
+          "nameHe": "עינת",
+          "streetCount": 1
+        },
+        {
+          "code": 184,
+          "nameHe": "רמת הכובש",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 32,
+      "regionName": "חדרה",
+      "cityCount": 68,
+      "citiesWithStreets": 68,
+      "streetCount": 4481,
+      "topStreetNames": [
+        {
+          "nameHe": "הזית",
+          "localityCount": 16
+        },
+        {
+          "nameHe": "הגפן",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "האלון",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "השקד",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "החרוב",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "האורן",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "הברוש",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "התמר",
+          "localityCount": 7
+        }
+      ],
+      "cities": [
+        {
+          "code": 6500,
+          "nameHe": "חדרה",
+          "streetCount": 673
+        },
+        {
+          "code": 2710,
+          "nameHe": "אום אל-פחם",
+          "streetCount": 475
+        },
+        {
+          "code": 7800,
+          "nameHe": "פרדס חנה-כרכור",
+          "streetCount": 462
+        },
+        {
+          "code": 654,
+          "nameHe": "כפר קרע",
+          "streetCount": 425
+        },
+        {
+          "code": 637,
+          "nameHe": "ערערה",
+          "streetCount": 276
+        },
+        {
+          "code": 628,
+          "nameHe": "ג'ת",
+          "streetCount": 261
+        },
+        {
+          "code": 9300,
+          "nameHe": "זכרון יעקב",
+          "streetCount": 242
+        },
+        {
+          "code": 9800,
+          "nameHe": "בנימינה-גבעת עדה",
+          "streetCount": 235
+        },
+        {
+          "code": 6000,
+          "nameHe": "באקה אל-גרביה",
+          "streetCount": 229
+        },
+        {
+          "code": 1167,
+          "nameHe": "קיסריה",
+          "streetCount": 154
+        },
+        {
+          "code": 1020,
+          "nameHe": "אור עקיבא",
+          "streetCount": 142
+        },
+        {
+          "code": 53,
+          "nameHe": "עתלית",
+          "streetCount": 141
+        },
+        {
+          "code": 1326,
+          "nameHe": "בסמ\"ה",
+          "streetCount": 106
+        },
+        {
+          "code": 541,
+          "nameHe": "ג'סר א-זרקא",
+          "streetCount": 81
+        },
+        {
+          "code": 1247,
+          "nameHe": "חריש",
+          "streetCount": 64
+        },
+        {
+          "code": 344,
+          "nameHe": "מענית",
+          "streetCount": 43
+        },
+        {
+          "code": 769,
+          "nameHe": "ניר עציון",
+          "streetCount": 32
+        },
+        {
+          "code": 537,
+          "nameHe": "פוריידיס",
+          "streetCount": 30
+        },
+        {
+          "code": 375,
+          "nameHe": "מגל",
+          "streetCount": 29
+        },
+        {
+          "code": 312,
+          "nameHe": "נווה ים",
+          "streetCount": 28
+        },
+        {
+          "code": 1243,
+          "nameHe": "קציר",
+          "streetCount": 28
+        },
+        {
+          "code": 1327,
+          "nameHe": "מעלה עירון",
+          "streetCount": 26
+        },
+        {
+          "code": 1370,
+          "nameHe": "מצפה אילן",
+          "streetCount": 24
+        },
+        {
+          "code": 225,
+          "nameHe": "גן השומרון",
+          "streetCount": 23
+        },
+        {
+          "code": 2003,
+          "nameHe": "תלמי אלעזר",
+          "streetCount": 20
+        },
+        {
+          "code": 683,
+          "nameHe": "גבע כרמל",
+          "streetCount": 18
+        },
+        {
+          "code": 800,
+          "nameHe": "בית חנניה",
+          "streetCount": 15
+        },
+        {
+          "code": 189,
+          "nameHe": "כפר פינס",
+          "streetCount": 15
+        },
+        {
+          "code": 689,
+          "nameHe": "מגדים",
+          "streetCount": 14
+        },
+        {
+          "code": 33,
+          "nameHe": "בת שלמה",
+          "streetCount": 13
+        },
+        {
+          "code": 675,
+          "nameHe": "הבונים",
+          "streetCount": 12
+        },
+        {
+          "code": 580,
+          "nameHe": "כרם מהר\"ל",
+          "streetCount": 12
+        },
+        {
+          "code": 1128,
+          "nameHe": "מי עמי",
+          "streetCount": 12
+        },
+        {
+          "code": 810,
+          "nameHe": "עופר",
+          "streetCount": 12
+        },
+        {
+          "code": 360,
+          "nameHe": "גבעת ניל\"י",
+          "streetCount": 11
+        },
+        {
+          "code": 223,
+          "nameHe": "עין עירון",
+          "streetCount": 11
+        },
+        {
+          "code": 679,
+          "nameHe": "אביאל",
+          "streetCount": 10
+        },
+        {
+          "code": 2008,
+          "nameHe": "שדה יצחק",
+          "streetCount": 10
+        },
+        {
+          "code": 612,
+          "nameHe": "צרופה",
+          "streetCount": 9
+        },
+        {
+          "code": 687,
+          "nameHe": "עין איילה",
+          "streetCount": 8
+        },
+        {
+          "code": 1316,
+          "nameHe": "אל-עריאן",
+          "streetCount": 7
+        },
+        {
+          "code": 773,
+          "nameHe": "עמיקם",
+          "streetCount": 6
+        },
+        {
+          "code": 738,
+          "nameHe": "דור",
+          "streetCount": 4
+        },
+        {
+          "code": 317,
+          "nameHe": "בית אורן",
+          "streetCount": 3
+        },
+        {
+          "code": 694,
+          "nameHe": "מעגן מיכאל",
+          "streetCount": 3
+        },
+        {
+          "code": 868,
+          "nameHe": "אלוני יצחק",
+          "streetCount": 2
+        },
+        {
+          "code": 433,
+          "nameHe": "נחשולים",
+          "streetCount": 2
+        },
+        {
+          "code": 426,
+          "nameHe": "עין כרמל",
+          "streetCount": 2
+        },
+        {
+          "code": 327,
+          "nameHe": "שדות ים",
+          "streetCount": 2
+        },
+        {
+          "code": 2024,
+          "nameHe": "אום אל-קוטוף",
+          "streetCount": 1
+        },
+        {
+          "code": 212,
+          "nameHe": "בית צבי",
+          "streetCount": 1
+        },
+        {
+          "code": 617,
+          "nameHe": "ברקאי",
+          "streetCount": 1
+        },
+        {
+          "code": 72,
+          "nameHe": "גן שמואל",
+          "streetCount": 1
+        },
+        {
+          "code": 434,
+          "nameHe": "החותרים",
+          "streetCount": 1
+        },
+        {
+          "code": 310,
+          "nameHe": "כפר גליקסון",
+          "streetCount": 1
+        },
+        {
+          "code": 715,
+          "nameHe": "להבות חביבה",
+          "streetCount": 1
+        },
+        {
+          "code": 2055,
+          "nameHe": "מאור",
+          "streetCount": 1
+        },
+        {
+          "code": 102,
+          "nameHe": "מאיר שפיה",
+          "streetCount": 1
+        },
+        {
+          "code": 649,
+          "nameHe": "מייסר",
+          "streetCount": 1
+        },
+        {
+          "code": 290,
+          "nameHe": "מעין צבי",
+          "streetCount": 1
+        },
+        {
+          "code": 648,
+          "nameHe": "מצר",
+          "streetCount": 1
+        },
+        {
+          "code": 213,
+          "nameHe": "משמרות",
+          "streetCount": 1
+        },
+        {
+          "code": 926,
+          "nameHe": "נווה אבות",
+          "streetCount": 1
+        },
+        {
+          "code": 74,
+          "nameHe": "עין הוד",
+          "streetCount": 1
+        },
+        {
+          "code": 1320,
+          "nameHe": "עין חוד",
+          "streetCount": 1
+        },
+        {
+          "code": 139,
+          "nameHe": "עין שמר",
+          "streetCount": 1
+        },
+        {
+          "code": 444,
+          "nameHe": "רגבים",
+          "streetCount": 1
+        },
+        {
+          "code": 921,
+          "nameHe": "שער מנשה",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 51,
+      "regionName": "תל אביב",
+      "cityCount": 5,
+      "citiesWithStreets": 5,
+      "streetCount": 4036,
+      "topStreetNames": [
+        {
+          "nameHe": "קרן היסוד",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "אוסישקין",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אופיר",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אז\"ר",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אחד העם",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אלי כהן",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "ארלוזורוב",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "בלפור",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "בר יוחאי",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "בר כוכבא",
+          "localityCount": 3
+        }
+      ],
+      "cities": [
+        {
+          "code": 5000,
+          "nameHe": "תל אביב - יפו",
+          "streetCount": 2768
+        },
+        {
+          "code": 6400,
+          "nameHe": "הרצליה",
+          "streetCount": 775
+        },
+        {
+          "code": 2650,
+          "nameHe": "רמת השרון",
+          "streetCount": 432
+        },
+        {
+          "code": 267,
+          "nameHe": "כפר שמריהו",
+          "streetCount": 60
+        },
+        {
+          "code": 346,
+          "nameHe": "גליל ים",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 44,
+      "regionName": "רחובות",
+      "cityCount": 50,
+      "citiesWithStreets": 50,
+      "streetCount": 4030,
+      "topStreetNames": [
+        {
+          "nameHe": "הגפן",
+          "localityCount": 18
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 17
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 17
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 13
+        },
+        {
+          "nameHe": "התמר",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "הדקל",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "המייסדים",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "דולב",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "האורן",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "האלה",
+          "localityCount": 8
+        }
+      ],
+      "cities": [
+        {
+          "code": 8300,
+          "nameHe": "ראשון לציון",
+          "streetCount": 1344
+        },
+        {
+          "code": 8400,
+          "nameHe": "רחובות",
+          "streetCount": 698
+        },
+        {
+          "code": 7200,
+          "nameHe": "נס ציונה",
+          "streetCount": 320
+        },
+        {
+          "code": 2550,
+          "nameHe": "גדרה",
+          "streetCount": 319
+        },
+        {
+          "code": 2660,
+          "nameHe": "יבנה",
+          "streetCount": 271
+        },
+        {
+          "code": 166,
+          "nameHe": "גן יבנה",
+          "streetCount": 257
+        },
+        {
+          "code": 28,
+          "nameHe": "מזכרת בתיה",
+          "streetCount": 147
+        },
+        {
+          "code": 469,
+          "nameHe": "קרית עקרון",
+          "streetCount": 114
+        },
+        {
+          "code": 1066,
+          "nameHe": "בני עי\"ש",
+          "streetCount": 75
+        },
+        {
+          "code": 577,
+          "nameHe": "יד בנימין",
+          "streetCount": 54
+        },
+        {
+          "code": 1336,
+          "nameHe": "אירוס",
+          "streetCount": 41
+        },
+        {
+          "code": 592,
+          "nameHe": "בני דרום",
+          "streetCount": 38
+        },
+        {
+          "code": 720,
+          "nameHe": "ניר גלים",
+          "streetCount": 27
+        },
+        {
+          "code": 588,
+          "nameHe": "בני ראם",
+          "streetCount": 24
+        },
+        {
+          "code": 591,
+          "nameHe": "עשרת",
+          "streetCount": 22
+        },
+        {
+          "code": 177,
+          "nameHe": "כפר ביל\"ו",
+          "streetCount": 21
+        },
+        {
+          "code": 440,
+          "nameHe": "יסודות",
+          "streetCount": 20
+        },
+        {
+          "code": 202,
+          "nameHe": "בית עובד",
+          "streetCount": 18
+        },
+        {
+          "code": 363,
+          "nameHe": "חפץ חיים",
+          "streetCount": 18
+        },
+        {
+          "code": 615,
+          "nameHe": "קדרון",
+          "streetCount": 17
+        },
+        {
+          "code": 764,
+          "nameHe": "כפר מרדכי",
+          "streetCount": 15
+        },
+        {
+          "code": 760,
+          "nameHe": "בן זכאי",
+          "streetCount": 14
+        },
+        {
+          "code": 1371,
+          "nameHe": "גני טל",
+          "streetCount": 14
+        },
+        {
+          "code": 765,
+          "nameHe": "משגב דב",
+          "streetCount": 13
+        },
+        {
+          "code": 853,
+          "nameHe": "גאליה",
+          "streetCount": 10
+        },
+        {
+          "code": 582,
+          "nameHe": "כפר הנגיד",
+          "streetCount": 10
+        },
+        {
+          "code": 731,
+          "nameHe": "מישר",
+          "streetCount": 10
+        },
+        {
+          "code": 1372,
+          "nameHe": "נצר חזני",
+          "streetCount": 10
+        },
+        {
+          "code": 2033,
+          "nameHe": "בית חלקיה",
+          "streetCount": 9
+        },
+        {
+          "code": 147,
+          "nameHe": "גבעת ברנר",
+          "streetCount": 9
+        },
+        {
+          "code": 862,
+          "nameHe": "גני יוחנן",
+          "streetCount": 9
+        },
+        {
+          "code": 555,
+          "nameHe": "שדמה",
+          "streetCount": 8
+        },
+        {
+          "code": 562,
+          "nameHe": "בית אלעזרי",
+          "streetCount": 7
+        },
+        {
+          "code": 571,
+          "nameHe": "בית גמליאל",
+          "streetCount": 7
+        },
+        {
+          "code": 159,
+          "nameHe": "בית חנן",
+          "streetCount": 7
+        },
+        {
+          "code": 196,
+          "nameHe": "גיבתון",
+          "streetCount": 7
+        },
+        {
+          "code": 1072,
+          "nameHe": "גן הדרום",
+          "streetCount": 6
+        },
+        {
+          "code": 857,
+          "nameHe": "כפר אביב",
+          "streetCount": 5
+        },
+        {
+          "code": 597,
+          "nameHe": "פלמחים",
+          "streetCount": 3
+        },
+        {
+          "code": 334,
+          "nameHe": "קבוצת יבנה",
+          "streetCount": 2
+        },
+        {
+          "code": 848,
+          "nameHe": "בית רבן",
+          "streetCount": 1
+        },
+        {
+          "code": 685,
+          "nameHe": "בניה",
+          "streetCount": 1
+        },
+        {
+          "code": 311,
+          "nameHe": "גן שורק",
+          "streetCount": 1
+        },
+        {
+          "code": 144,
+          "nameHe": "גן שלמה",
+          "streetCount": 1
+        },
+        {
+          "code": 1094,
+          "nameHe": "כרם ביבנה (ישיבה)",
+          "streetCount": 1
+        },
+        {
+          "code": 1411,
+          "nameHe": "מחנה הילה",
+          "streetCount": 1
+        },
+        {
+          "code": 1412,
+          "nameHe": "מחנה תל נוף",
+          "streetCount": 1
+        },
+        {
+          "code": 174,
+          "nameHe": "נטעים",
+          "streetCount": 1
+        },
+        {
+          "code": 156,
+          "nameHe": "עיינות",
+          "streetCount": 1
+        },
+        {
+          "code": 1111,
+          "nameHe": "צופיה",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 31,
+      "regionName": "חיפה",
+      "cityCount": 26,
+      "citiesWithStreets": 26,
+      "streetCount": 3729,
+      "topStreetNames": [
+        {
+          "nameHe": "הזית",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "הדס",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "זבולון",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "האלה",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "הגפן",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "המייסדים",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "המעפילים",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "חבצלת",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "שרת משה",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "אושה",
+          "localityCount": 5
+        }
+      ],
+      "cities": [
+        {
+          "code": 4000,
+          "nameHe": "חיפה",
+          "streetCount": 1439
+        },
+        {
+          "code": 494,
+          "nameHe": "דאלית אל-כרמל",
+          "streetCount": 414
+        },
+        {
+          "code": 6800,
+          "nameHe": "קרית אתא",
+          "streetCount": 352
+        },
+        {
+          "code": 534,
+          "nameHe": "עספיא",
+          "streetCount": 274
+        },
+        {
+          "code": 9500,
+          "nameHe": "קרית ביאליק",
+          "streetCount": 188
+        },
+        {
+          "code": 9600,
+          "nameHe": "קרית ים",
+          "streetCount": 181
+        },
+        {
+          "code": 2500,
+          "nameHe": "נשר",
+          "streetCount": 154
+        },
+        {
+          "code": 2300,
+          "nameHe": "קרית טבעון",
+          "streetCount": 146
+        },
+        {
+          "code": 8200,
+          "nameHe": "קרית מוצקין",
+          "streetCount": 143
+        },
+        {
+          "code": 2100,
+          "nameHe": "טירת כרמל",
+          "streetCount": 141
+        },
+        {
+          "code": 96,
+          "nameHe": "יגור",
+          "streetCount": 66
+        },
+        {
+          "code": 922,
+          "nameHe": "רכסים",
+          "streetCount": 55
+        },
+        {
+          "code": 237,
+          "nameHe": "שער העמקים",
+          "streetCount": 53
+        },
+        {
+          "code": 278,
+          "nameHe": "אושה",
+          "streetCount": 34
+        },
+        {
+          "code": 1284,
+          "nameHe": "נופית",
+          "streetCount": 29
+        },
+        {
+          "code": 652,
+          "nameHe": "אבטין",
+          "streetCount": 23
+        },
+        {
+          "code": 112,
+          "nameHe": "כפר חסידים א'",
+          "streetCount": 16
+        },
+        {
+          "code": 220,
+          "nameHe": "כפר ביאליק",
+          "streetCount": 11
+        },
+        {
+          "code": 178,
+          "nameHe": "רמת יוחנן",
+          "streetCount": 3
+        },
+        {
+          "code": 882,
+          "nameHe": "אורנים",
+          "streetCount": 1
+        },
+        {
+          "code": 1321,
+          "nameHe": "ח'ואלד",
+          "streetCount": 1
+        },
+        {
+          "code": 427,
+          "nameHe": "כפר גלים",
+          "streetCount": 1
+        },
+        {
+          "code": 254,
+          "nameHe": "כפר המכבי",
+          "streetCount": 1
+        },
+        {
+          "code": 890,
+          "nameHe": "כפר הנוער הדתי",
+          "streetCount": 1
+        },
+        {
+          "code": 889,
+          "nameHe": "כפר חסידים ב'",
+          "streetCount": 1
+        },
+        {
+          "code": 990,
+          "nameHe": "ראס עלי",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 41,
+      "regionName": "השרון",
+      "cityCount": 87,
+      "citiesWithStreets": 87,
+      "streetCount": 3672,
+      "topStreetNames": [
+        {
+          "nameHe": "הרימון",
+          "localityCount": 23
+        },
+        {
+          "nameHe": "הגפן",
+          "localityCount": 18
+        },
+        {
+          "nameHe": "האורן",
+          "localityCount": 17
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 16
+        },
+        {
+          "nameHe": "הדקל",
+          "localityCount": 14
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 14
+        },
+        {
+          "nameHe": "התמר",
+          "localityCount": 14
+        },
+        {
+          "nameHe": "החרוב",
+          "localityCount": 13
+        },
+        {
+          "nameHe": "האלון",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "הראשונים",
+          "localityCount": 12
+        }
+      ],
+      "cities": [
+        {
+          "code": 7400,
+          "nameHe": "נתניה",
+          "streetCount": 1049
+        },
+        {
+          "code": 2720,
+          "nameHe": "טירה",
+          "streetCount": 439
+        },
+        {
+          "code": 195,
+          "nameHe": "קדימה-צורן",
+          "streetCount": 256
+        },
+        {
+          "code": 182,
+          "nameHe": "אבן יהודה",
+          "streetCount": 233
+        },
+        {
+          "code": 168,
+          "nameHe": "כפר יונה",
+          "streetCount": 193
+        },
+        {
+          "code": 638,
+          "nameHe": "קלנסווה",
+          "streetCount": 185
+        },
+        {
+          "code": 154,
+          "nameHe": "תל מונד",
+          "streetCount": 138
+        },
+        {
+          "code": 171,
+          "nameHe": "פרדסיה",
+          "streetCount": 102
+        },
+        {
+          "code": 1319,
+          "nameHe": "בת חפר",
+          "streetCount": 48
+        },
+        {
+          "code": 41,
+          "nameHe": "אליכין",
+          "streetCount": 47
+        },
+        {
+          "code": 326,
+          "nameHe": "בית יצחק-שער חפר",
+          "streetCount": 43
+        },
+        {
+          "code": 447,
+          "nameHe": "נורדיה",
+          "streetCount": 39
+        },
+        {
+          "code": 276,
+          "nameHe": "צור משה",
+          "streetCount": 38
+        },
+        {
+          "code": 661,
+          "nameHe": "שער אפרים",
+          "streetCount": 31
+        },
+        {
+          "code": 418,
+          "nameHe": "בני ציון",
+          "streetCount": 30
+        },
+        {
+          "code": 157,
+          "nameHe": "עין ורד",
+          "streetCount": 30
+        },
+        {
+          "code": 758,
+          "nameHe": "יד חנה",
+          "streetCount": 28
+        },
+        {
+          "code": 190,
+          "nameHe": "כפר ויתקין",
+          "streetCount": 28
+        },
+        {
+          "code": 386,
+          "nameHe": "בני דרור",
+          "streetCount": 26
+        },
+        {
+          "code": 880,
+          "nameHe": "עין שריד",
+          "streetCount": 26
+        },
+        {
+          "code": 247,
+          "nameHe": "רשפון",
+          "streetCount": 26
+        },
+        {
+          "code": 175,
+          "nameHe": "אביחיל",
+          "streetCount": 25
+        },
+        {
+          "code": 162,
+          "nameHe": "חירות",
+          "streetCount": 25
+        },
+        {
+          "code": 446,
+          "nameHe": "אודים",
+          "streetCount": 24
+        },
+        {
+          "code": 549,
+          "nameHe": "גנות הדר",
+          "streetCount": 22
+        },
+        {
+          "code": 191,
+          "nameHe": "הדר עם",
+          "streetCount": 22
+        },
+        {
+          "code": 2002,
+          "nameHe": "תנובות",
+          "streetCount": 22
+        },
+        {
+          "code": 2043,
+          "nameHe": "בחן",
+          "streetCount": 21
+        },
+        {
+          "code": 2730,
+          "nameHe": "טייבה",
+          "streetCount": 21
+        },
+        {
+          "code": 753,
+          "nameHe": "ינוב",
+          "streetCount": 19
+        },
+        {
+          "code": 233,
+          "nameHe": "כפר ידידיה",
+          "streetCount": 19
+        },
+        {
+          "code": 767,
+          "nameHe": "פורת",
+          "streetCount": 19
+        },
+        {
+          "code": 877,
+          "nameHe": "בית חירות",
+          "streetCount": 18
+        },
+        {
+          "code": 187,
+          "nameHe": "כפר הס",
+          "streetCount": 18
+        },
+        {
+          "code": 288,
+          "nameHe": "בית יהושע",
+          "streetCount": 17
+        },
+        {
+          "code": 389,
+          "nameHe": "בצרה",
+          "streetCount": 17
+        },
+        {
+          "code": 379,
+          "nameHe": "גאולים",
+          "streetCount": 16
+        },
+        {
+          "code": 382,
+          "nameHe": "מכמורת",
+          "streetCount": 16
+        },
+        {
+          "code": 734,
+          "nameHe": "גן יאשיה",
+          "streetCount": 15
+        },
+        {
+          "code": 850,
+          "nameHe": "אחיטוב",
+          "streetCount": 14
+        },
+        {
+          "code": 204,
+          "nameHe": "אלישיב",
+          "streetCount": 14
+        },
+        {
+          "code": 872,
+          "nameHe": "גאולי תימן",
+          "streetCount": 14
+        },
+        {
+          "code": 205,
+          "nameHe": "חגלה",
+          "streetCount": 14
+        },
+        {
+          "code": 170,
+          "nameHe": "כפר יעבץ",
+          "streetCount": 14
+        },
+        {
+          "code": 252,
+          "nameHe": "ביתן אהרן",
+          "streetCount": 13
+        },
+        {
+          "code": 200,
+          "nameHe": "בית ינאי",
+          "streetCount": 12
+        },
+        {
+          "code": 1102,
+          "nameHe": "צוקי ים",
+          "streetCount": 12
+        },
+        {
+          "code": 115,
+          "nameHe": "חופית",
+          "streetCount": 11
+        },
+        {
+          "code": 422,
+          "nameHe": "חרב לאת",
+          "streetCount": 10
+        },
+        {
+          "code": 217,
+          "nameHe": "כפר הרא\"ה",
+          "streetCount": 10
+        },
+        {
+          "code": 1361,
+          "nameHe": "בת חן",
+          "streetCount": 9
+        },
+        {
+          "code": 235,
+          "nameHe": "חבצלת השרון",
+          "streetCount": 9
+        },
+        {
+          "code": 219,
+          "nameHe": "חיבת ציון",
+          "streetCount": 9
+        },
+        {
+          "code": 807,
+          "nameHe": "חניאל",
+          "streetCount": 9
+        },
+        {
+          "code": 316,
+          "nameHe": "כפר נטר",
+          "streetCount": 9
+        },
+        {
+          "code": 851,
+          "nameHe": "ניצני עוז",
+          "streetCount": 9
+        },
+        {
+          "code": 1024,
+          "nameHe": "חרוצים",
+          "streetCount": 8
+        },
+        {
+          "code": 387,
+          "nameHe": "כפר מונש",
+          "streetCount": 8
+        },
+        {
+          "code": 1324,
+          "nameHe": "ארסוף",
+          "streetCount": 7
+        },
+        {
+          "code": 1044,
+          "nameHe": "יעף",
+          "streetCount": 7
+        },
+        {
+          "code": 224,
+          "nameHe": "שושנת העמקים",
+          "streetCount": 7
+        },
+        {
+          "code": 698,
+          "nameHe": "בורגתה",
+          "streetCount": 6
+        },
+        {
+          "code": 737,
+          "nameHe": "עולש",
+          "streetCount": 6
+        },
+        {
+          "code": 697,
+          "nameHe": "בארותיים",
+          "streetCount": 5
+        },
+        {
+          "code": 837,
+          "nameHe": "עזריאל",
+          "streetCount": 5
+        },
+        {
+          "code": 1290,
+          "nameHe": "זמר",
+          "streetCount": 4
+        },
+        {
+          "code": 287,
+          "nameHe": "תל יצחק",
+          "streetCount": 3
+        },
+        {
+          "code": 373,
+          "nameHe": "בית הלוי",
+          "streetCount": 2
+        },
+        {
+          "code": 194,
+          "nameHe": "משמר השרון",
+          "streetCount": 2
+        },
+        {
+          "code": 232,
+          "nameHe": "שפיים",
+          "streetCount": 2
+        },
+        {
+          "code": 680,
+          "nameHe": "אומץ",
+          "streetCount": 1
+        },
+        {
+          "code": 2018,
+          "nameHe": "גבעת חיים (איחוד)",
+          "streetCount": 1
+        },
+        {
+          "code": 173,
+          "nameHe": "גבעת חיים (מאוחד)",
+          "streetCount": 1
+        },
+        {
+          "code": 1077,
+          "nameHe": "גבעת שפירא",
+          "streetCount": 1
+        },
+        {
+          "code": 842,
+          "nameHe": "געש",
+          "streetCount": 1
+        },
+        {
+          "code": 377,
+          "nameHe": "המעפיל",
+          "streetCount": 1
+        },
+        {
+          "code": 423,
+          "nameHe": "העוגן",
+          "streetCount": 1
+        },
+        {
+          "code": 417,
+          "nameHe": "יקום",
+          "streetCount": 1
+        },
+        {
+          "code": 193,
+          "nameHe": "כפר חיים",
+          "streetCount": 1
+        },
+        {
+          "code": 875,
+          "nameHe": "כפר עבודה",
+          "streetCount": 1
+        },
+        {
+          "code": 1318,
+          "nameHe": "מבואות ים",
+          "streetCount": 1
+        },
+        {
+          "code": 897,
+          "nameHe": "מדרשת רופין",
+          "streetCount": 1
+        },
+        {
+          "code": 197,
+          "nameHe": "מעברות",
+          "streetCount": 1
+        },
+        {
+          "code": 425,
+          "nameHe": "משמרת",
+          "streetCount": 1
+        },
+        {
+          "code": 186,
+          "nameHe": "נעורים",
+          "streetCount": 1
+        },
+        {
+          "code": 167,
+          "nameHe": "עין החורש",
+          "streetCount": 1
+        },
+        {
+          "code": 412,
+          "nameHe": "קרית שלמה",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 61,
+      "regionName": "אשקלון",
+      "cityCount": 108,
+      "citiesWithStreets": 108,
+      "streetCount": 3539,
+      "topStreetNames": [
+        {
+          "nameHe": "הזית",
+          "localityCount": 20
+        },
+        {
+          "nameHe": "הגפן",
+          "localityCount": 19
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 18
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 14
+        },
+        {
+          "nameHe": "השקד",
+          "localityCount": 12
+        },
+        {
+          "nameHe": "הדקל",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "התמר",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "המייסדים",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "שכ קרוונים",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "הבנים",
+          "localityCount": 7
+        }
+      ],
+      "cities": [
+        {
+          "code": 7100,
+          "nameHe": "אשקלון",
+          "streetCount": 1106
+        },
+        {
+          "code": 70,
+          "nameHe": "אשדוד",
+          "streetCount": 715
+        },
+        {
+          "code": 2630,
+          "nameHe": "קרית גת",
+          "streetCount": 437
+        },
+        {
+          "code": 1031,
+          "nameHe": "שדרות",
+          "streetCount": 416
+        },
+        {
+          "code": 1034,
+          "nameHe": "קרית מלאכי",
+          "streetCount": 184
+        },
+        {
+          "code": 1419,
+          "nameHe": "ניצן ב'",
+          "streetCount": 84
+        },
+        {
+          "code": 351,
+          "nameHe": "ניצן",
+          "streetCount": 33
+        },
+        {
+          "code": 1368,
+          "nameHe": "בני דקלים",
+          "streetCount": 30
+        },
+        {
+          "code": 400,
+          "nameHe": "אבן שמואל",
+          "streetCount": 28
+        },
+        {
+          "code": 320,
+          "nameHe": "כפר ורבורג",
+          "streetCount": 25
+        },
+        {
+          "code": 309,
+          "nameHe": "נהורה",
+          "streetCount": 22
+        },
+        {
+          "code": 620,
+          "nameHe": "משואות יצחק",
+          "streetCount": 21
+        },
+        {
+          "code": 1098,
+          "nameHe": "מרכז שפירא",
+          "streetCount": 20
+        },
+        {
+          "code": 1369,
+          "nameHe": "נטע",
+          "streetCount": 20
+        },
+        {
+          "code": 1149,
+          "nameHe": "עזר",
+          "streetCount": 20
+        },
+        {
+          "code": 824,
+          "nameHe": "כוכב מיכאל",
+          "streetCount": 19
+        },
+        {
+          "code": 315,
+          "nameHe": "נגבה",
+          "streetCount": 17
+        },
+        {
+          "code": 763,
+          "nameHe": "שתולים",
+          "streetCount": 17
+        },
+        {
+          "code": 2046,
+          "nameHe": "סגולה",
+          "streetCount": 14
+        },
+        {
+          "code": 692,
+          "nameHe": "שפיר",
+          "streetCount": 14
+        },
+        {
+          "code": 1365,
+          "nameHe": "אליאב",
+          "streetCount": 12
+        },
+        {
+          "code": 593,
+          "nameHe": "ערוגות",
+          "streetCount": 12
+        },
+        {
+          "code": 55,
+          "nameHe": "נוגה",
+          "streetCount": 11
+        },
+        {
+          "code": 36,
+          "nameHe": "שדה דוד",
+          "streetCount": 11
+        },
+        {
+          "code": 234,
+          "nameHe": "ביצרון",
+          "streetCount": 10
+        },
+        {
+          "code": 44,
+          "nameHe": "זוהר",
+          "streetCount": 10
+        },
+        {
+          "code": 888,
+          "nameHe": "כפר הרי\"ף",
+          "streetCount": 10
+        },
+        {
+          "code": 1374,
+          "nameHe": "כרמי קטיף",
+          "streetCount": 10
+        },
+        {
+          "code": 24,
+          "nameHe": "לכיש",
+          "streetCount": 10
+        },
+        {
+          "code": 622,
+          "nameHe": "עין צורים",
+          "streetCount": 10
+        },
+        {
+          "code": 827,
+          "nameHe": "נווה מבטח",
+          "streetCount": 9
+        },
+        {
+          "code": 2045,
+          "nameHe": "נחלה",
+          "streetCount": 9
+        },
+        {
+          "code": 11,
+          "nameHe": "ניר ח\"ן",
+          "streetCount": 9
+        },
+        {
+          "code": 826,
+          "nameHe": "עוזה",
+          "streetCount": 9
+        },
+        {
+          "code": 1233,
+          "nameHe": "שקף",
+          "streetCount": 9
+        },
+        {
+          "code": 814,
+          "nameHe": "תלמים",
+          "streetCount": 9
+        },
+        {
+          "code": 1157,
+          "nameHe": "אחווה",
+          "streetCount": 8
+        },
+        {
+          "code": 7,
+          "nameHe": "שחר",
+          "streetCount": 8
+        },
+        {
+          "code": 727,
+          "nameHe": "תלמי יחיאל",
+          "streetCount": 8
+        },
+        {
+          "code": 772,
+          "nameHe": "אמונים",
+          "streetCount": 7
+        },
+        {
+          "code": 775,
+          "nameHe": "יד נתן",
+          "streetCount": 7
+        },
+        {
+          "code": 2012,
+          "nameHe": "אורות",
+          "streetCount": 6
+        },
+        {
+          "code": 815,
+          "nameHe": "זבדיאל",
+          "streetCount": 6
+        },
+        {
+          "code": 768,
+          "nameHe": "כרמיה",
+          "streetCount": 6
+        },
+        {
+          "code": 2030,
+          "nameHe": "מנוחה",
+          "streetCount": 6
+        },
+        {
+          "code": 553,
+          "nameHe": "ניר בנים",
+          "streetCount": 5
+        },
+        {
+          "code": 37,
+          "nameHe": "איתן",
+          "streetCount": 2
+        },
+        {
+          "code": 1145,
+          "nameHe": "אלומה",
+          "streetCount": 2
+        },
+        {
+          "code": 155,
+          "nameHe": "באר טוביה",
+          "streetCount": 2
+        },
+        {
+          "code": 2011,
+          "nameHe": "ינון",
+          "streetCount": 2
+        },
+        {
+          "code": 690,
+          "nameHe": "כפר אחים",
+          "streetCount": 2
+        },
+        {
+          "code": 274,
+          "nameHe": "כפר מנחם",
+          "streetCount": 2
+        },
+        {
+          "code": 362,
+          "nameHe": "רוחמה",
+          "streetCount": 2
+        },
+        {
+          "code": 163,
+          "nameHe": "תימורים",
+          "streetCount": 2
+        },
+        {
+          "code": 819,
+          "nameHe": "אביגדור",
+          "streetCount": 1
+        },
+        {
+          "code": 67,
+          "nameHe": "אור הנר",
+          "streetCount": 1
+        },
+        {
+          "code": 821,
+          "nameHe": "אחוזם",
+          "streetCount": 1
+        },
+        {
+          "code": 338,
+          "nameHe": "איבים",
+          "streetCount": 1
+        },
+        {
+          "code": 1339,
+          "nameHe": "אל-עזי",
+          "streetCount": 1
+        },
+        {
+          "code": 23,
+          "nameHe": "אמציה",
+          "streetCount": 1
+        },
+        {
+          "code": 714,
+          "nameHe": "ארז",
+          "streetCount": 1
+        },
+        {
+          "code": 619,
+          "nameHe": "בית גוברין",
+          "streetCount": 1
+        },
+        {
+          "code": 16,
+          "nameHe": "בית ניר",
+          "streetCount": 1
+        },
+        {
+          "code": 756,
+          "nameHe": "בית עזרא",
+          "streetCount": 1
+        },
+        {
+          "code": 747,
+          "nameHe": "בית שקמה",
+          "streetCount": 1
+        },
+        {
+          "code": 428,
+          "nameHe": "ברור חיל",
+          "streetCount": 1
+        },
+        {
+          "code": 746,
+          "nameHe": "ברכיה",
+          "streetCount": 1
+        },
+        {
+          "code": 1323,
+          "nameHe": "בת הדר",
+          "streetCount": 1
+        },
+        {
+          "code": 424,
+          "nameHe": "גבים",
+          "streetCount": 1
+        },
+        {
+          "code": 793,
+          "nameHe": "גבעתי",
+          "streetCount": 1
+        },
+        {
+          "code": 342,
+          "nameHe": "גברעם",
+          "streetCount": 1
+        },
+        {
+          "code": 706,
+          "nameHe": "גיאה",
+          "streetCount": 1
+        },
+        {
+          "code": 393,
+          "nameHe": "גלאון",
+          "streetCount": 1
+        },
+        {
+          "code": 340,
+          "nameHe": "גת (קיבוץ)",
+          "streetCount": 1
+        },
+        {
+          "code": 336,
+          "nameHe": "דורות",
+          "streetCount": 1
+        },
+        {
+          "code": 726,
+          "nameHe": "הודיה",
+          "streetCount": 1
+        },
+        {
+          "code": 1133,
+          "nameHe": "ורדון",
+          "streetCount": 1
+        },
+        {
+          "code": 584,
+          "nameHe": "זיקים",
+          "streetCount": 1
+        },
+        {
+          "code": 818,
+          "nameHe": "זרחיה",
+          "streetCount": 1
+        },
+        {
+          "code": 820,
+          "nameHe": "חלץ",
+          "streetCount": 1
+        },
+        {
+          "code": 700,
+          "nameHe": "חצב",
+          "streetCount": 1
+        },
+        {
+          "code": 406,
+          "nameHe": "חצור-אשדוד",
+          "streetCount": 1
+        },
+        {
+          "code": 358,
+          "nameHe": "יד מרדכי",
+          "streetCount": 1
+        },
+        {
+          "code": 811,
+          "nameHe": "יכיני",
+          "streetCount": 1
+        },
+        {
+          "code": 2006,
+          "nameHe": "כנות",
+          "streetCount": 1
+        },
+        {
+          "code": 107,
+          "nameHe": "כפר סילבר",
+          "streetCount": 1
+        },
+        {
+          "code": 845,
+          "nameHe": "כפר עזה",
+          "streetCount": 1
+        },
+        {
+          "code": 573,
+          "nameHe": "מבקיעים",
+          "streetCount": 1
+        },
+        {
+          "code": 1414,
+          "nameHe": "מחנה מרים",
+          "streetCount": 1
+        },
+        {
+          "code": 668,
+          "nameHe": "מפלסים",
+          "streetCount": 1
+        },
+        {
+          "code": 791,
+          "nameHe": "משען",
+          "streetCount": 1
+        },
+        {
+          "code": 15,
+          "nameHe": "נועם",
+          "streetCount": 1
+        },
+        {
+          "code": 844,
+          "nameHe": "נחל עוז",
+          "streetCount": 1
+        },
+        {
+          "code": 359,
+          "nameHe": "ניצנים",
+          "streetCount": 1
+        },
+        {
+          "code": 699,
+          "nameHe": "ניר ישראל",
+          "streetCount": 1
+        },
+        {
+          "code": 348,
+          "nameHe": "ניר עם",
+          "streetCount": 1
+        },
+        {
+          "code": 1242,
+          "nameHe": "נתיב העשרה",
+          "streetCount": 1
+        },
+        {
+          "code": 32,
+          "nameHe": "עוצם",
+          "streetCount": 1
+        },
+        {
+          "code": 817,
+          "nameHe": "עזריקם",
+          "streetCount": 1
+        },
+        {
+          "code": 392,
+          "nameHe": "קדמה",
+          "streetCount": 1
+        },
+        {
+          "code": 766,
+          "nameHe": "קוממיות",
+          "streetCount": 1
+        },
+        {
+          "code": 564,
+          "nameHe": "רבדים",
+          "streetCount": 1
+        },
+        {
+          "code": 2051,
+          "nameHe": "רווחה",
+          "streetCount": 1
+        },
+        {
+          "code": 293,
+          "nameHe": "שדה יואב",
+          "streetCount": 1
+        },
+        {
+          "code": 18,
+          "nameHe": "שדה משה",
+          "streetCount": 1
+        },
+        {
+          "code": 739,
+          "nameHe": "שדה עוזיהו",
+          "streetCount": 1
+        },
+        {
+          "code": 873,
+          "nameHe": "שלווה",
+          "streetCount": 1
+        },
+        {
+          "code": 744,
+          "nameHe": "תלמי יפה",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 23,
+      "regionName": "עפולה",
+      "cityCount": 119,
+      "citiesWithStreets": 119,
+      "streetCount": 2784,
+      "topStreetNames": [
+        {
+          "nameHe": "בית ראשון במולדת",
+          "localityCount": 15
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "הגפן",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "השקד",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "זית",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "האלה",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "החורש",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "כליל החורש",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "רימון",
+          "localityCount": 8
+        }
+      ],
+      "cities": [
+        {
+          "code": 7700,
+          "nameHe": "עפולה",
+          "streetCount": 452
+        },
+        {
+          "code": 975,
+          "nameHe": "זרזיר",
+          "streetCount": 257
+        },
+        {
+          "code": 9200,
+          "nameHe": "בית שאן",
+          "streetCount": 243
+        },
+        {
+          "code": 874,
+          "nameHe": "מגדל העמק",
+          "streetCount": 230
+        },
+        {
+          "code": 478,
+          "nameHe": "אכסאל",
+          "streetCount": 156
+        },
+        {
+          "code": 240,
+          "nameHe": "יקנעם עילית",
+          "streetCount": 134
+        },
+        {
+          "code": 489,
+          "nameHe": "דבוריה",
+          "streetCount": 116
+        },
+        {
+          "code": 122,
+          "nameHe": "רמת ישי",
+          "streetCount": 104
+        },
+        {
+          "code": 913,
+          "nameHe": "שבלי - אום אל-גנם",
+          "streetCount": 80
+        },
+        {
+          "code": 635,
+          "nameHe": "מוקייבלה",
+          "streetCount": 67
+        },
+        {
+          "code": 944,
+          "nameHe": "בסמת טבעון",
+          "streetCount": 43
+        },
+        {
+          "code": 126,
+          "nameHe": "שריד",
+          "streetCount": 30
+        },
+        {
+          "code": 92,
+          "nameHe": "גיניגר",
+          "streetCount": 29
+        },
+        {
+          "code": 436,
+          "nameHe": "עין דור",
+          "streetCount": 29
+        },
+        {
+          "code": 140,
+          "nameHe": "כפר יהושע",
+          "streetCount": 27
+        },
+        {
+          "code": 1330,
+          "nameHe": "אחוזת ברק",
+          "streetCount": 26
+        },
+        {
+          "code": 1274,
+          "nameHe": "גן נר",
+          "streetCount": 25
+        },
+        {
+          "code": 192,
+          "nameHe": "כפר החורש",
+          "streetCount": 24
+        },
+        {
+          "code": 66,
+          "nameHe": "מרחביה (קיבוץ)",
+          "streetCount": 24
+        },
+        {
+          "code": 1337,
+          "nameHe": "שמשית",
+          "streetCount": 24
+        },
+        {
+          "code": 445,
+          "nameHe": "רמות מנשה",
+          "streetCount": 23
+        },
+        {
+          "code": 1244,
+          "nameHe": "תמרת",
+          "streetCount": 23
+        },
+        {
+          "code": 1108,
+          "nameHe": "אומן",
+          "streetCount": 22
+        },
+        {
+          "code": 429,
+          "nameHe": "אלוני אבא",
+          "streetCount": 22
+        },
+        {
+          "code": 1288,
+          "nameHe": "גבעת אלה",
+          "streetCount": 21
+        },
+        {
+          "code": 269,
+          "nameHe": "מולדת",
+          "streetCount": 21
+        },
+        {
+          "code": 103,
+          "nameHe": "תל עדשים",
+          "streetCount": 21
+        },
+        {
+          "code": 248,
+          "nameHe": "בית שערים",
+          "streetCount": 20
+        },
+        {
+          "code": 430,
+          "nameHe": "בית לחם הגלילית",
+          "streetCount": 19
+        },
+        {
+          "code": 1162,
+          "nameHe": "בית רימון",
+          "streetCount": 19
+        },
+        {
+          "code": 684,
+          "nameHe": "היוגב",
+          "streetCount": 19
+        },
+        {
+          "code": 1127,
+          "nameHe": "מעלה גלבוע",
+          "streetCount": 19
+        },
+        {
+          "code": 134,
+          "nameHe": "יפעת",
+          "streetCount": 18
+        },
+        {
+          "code": 1190,
+          "nameHe": "מצפה נטופה",
+          "streetCount": 18
+        },
+        {
+          "code": 80,
+          "nameHe": "נהלל",
+          "streetCount": 18
+        },
+        {
+          "code": 833,
+          "nameHe": "נורית",
+          "streetCount": 18
+        },
+        {
+          "code": 636,
+          "nameHe": "צנדלה",
+          "streetCount": 18
+        },
+        {
+          "code": 241,
+          "nameHe": "יקנעם (מושבה)",
+          "streetCount": 17
+        },
+        {
+          "code": 142,
+          "nameHe": "שדה יעקב",
+          "streetCount": 17
+        },
+        {
+          "code": 613,
+          "nameHe": "ציפורי",
+          "streetCount": 16
+        },
+        {
+          "code": 442,
+          "nameHe": "גדעונה",
+          "streetCount": 15
+        },
+        {
+          "code": 1110,
+          "nameHe": "חבר",
+          "streetCount": 15
+        },
+        {
+          "code": 1257,
+          "nameHe": "חנתון",
+          "streetCount": 15
+        },
+        {
+          "code": 1155,
+          "nameHe": "מגן שאול",
+          "streetCount": 15
+        },
+        {
+          "code": 339,
+          "nameHe": "רמת צבי",
+          "streetCount": 15
+        },
+        {
+          "code": 437,
+          "nameHe": "רשפים",
+          "streetCount": 14
+        },
+        {
+          "code": 1186,
+          "nameHe": "הושעיה",
+          "streetCount": 13
+        },
+        {
+          "code": 97,
+          "nameHe": "מרחביה (מושב)",
+          "streetCount": 13
+        },
+        {
+          "code": 132,
+          "nameHe": "כפר ברוך",
+          "streetCount": 12
+        },
+        {
+          "code": 104,
+          "nameHe": "מזרע",
+          "streetCount": 12
+        },
+        {
+          "code": 1182,
+          "nameHe": "אלון הגליל",
+          "streetCount": 10
+        },
+        {
+          "code": 94,
+          "nameHe": "בלפוריה",
+          "streetCount": 10
+        },
+        {
+          "code": 106,
+          "nameHe": "כפר גדעון",
+          "streetCount": 9
+        },
+        {
+          "code": 165,
+          "nameHe": "ניר יפה",
+          "streetCount": 9
+        },
+        {
+          "code": 457,
+          "nameHe": "גזית",
+          "streetCount": 8
+        },
+        {
+          "code": 85,
+          "nameHe": "כפר יחזקאל",
+          "streetCount": 5
+        },
+        {
+          "code": 164,
+          "nameHe": "מלאה",
+          "streetCount": 5
+        },
+        {
+          "code": 95,
+          "nameHe": "בית אלפא",
+          "streetCount": 3
+        },
+        {
+          "code": 2029,
+          "nameHe": "מדרך עוז",
+          "streetCount": 3
+        },
+        {
+          "code": 270,
+          "nameHe": "עין השופט",
+          "streetCount": 3
+        },
+        {
+          "code": 353,
+          "nameHe": "בית זיד",
+          "streetCount": 2
+        },
+        {
+          "code": 343,
+          "nameHe": "חמדיה",
+          "streetCount": 2
+        },
+        {
+          "code": 268,
+          "nameHe": "טירת צבי",
+          "streetCount": 2
+        },
+        {
+          "code": 272,
+          "nameHe": "מעוז חיים",
+          "streetCount": 2
+        },
+        {
+          "code": 130,
+          "nameHe": "משמר העמק",
+          "streetCount": 2
+        },
+        {
+          "code": 590,
+          "nameHe": "נווה אור",
+          "streetCount": 2
+        },
+        {
+          "code": 256,
+          "nameHe": "ניר דוד (תל עמל)",
+          "streetCount": 2
+        },
+        {
+          "code": 367,
+          "nameHe": "עין העמק",
+          "streetCount": 2
+        },
+        {
+          "code": 135,
+          "nameHe": "רמת דוד",
+          "streetCount": 2
+        },
+        {
+          "code": 335,
+          "nameHe": "רמת השופט",
+          "streetCount": 2
+        },
+        {
+          "code": 304,
+          "nameHe": "שדה אליהו",
+          "streetCount": 2
+        },
+        {
+          "code": 1283,
+          "nameHe": "תל תאומים",
+          "streetCount": 2
+        },
+        {
+          "code": 2052,
+          "nameHe": "אביטל",
+          "streetCount": 1
+        },
+        {
+          "code": 113,
+          "nameHe": "אדירים",
+          "streetCount": 1
+        },
+        {
+          "code": 285,
+          "nameHe": "אלונים",
+          "streetCount": 1
+        },
+        {
+          "code": 682,
+          "nameHe": "אליקים",
+          "streetCount": 1
+        },
+        {
+          "code": 242,
+          "nameHe": "בית השיטה",
+          "streetCount": 1
+        },
+        {
+          "code": 265,
+          "nameHe": "בית יוסף",
+          "streetCount": 1
+        },
+        {
+          "code": 141,
+          "nameHe": "ברק",
+          "streetCount": 1
+        },
+        {
+          "code": 86,
+          "nameHe": "גבע",
+          "streetCount": 1
+        },
+        {
+          "code": 703,
+          "nameHe": "גבעת עוז",
+          "streetCount": 1
+        },
+        {
+          "code": 133,
+          "nameHe": "גבת",
+          "streetCount": 1
+        },
+        {
+          "code": 145,
+          "nameHe": "גדיש",
+          "streetCount": 1
+        },
+        {
+          "code": 369,
+          "nameHe": "גלעד (אבן יצחק)",
+          "streetCount": 1
+        },
+        {
+          "code": 146,
+          "nameHe": "דבורה",
+          "streetCount": 1
+        },
+        {
+          "code": 407,
+          "nameHe": "דברת",
+          "streetCount": 1
+        },
+        {
+          "code": 475,
+          "nameHe": "דחי",
+          "streetCount": 1
+        },
+        {
+          "code": 300,
+          "nameHe": "דליה",
+          "streetCount": 1
+        },
+        {
+          "code": 250,
+          "nameHe": "הזורע",
+          "streetCount": 1
+        },
+        {
+          "code": 677,
+          "nameHe": "הסוללים",
+          "streetCount": 1
+        },
+        {
+          "code": 1249,
+          "nameHe": "הרדוף",
+          "streetCount": 1
+        },
+        {
+          "code": 90,
+          "nameHe": "חפצי-בה",
+          "streetCount": 1
+        },
+        {
+          "code": 497,
+          "nameHe": "טייבה (בעמק)",
+          "streetCount": 1
+        },
+        {
+          "code": 547,
+          "nameHe": "טמרה (יזרעאל)",
+          "streetCount": 1
+        },
+        {
+          "code": 452,
+          "nameHe": "יזרעאל",
+          "streetCount": 1
+        },
+        {
+          "code": 1117,
+          "nameHe": "יעל",
+          "streetCount": 1
+        },
+        {
+          "code": 2026,
+          "nameHe": "ירדנה",
+          "streetCount": 1
+        },
+        {
+          "code": 295,
+          "nameHe": "כפר רופין",
+          "streetCount": 1
+        },
+        {
+          "code": 586,
+          "nameHe": "מגידו",
+          "streetCount": 1
+        },
+        {
+          "code": 1413,
+          "nameHe": "מחנה יהודית",
+          "streetCount": 1
+        },
+        {
+          "code": 2054,
+          "nameHe": "מיטב",
+          "streetCount": 1
+        },
+        {
+          "code": 1154,
+          "nameHe": "מיטל",
+          "streetCount": 1
+        },
+        {
+          "code": 1282,
+          "nameHe": "מירב",
+          "streetCount": 1
+        },
+        {
+          "code": 298,
+          "nameHe": "מסילות",
+          "streetCount": 1
+        },
+        {
+          "code": 524,
+          "nameHe": "נאעורה",
+          "streetCount": 1
+        },
+        {
+          "code": 296,
+          "nameHe": "נווה איתן",
+          "streetCount": 1
+        },
+        {
+          "code": 523,
+          "nameHe": "ניין",
+          "streetCount": 1
+        },
+        {
+          "code": 526,
+          "nameHe": "סולם",
+          "streetCount": 1
+        },
+        {
+          "code": 383,
+          "nameHe": "עין הנצי\"ב",
+          "streetCount": 1
+        },
+        {
+          "code": 89,
+          "nameHe": "עין חרוד (איחוד)",
+          "streetCount": 1
+        },
+        {
+          "code": 82,
+          "nameHe": "עין חרוד (מאוחד)",
+          "streetCount": 1
+        },
+        {
+          "code": 2053,
+          "nameHe": "פרזון",
+          "streetCount": 1
+        },
+        {
+          "code": 2016,
+          "nameHe": "רוויה",
+          "streetCount": 1
+        },
+        {
+          "code": 854,
+          "nameHe": "רחוב",
+          "streetCount": 1
+        },
+        {
+          "code": 1069,
+          "nameHe": "רם-און",
+          "streetCount": 1
+        },
+        {
+          "code": 259,
+          "nameHe": "שדה נחום",
+          "streetCount": 1
+        },
+        {
+          "code": 2057,
+          "nameHe": "שדי תרומות",
+          "streetCount": 1
+        },
+        {
+          "code": 439,
+          "nameHe": "שלוחות",
+          "streetCount": 1
+        },
+        {
+          "code": 84,
+          "nameHe": "תל יוסף",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 25,
+      "regionName": "נצרת",
+      "cityCount": 17,
+      "citiesWithStreets": 17,
+      "streetCount": 2635,
+      "topStreetNames": [
+        {
+          "nameHe": "אלביאדר",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "אלעין",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "אלג'בל",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "אלנרג'ס",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "סירין",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "א-שאם",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אבו בכר",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "איבן סינא",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אל-אנדלוס",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אל-ח'נסאא",
+          "localityCount": 3
+        }
+      ],
+      "cities": [
+        {
+          "code": 7300,
+          "nameHe": "נצרת",
+          "streetCount": 787
+        },
+        {
+          "code": 542,
+          "nameHe": "ריינה",
+          "streetCount": 319
+        },
+        {
+          "code": 499,
+          "nameHe": "יפיע",
+          "streetCount": 274
+        },
+        {
+          "code": 1061,
+          "nameHe": "נוף הגליל",
+          "streetCount": 196
+        },
+        {
+          "code": 511,
+          "nameHe": "עילוט",
+          "streetCount": 189
+        },
+        {
+          "code": 520,
+          "nameHe": "משהד",
+          "streetCount": 187
+        },
+        {
+          "code": 532,
+          "nameHe": "עין מאהל",
+          "streetCount": 168
+        },
+        {
+          "code": 978,
+          "nameHe": "כעביה-טבאש-חג'אג'רה",
+          "streetCount": 163
+        },
+        {
+          "code": 509,
+          "nameHe": "כפר כנא",
+          "streetCount": 157
+        },
+        {
+          "code": 498,
+          "nameHe": "טורעאן",
+          "streetCount": 95
+        },
+        {
+          "code": 482,
+          "nameHe": "בועיינה-נוג'ידאת",
+          "streetCount": 85
+        },
+        {
+          "code": 994,
+          "nameHe": "מנשית זבדה",
+          "streetCount": 10
+        },
+        {
+          "code": 986,
+          "nameHe": "ח'ואלד (שבט)",
+          "streetCount": 1
+        },
+        {
+          "code": 512,
+          "nameHe": "כפר מצר",
+          "streetCount": 1
+        },
+        {
+          "code": 528,
+          "nameHe": "עוזייר",
+          "streetCount": 1
+        },
+        {
+          "code": 539,
+          "nameHe": "רומאנה",
+          "streetCount": 1
+        },
+        {
+          "code": 997,
+          "nameHe": "רומת הייב",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 43,
+      "regionName": "רמלה",
+      "cityCount": 53,
+      "citiesWithStreets": 53,
+      "streetCount": 2281,
+      "topStreetNames": [
+        {
+          "nameHe": "הגפן",
+          "localityCount": 20
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 17
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 16
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 15
+        },
+        {
+          "nameHe": "הדקל",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "התמר",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "האלה",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "הברוש",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "האלון",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "האתרוג",
+          "localityCount": 6
+        }
+      ],
+      "cities": [
+        {
+          "code": 1200,
+          "nameHe": "מודיעין-מכבים-רעות",
+          "streetCount": 527
+        },
+        {
+          "code": 7000,
+          "nameHe": "לוד",
+          "streetCount": 518
+        },
+        {
+          "code": 8500,
+          "nameHe": "רמלה",
+          "streetCount": 416
+        },
+        {
+          "code": 2530,
+          "nameHe": "באר יעקב",
+          "streetCount": 169
+        },
+        {
+          "code": 1304,
+          "nameHe": "שוהם",
+          "streetCount": 143
+        },
+        {
+          "code": 466,
+          "nameHe": "בית דגן",
+          "streetCount": 61
+        },
+        {
+          "code": 696,
+          "nameHe": "כפר חב\"ד",
+          "streetCount": 54
+        },
+        {
+          "code": 1165,
+          "nameHe": "שילת",
+          "streetCount": 33
+        },
+        {
+          "code": 729,
+          "nameHe": "משמר השבעה",
+          "streetCount": 21
+        },
+        {
+          "code": 610,
+          "nameHe": "סתריה",
+          "streetCount": 21
+        },
+        {
+          "code": 801,
+          "nameHe": "חמד",
+          "streetCount": 20
+        },
+        {
+          "code": 757,
+          "nameHe": "מצליח",
+          "streetCount": 18
+        },
+        {
+          "code": 863,
+          "nameHe": "גינתון",
+          "streetCount": 17
+        },
+        {
+          "code": 1264,
+          "nameHe": "כרמי יוסף",
+          "streetCount": 17
+        },
+        {
+          "code": 1050,
+          "nameHe": "בית חשמונאי",
+          "streetCount": 16
+        },
+        {
+          "code": 673,
+          "nameHe": "כפר טרומן",
+          "streetCount": 15
+        },
+        {
+          "code": 735,
+          "nameHe": "רמות מאיר",
+          "streetCount": 15
+        },
+        {
+          "code": 618,
+          "nameHe": "חדיד",
+          "streetCount": 14
+        },
+        {
+          "code": 1310,
+          "nameHe": "לפיד",
+          "streetCount": 14
+        },
+        {
+          "code": 828,
+          "nameHe": "ישרש",
+          "streetCount": 12
+        },
+        {
+          "code": 331,
+          "nameHe": "ניר צבי",
+          "streetCount": 12
+        },
+        {
+          "code": 604,
+          "nameHe": "בית עריף",
+          "streetCount": 11
+        },
+        {
+          "code": 836,
+          "nameHe": "גנות",
+          "streetCount": 11
+        },
+        {
+          "code": 707,
+          "nameHe": "כפר דניאל",
+          "streetCount": 10
+        },
+        {
+          "code": 1333,
+          "nameHe": "נוף איילון",
+          "streetCount": 10
+        },
+        {
+          "code": 797,
+          "nameHe": "אחיעזר",
+          "streetCount": 9
+        },
+        {
+          "code": 1103,
+          "nameHe": "גני הדר",
+          "streetCount": 9
+        },
+        {
+          "code": 759,
+          "nameHe": "יציץ",
+          "streetCount": 9
+        },
+        {
+          "code": 2013,
+          "nameHe": "בן שמן (מושב)",
+          "streetCount": 8
+        },
+        {
+          "code": 745,
+          "nameHe": "גמזו",
+          "streetCount": 8
+        },
+        {
+          "code": 594,
+          "nameHe": "צפריה",
+          "streetCount": 8
+        },
+        {
+          "code": 804,
+          "nameHe": "אחיסמך",
+          "streetCount": 7
+        },
+        {
+          "code": 784,
+          "nameHe": "בית נחמיה",
+          "streetCount": 7
+        },
+        {
+          "code": 670,
+          "nameHe": "משמר איילון",
+          "streetCount": 7
+        },
+        {
+          "code": 2010,
+          "nameHe": "כפר בן נון",
+          "streetCount": 6
+        },
+        {
+          "code": 788,
+          "nameHe": "זיתן",
+          "streetCount": 5
+        },
+        {
+          "code": 798,
+          "nameHe": "יגל",
+          "streetCount": 5
+        },
+        {
+          "code": 370,
+          "nameHe": "גזר",
+          "streetCount": 2
+        },
+        {
+          "code": 158,
+          "nameHe": "נען",
+          "streetCount": 2
+        },
+        {
+          "code": 301,
+          "nameHe": "בית עוזיאל",
+          "streetCount": 1
+        },
+        {
+          "code": 1084,
+          "nameHe": "בן שמן (כפר נוער)",
+          "streetCount": 1
+        },
+        {
+          "code": 160,
+          "nameHe": "חולדה",
+          "streetCount": 1
+        },
+        {
+          "code": 64,
+          "nameHe": "יד רמב\"ם",
+          "streetCount": 1
+        },
+        {
+          "code": 1166,
+          "nameHe": "כפר רות",
+          "streetCount": 1
+        },
+        {
+          "code": 743,
+          "nameHe": "כפר שמואל",
+          "streetCount": 1
+        },
+        {
+          "code": 88,
+          "nameHe": "כרם בן שמן",
+          "streetCount": 1
+        },
+        {
+          "code": 1141,
+          "nameHe": "מבוא מודיעים",
+          "streetCount": 1
+        },
+        {
+          "code": 563,
+          "nameHe": "משמר דוד",
+          "streetCount": 1
+        },
+        {
+          "code": 435,
+          "nameHe": "נצר סרני",
+          "streetCount": 1
+        },
+        {
+          "code": 711,
+          "nameHe": "עזריה",
+          "streetCount": 1
+        },
+        {
+          "code": 838,
+          "nameHe": "פדיה",
+          "streetCount": 1
+        },
+        {
+          "code": 839,
+          "nameHe": "פתחיה",
+          "streetCount": 1
+        },
+        {
+          "code": 856,
+          "nameHe": "שעלבים",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 52,
+      "regionName": "רמת גן",
+      "cityCount": 5,
+      "citiesWithStreets": 5,
+      "streetCount": 1771,
+      "topStreetNames": [
+        {
+          "nameHe": "אצ\"ל",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "ההגנה",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "ז'בוטינסקי",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "גולומב",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "גורדון",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "דבורה הנביאה",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "הפלמ\"ח",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "הרצל",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "השומר",
+          "localityCount": 4
+        },
+        {
+          "nameHe": "כנרת",
+          "localityCount": 4
+        }
+      ],
+      "cities": [
+        {
+          "code": 8600,
+          "nameHe": "רמת גן",
+          "streetCount": 690
+        },
+        {
+          "code": 6100,
+          "nameHe": "בני ברק",
+          "streetCount": 443
+        },
+        {
+          "code": 2400,
+          "nameHe": "אור יהודה",
+          "streetCount": 244
+        },
+        {
+          "code": 2620,
+          "nameHe": "קרית אונו",
+          "streetCount": 230
+        },
+        {
+          "code": 6300,
+          "nameHe": "גבעתיים",
+          "streetCount": 164
+        }
+      ]
+    },
+    {
+      "regionCode": 74,
+      "regionName": "ראמאללה",
+      "cityCount": 45,
+      "citiesWithStreets": 45,
+      "streetCount": 1231,
+      "topStreetNames": [
+        {
+          "nameHe": "הגפן",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "התמר",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "ברקת",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "יהלום",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "יפה נוף",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "שוהם",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "תרשיש",
+          "localityCount": 5
+        }
+      ],
+      "cities": [
+        {
+          "code": 3574,
+          "nameHe": "בית אל",
+          "streetCount": 128
+        },
+        {
+          "code": 3730,
+          "nameHe": "גבעת זאב",
+          "streetCount": 112
+        },
+        {
+          "code": 3652,
+          "nameHe": "בית אריה",
+          "streetCount": 73
+        },
+        {
+          "code": 3797,
+          "nameHe": "מודיעין עילית",
+          "streetCount": 71
+        },
+        {
+          "code": 3788,
+          "nameHe": "טלמון",
+          "streetCount": 70
+        },
+        {
+          "code": 3641,
+          "nameHe": "שילה",
+          "streetCount": 68
+        },
+        {
+          "code": 3617,
+          "nameHe": "עופרה",
+          "streetCount": 60
+        },
+        {
+          "code": 3638,
+          "nameHe": "כפר אדומים",
+          "streetCount": 59
+        },
+        {
+          "code": 3709,
+          "nameHe": "מבוא חורון",
+          "streetCount": 57
+        },
+        {
+          "code": 3779,
+          "nameHe": "כוכב יעקב",
+          "streetCount": 50
+        },
+        {
+          "code": 3763,
+          "nameHe": "גבע בנימין",
+          "streetCount": 39
+        },
+        {
+          "code": 3573,
+          "nameHe": "נוה צוף",
+          "streetCount": 38
+        },
+        {
+          "code": 3644,
+          "nameHe": "גבעון החדשה",
+          "streetCount": 34
+        },
+        {
+          "code": 3770,
+          "nameHe": "חשמונאים",
+          "streetCount": 34
+        },
+        {
+          "code": 3769,
+          "nameHe": "הר אדר",
+          "streetCount": 33
+        },
+        {
+          "code": 3564,
+          "nameHe": "כוכב השחר",
+          "streetCount": 31
+        },
+        {
+          "code": 3565,
+          "nameHe": "רימונים",
+          "streetCount": 27
+        },
+        {
+          "code": 3823,
+          "nameHe": "גני מודיעין",
+          "streetCount": 26
+        },
+        {
+          "code": 3655,
+          "nameHe": "ניל\"י",
+          "streetCount": 22
+        },
+        {
+          "code": 3651,
+          "nameHe": "מעלה מכמש",
+          "streetCount": 19
+        },
+        {
+          "code": 3715,
+          "nameHe": "עלמון",
+          "streetCount": 19
+        },
+        {
+          "code": 3575,
+          "nameHe": "בית חורון",
+          "streetCount": 18
+        },
+        {
+          "code": 3787,
+          "nameHe": "נעלה",
+          "streetCount": 18
+        },
+        {
+          "code": 3648,
+          "nameHe": "מתתיהו",
+          "streetCount": 16
+        },
+        {
+          "code": 3796,
+          "nameHe": "כפר האורנים",
+          "streetCount": 15
+        },
+        {
+          "code": 3752,
+          "nameHe": "מעלה לבונה",
+          "streetCount": 14
+        },
+        {
+          "code": 3659,
+          "nameHe": "פסגות",
+          "streetCount": 14
+        },
+        {
+          "code": 3767,
+          "nameHe": "נחליאל",
+          "streetCount": 13
+        },
+        {
+          "code": 3747,
+          "nameHe": "דולב",
+          "streetCount": 11
+        },
+        {
+          "code": 3658,
+          "nameHe": "עטרת",
+          "streetCount": 11
+        },
+        {
+          "code": 3824,
+          "nameHe": "עמיחי",
+          "streetCount": 9
+        },
+        {
+          "code": 3815,
+          "nameHe": "תל ציון",
+          "streetCount": 9
+        },
+        {
+          "code": 3875,
+          "nameHe": "אחיה",
+          "streetCount": 1
+        },
+        {
+          "code": 3898,
+          "nameHe": "אלון",
+          "streetCount": 1
+        },
+        {
+          "code": 3862,
+          "nameHe": "גבעות הרואה",
+          "streetCount": 1
+        },
+        {
+          "code": 3870,
+          "nameHe": "חרשה",
+          "streetCount": 1
+        },
+        {
+          "code": 3902,
+          "nameHe": "כנפי שחר",
+          "streetCount": 1
+        },
+        {
+          "code": 3889,
+          "nameHe": "כרם רעים",
+          "streetCount": 1
+        },
+        {
+          "code": 3909,
+          "nameHe": "כרמי עוז",
+          "streetCount": 1
+        },
+        {
+          "code": 3871,
+          "nameHe": "מגרון",
+          "streetCount": 1
+        },
+        {
+          "code": 3863,
+          "nameHe": "מלאכי השלום",
+          "streetCount": 1
+        },
+        {
+          "code": 3876,
+          "nameHe": "נופי פרת",
+          "streetCount": 1
+        },
+        {
+          "code": 3890,
+          "nameHe": "נריה",
+          "streetCount": 1
+        },
+        {
+          "code": 3874,
+          "nameHe": "עדי עד",
+          "streetCount": 1
+        },
+        {
+          "code": 3872,
+          "nameHe": "שבות רחל",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 21,
+      "regionName": "צפת",
+      "cityCount": 65,
+      "citiesWithStreets": 65,
+      "streetCount": 1184,
+      "topStreetNames": [
+        {
+          "nameHe": "בית ראשון במולדת",
+          "localityCount": 13
+        },
+        {
+          "nameHe": "הגפן",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 9
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "המייסדים",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "האורן",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "הירדן",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "הרקפת",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "השקד",
+          "localityCount": 5
+        }
+      ],
+      "cities": [
+        {
+          "code": 8000,
+          "nameHe": "צפת",
+          "streetCount": 292
+        },
+        {
+          "code": 2800,
+          "nameHe": "קרית שמונה",
+          "streetCount": 187
+        },
+        {
+          "code": 2034,
+          "nameHe": "חצור הגלילית",
+          "streetCount": 120
+        },
+        {
+          "code": 26,
+          "nameHe": "ראש פינה",
+          "streetCount": 92
+        },
+        {
+          "code": 253,
+          "nameHe": "חולתה",
+          "streetCount": 59
+        },
+        {
+          "code": 962,
+          "nameHe": "טובא-זנגריה",
+          "streetCount": 59
+        },
+        {
+          "code": 43,
+          "nameHe": "מטולה",
+          "streetCount": 48
+        },
+        {
+          "code": 540,
+          "nameHe": "ריחאניה",
+          "streetCount": 38
+        },
+        {
+          "code": 372,
+          "nameHe": "רמות נפתלי",
+          "streetCount": 28
+        },
+        {
+          "code": 2009,
+          "nameHe": "יובל",
+          "streetCount": 24
+        },
+        {
+          "code": 29,
+          "nameHe": "יסוד המעלה",
+          "streetCount": 24
+        },
+        {
+          "code": 1252,
+          "nameHe": "כורזים",
+          "streetCount": 19
+        },
+        {
+          "code": 578,
+          "nameHe": "סאסא",
+          "streetCount": 18
+        },
+        {
+          "code": 607,
+          "nameHe": "מירון",
+          "streetCount": 14
+        },
+        {
+          "code": 730,
+          "nameHe": "אליפלט",
+          "streetCount": 13
+        },
+        {
+          "code": 1132,
+          "nameHe": "שניר",
+          "streetCount": 13
+        },
+        {
+          "code": 861,
+          "nameHe": "שדה אליעזר",
+          "streetCount": 12
+        },
+        {
+          "code": 378,
+          "nameHe": "משגב עם",
+          "streetCount": 11
+        },
+        {
+          "code": 2063,
+          "nameHe": "דישון",
+          "streetCount": 9
+        },
+        {
+          "code": 1210,
+          "nameHe": "כחל",
+          "streetCount": 9
+        },
+        {
+          "code": 605,
+          "nameHe": "כפר שמאי",
+          "streetCount": 9
+        },
+        {
+          "code": 664,
+          "nameHe": "כרם בן זמרה",
+          "streetCount": 9
+        },
+        {
+          "code": 732,
+          "nameHe": "משמר הירדן",
+          "streetCount": 9
+        },
+        {
+          "code": 324,
+          "nameHe": "שאר ישוב",
+          "streetCount": 7
+        },
+        {
+          "code": 368,
+          "nameHe": "ביריה",
+          "streetCount": 3
+        },
+        {
+          "code": 76,
+          "nameHe": "כפר גלעדי",
+          "streetCount": 3
+        },
+        {
+          "code": 380,
+          "nameHe": "להבות הבשן",
+          "streetCount": 3
+        },
+        {
+          "code": 77,
+          "nameHe": "איילת השחר",
+          "streetCount": 2
+        },
+        {
+          "code": 35,
+          "nameHe": "גדות",
+          "streetCount": 2
+        },
+        {
+          "code": 852,
+          "nameHe": "גונן",
+          "streetCount": 2
+        },
+        {
+          "code": 302,
+          "nameHe": "דפנה",
+          "streetCount": 2
+        },
+        {
+          "code": 356,
+          "nameHe": "הגושרים",
+          "streetCount": 2
+        },
+        {
+          "code": 453,
+          "nameHe": "יפתח",
+          "streetCount": 2
+        },
+        {
+          "code": 623,
+          "nameHe": "יראון",
+          "streetCount": 2
+        },
+        {
+          "code": 345,
+          "nameHe": "כפר סאלד",
+          "streetCount": 2
+        },
+        {
+          "code": 308,
+          "nameHe": "מחניים",
+          "streetCount": 2
+        },
+        {
+          "code": 347,
+          "nameHe": "מנרה",
+          "streetCount": 2
+        },
+        {
+          "code": 408,
+          "nameHe": "נאות מרדכי",
+          "streetCount": 2
+        },
+        {
+          "code": 319,
+          "nameHe": "עמיר",
+          "streetCount": 2
+        },
+        {
+          "code": 366,
+          "nameHe": "שמיר",
+          "streetCount": 2
+        },
+        {
+          "code": 846,
+          "nameHe": "שפר",
+          "streetCount": 2
+        },
+        {
+          "code": 1115,
+          "nameHe": "אביבים",
+          "streetCount": 1
+        },
+        {
+          "code": 1294,
+          "nameHe": "אור הגנוז",
+          "streetCount": 1
+        },
+        {
+          "code": 1064,
+          "nameHe": "אמירים",
+          "streetCount": 1
+        },
+        {
+          "code": 322,
+          "nameHe": "בית הלל",
+          "streetCount": 1
+        },
+        {
+          "code": 1191,
+          "nameHe": "בר יוחאי",
+          "streetCount": 1
+        },
+        {
+          "code": 667,
+          "nameHe": "ברעם",
+          "streetCount": 1
+        },
+        {
+          "code": 487,
+          "nameHe": "ג'ש (גוש חלב)",
+          "streetCount": 1
+        },
+        {
+          "code": 1067,
+          "nameHe": "דוב\"ב",
+          "streetCount": 1
+        },
+        {
+          "code": 431,
+          "nameHe": "דלתון",
+          "streetCount": 1
+        },
+        {
+          "code": 303,
+          "nameHe": "דן",
+          "streetCount": 1
+        },
+        {
+          "code": 1338,
+          "nameHe": "כדיתה",
+          "streetCount": 1
+        },
+        {
+          "code": 357,
+          "nameHe": "כפר בלום",
+          "streetCount": 1
+        },
+        {
+          "code": 443,
+          "nameHe": "כפר הנשיא",
+          "streetCount": 1
+        },
+        {
+          "code": 609,
+          "nameHe": "כפר חושן",
+          "streetCount": 1
+        },
+        {
+          "code": 1297,
+          "nameHe": "כפר חנניה",
+          "streetCount": 1
+        },
+        {
+          "code": 596,
+          "nameHe": "מלכיה",
+          "streetCount": 1
+        },
+        {
+          "code": 416,
+          "nameHe": "מעין ברוך",
+          "streetCount": 1
+        },
+        {
+          "code": 843,
+          "nameHe": "מרגליות",
+          "streetCount": 1
+        },
+        {
+          "code": 688,
+          "nameHe": "עלמה",
+          "streetCount": 1
+        },
+        {
+          "code": 1212,
+          "nameHe": "עמוקה",
+          "streetCount": 1
+        },
+        {
+          "code": 385,
+          "nameHe": "עמיעד",
+          "streetCount": 1
+        },
+        {
+          "code": 599,
+          "nameHe": "פרוד",
+          "streetCount": 1
+        },
+        {
+          "code": 1213,
+          "nameHe": "צבעון",
+          "streetCount": 1
+        },
+        {
+          "code": 329,
+          "nameHe": "שדה נחמיה",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 22,
+      "regionName": "כנרת",
+      "cityCount": 55,
+      "citiesWithStreets": 55,
+      "streetCount": 1112,
+      "topStreetNames": [
+        {
+          "nameHe": "הזית",
+          "localityCount": 11
+        },
+        {
+          "nameHe": "בית ראשון במולדת",
+          "localityCount": 10
+        },
+        {
+          "nameHe": "האלה",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "הגפן",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "המייסדים",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "התאנה",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "הרימון",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "השקד",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "החרוב",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "אלון",
+          "localityCount": 5
+        }
+      ],
+      "cities": [
+        {
+          "code": 6700,
+          "nameHe": "טבריה",
+          "streetCount": 325
+        },
+        {
+          "code": 47,
+          "nameHe": "כפר תבור",
+          "streetCount": 137
+        },
+        {
+          "code": 508,
+          "nameHe": "כפר כמא",
+          "streetCount": 102
+        },
+        {
+          "code": 530,
+          "nameHe": "עיילבון",
+          "streetCount": 86
+        },
+        {
+          "code": 46,
+          "nameHe": "יבנאל",
+          "streetCount": 69
+        },
+        {
+          "code": 65,
+          "nameHe": "מגדל",
+          "streetCount": 44
+        },
+        {
+          "code": 63,
+          "nameHe": "כנרת (מושבה)",
+          "streetCount": 33
+        },
+        {
+          "code": 255,
+          "nameHe": "כפר חיטים",
+          "streetCount": 26
+        },
+        {
+          "code": 1258,
+          "nameHe": "מסד",
+          "streetCount": 26
+        },
+        {
+          "code": 48,
+          "nameHe": "מנחמיה",
+          "streetCount": 25
+        },
+        {
+          "code": 481,
+          "nameHe": "מגאר",
+          "streetCount": 24
+        },
+        {
+          "code": 388,
+          "nameHe": "כפר קיש",
+          "streetCount": 21
+        },
+        {
+          "code": 701,
+          "nameHe": "ארבל",
+          "streetCount": 18
+        },
+        {
+          "code": 1104,
+          "nameHe": "פוריה - כפר עבודה",
+          "streetCount": 17
+        },
+        {
+          "code": 365,
+          "nameHe": "בית קשת",
+          "streetCount": 16
+        },
+        {
+          "code": 49,
+          "nameHe": "אילניה",
+          "streetCount": 15
+        },
+        {
+          "code": 1105,
+          "nameHe": "פוריה - נווה עובד",
+          "streetCount": 15
+        },
+        {
+          "code": 1293,
+          "nameHe": "גבעת אבני",
+          "streetCount": 12
+        },
+        {
+          "code": 1313,
+          "nameHe": "פוריה עילית",
+          "streetCount": 12
+        },
+        {
+          "code": 1253,
+          "nameHe": "אמנון",
+          "streetCount": 11
+        },
+        {
+          "code": 786,
+          "nameHe": "כפר זיתים",
+          "streetCount": 10
+        },
+        {
+          "code": 1285,
+          "nameHe": "כרכום",
+          "streetCount": 10
+        },
+        {
+          "code": 721,
+          "nameHe": "שדה אילן",
+          "streetCount": 9
+        },
+        {
+          "code": 292,
+          "nameHe": "שרונה",
+          "streetCount": 7
+        },
+        {
+          "code": 585,
+          "nameHe": "לביא",
+          "streetCount": 3
+        },
+        {
+          "code": 143,
+          "nameHe": "בית זרע",
+          "streetCount": 2
+        },
+        {
+          "code": 305,
+          "nameHe": "גשר",
+          "streetCount": 2
+        },
+        {
+          "code": 374,
+          "nameHe": "חוקוק",
+          "streetCount": 2
+        },
+        {
+          "code": 371,
+          "nameHe": "כדורי",
+          "streetCount": 2
+        },
+        {
+          "code": 263,
+          "nameHe": "מסדה",
+          "streetCount": 2
+        },
+        {
+          "code": 678,
+          "nameHe": "מעגן",
+          "streetCount": 2
+        },
+        {
+          "code": 273,
+          "nameHe": "עין גב",
+          "streetCount": 2
+        },
+        {
+          "code": 264,
+          "nameHe": "שער הגולן",
+          "streetCount": 2
+        },
+        {
+          "code": 719,
+          "nameHe": "תל קציר",
+          "streetCount": 2
+        },
+        {
+          "code": 330,
+          "nameHe": "אלומות",
+          "streetCount": 1
+        },
+        {
+          "code": 1125,
+          "nameHe": "אלמגור",
+          "streetCount": 1
+        },
+        {
+          "code": 176,
+          "nameHe": "אפיקים",
+          "streetCount": 1
+        },
+        {
+          "code": 199,
+          "nameHe": "אשדות יעקב (איחוד)",
+          "streetCount": 1
+        },
+        {
+          "code": 188,
+          "nameHe": "אשדות יעקב (מאוחד)",
+          "streetCount": 1
+        },
+        {
+          "code": 262,
+          "nameHe": "גינוסר",
+          "streetCount": 1
+        },
+        {
+          "code": 62,
+          "nameHe": "דגניה א'",
+          "streetCount": 1
+        },
+        {
+          "code": 79,
+          "nameHe": "דגניה ב'",
+          "streetCount": 1
+        },
+        {
+          "code": 702,
+          "nameHe": "האון",
+          "streetCount": 1
+        },
+        {
+          "code": 1322,
+          "nameHe": "הודיות",
+          "streetCount": 1
+        },
+        {
+          "code": 307,
+          "nameHe": "הזורעים",
+          "streetCount": 1
+        },
+        {
+          "code": 1047,
+          "nameHe": "חזון",
+          "streetCount": 1
+        },
+        {
+          "code": 993,
+          "nameHe": "חמאם",
+          "streetCount": 1
+        },
+        {
+          "code": 1214,
+          "nameHe": "טפחות",
+          "streetCount": 1
+        },
+        {
+          "code": 1229,
+          "nameHe": "כלנית",
+          "streetCount": 1
+        },
+        {
+          "code": 57,
+          "nameHe": "כנרת (קבוצה)",
+          "streetCount": 1
+        },
+        {
+          "code": 1230,
+          "nameHe": "לבנים",
+          "streetCount": 1
+        },
+        {
+          "code": 58,
+          "nameHe": "מצפה",
+          "streetCount": 1
+        },
+        {
+          "code": 1211,
+          "nameHe": "קדרים",
+          "streetCount": 1
+        },
+        {
+          "code": 1225,
+          "nameHe": "רביד",
+          "streetCount": 1
+        },
+        {
+          "code": 306,
+          "nameHe": "שדמות דבורה",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 53,
+      "regionName": "חולון",
+      "cityCount": 4,
+      "citiesWithStreets": 4,
+      "streetCount": 1022,
+      "topStreetNames": [
+        {
+          "nameHe": "אחד העם",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אנילביץ",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "ארלוזורוב",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "בורוכוב",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "ביאליק",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "ביל\"ו",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "הבנים",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "ההגנה",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "ההסתדרות",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "החשמונאים",
+          "localityCount": 3
+        }
+      ],
+      "cities": [
+        {
+          "code": 6600,
+          "nameHe": "חולון",
+          "streetCount": 645
+        },
+        {
+          "code": 6200,
+          "nameHe": "בת ים",
+          "streetCount": 288
+        },
+        {
+          "code": 565,
+          "nameHe": "אזור",
+          "streetCount": 77
+        },
+        {
+          "code": 22,
+          "nameHe": "מקווה ישראל",
+          "streetCount": 12
+        }
+      ]
+    },
+    {
+      "regionCode": 73,
+      "regionName": "טול כרם",
+      "cityCount": 25,
+      "citiesWithStreets": 25,
+      "streetCount": 907,
+      "topStreetNames": [
+        {
+          "nameHe": "ברקת",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "יהלום",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "ספיר",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "האלון",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "הארז",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "הדקל",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "החרוב",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "התמר",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "אודם",
+          "localityCount": 5
+        }
+      ],
+      "cities": [
+        {
+          "code": 3570,
+          "nameHe": "אריאל",
+          "streetCount": 131
+        },
+        {
+          "code": 3640,
+          "nameHe": "קרני שומרון",
+          "streetCount": 108
+        },
+        {
+          "code": 3760,
+          "nameHe": "אורנית",
+          "streetCount": 105
+        },
+        {
+          "code": 3557,
+          "nameHe": "קדומים",
+          "streetCount": 86
+        },
+        {
+          "code": 3750,
+          "nameHe": "אלפי מנשה",
+          "streetCount": 84
+        },
+        {
+          "code": 3826,
+          "nameHe": "שער שומרון",
+          "streetCount": 64
+        },
+        {
+          "code": 3560,
+          "nameHe": "אלקנה",
+          "streetCount": 63
+        },
+        {
+          "code": 3654,
+          "nameHe": "ברקן",
+          "streetCount": 52
+        },
+        {
+          "code": 3660,
+          "nameHe": "עמנואל",
+          "streetCount": 46
+        },
+        {
+          "code": 3727,
+          "nameHe": "עלי זהב",
+          "streetCount": 33
+        },
+        {
+          "code": 3647,
+          "nameHe": "יקיר",
+          "streetCount": 29
+        },
+        {
+          "code": 3793,
+          "nameHe": "אבני חפץ",
+          "streetCount": 24
+        },
+        {
+          "code": 3791,
+          "nameHe": "צופים",
+          "streetCount": 23
+        },
+        {
+          "code": 3744,
+          "nameHe": "ברוכין",
+          "streetCount": 15
+        },
+        {
+          "code": 3572,
+          "nameHe": "כפר תפוח",
+          "streetCount": 12
+        },
+        {
+          "code": 3768,
+          "nameHe": "פדואל",
+          "streetCount": 12
+        },
+        {
+          "code": 3790,
+          "nameHe": "נופים",
+          "streetCount": 8
+        },
+        {
+          "code": 3746,
+          "nameHe": "קרית נטפים",
+          "streetCount": 4
+        },
+        {
+          "code": 3712,
+          "nameHe": "ענב",
+          "streetCount": 2
+        },
+        {
+          "code": 3642,
+          "nameHe": "חומש",
+          "streetCount": 1
+        },
+        {
+          "code": 3901,
+          "nameHe": "לח\"י",
+          "streetCount": 1
+        },
+        {
+          "code": 3892,
+          "nameHe": "לשם",
+          "streetCount": 1
+        },
+        {
+          "code": 3567,
+          "nameHe": "סלעית",
+          "streetCount": 1
+        },
+        {
+          "code": 3868,
+          "nameHe": "שחרית",
+          "streetCount": 1
+        },
+        {
+          "code": 3910,
+          "nameHe": "שירה",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 29,
+      "regionName": "גולן",
+      "cityCount": 39,
+      "citiesWithStreets": 39,
+      "streetCount": 716,
+      "topStreetNames": [
+        {
+          "nameHe": "אלון",
+          "localityCount": 8
+        },
+        {
+          "nameHe": "בזלת",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "דולב",
+          "localityCount": 7
+        },
+        {
+          "nameHe": "דליות",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "כליל החורש",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "רימון",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "שיאון",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "שקד",
+          "localityCount": 6
+        },
+        {
+          "nameHe": "אלה",
+          "localityCount": 5
+        }
+      ],
+      "cities": [
+        {
+          "code": 4100,
+          "nameHe": "קצרין",
+          "streetCount": 224
+        },
+        {
+          "code": 4012,
+          "nameHe": "אניעם",
+          "streetCount": 39
+        },
+        {
+          "code": 4005,
+          "nameHe": "חספין",
+          "streetCount": 36
+        },
+        {
+          "code": 4006,
+          "nameHe": "קשת",
+          "streetCount": 34
+        },
+        {
+          "code": 4501,
+          "nameHe": "ע'ג'ר",
+          "streetCount": 33
+        },
+        {
+          "code": 4701,
+          "nameHe": "רמת מגשימים",
+          "streetCount": 29
+        },
+        {
+          "code": 4015,
+          "nameHe": "בני יהודה",
+          "streetCount": 27
+        },
+        {
+          "code": 4021,
+          "nameHe": "גבעת יואב",
+          "streetCount": 27
+        },
+        {
+          "code": 4002,
+          "nameHe": "אלי-עד",
+          "streetCount": 26
+        },
+        {
+          "code": 4019,
+          "nameHe": "מיצר",
+          "streetCount": 25
+        },
+        {
+          "code": 4007,
+          "nameHe": "יונתן",
+          "streetCount": 23
+        },
+        {
+          "code": 4014,
+          "nameHe": "נטור",
+          "streetCount": 21
+        },
+        {
+          "code": 4503,
+          "nameHe": "עין זיוון",
+          "streetCount": 21
+        },
+        {
+          "code": 4101,
+          "nameHe": "מרום גולן",
+          "streetCount": 20
+        },
+        {
+          "code": 4011,
+          "nameHe": "אבני איתן",
+          "streetCount": 19
+        },
+        {
+          "code": 4551,
+          "nameHe": "נאות גולן",
+          "streetCount": 19
+        },
+        {
+          "code": 4010,
+          "nameHe": "אודם",
+          "streetCount": 15
+        },
+        {
+          "code": 4025,
+          "nameHe": "קדמת צבי",
+          "streetCount": 15
+        },
+        {
+          "code": 4004,
+          "nameHe": "כפר חרוב",
+          "streetCount": 12
+        },
+        {
+          "code": 4029,
+          "nameHe": "רמת הנשיא טראמפ",
+          "streetCount": 12
+        },
+        {
+          "code": 4008,
+          "nameHe": "מעלה גמלא",
+          "streetCount": 10
+        },
+        {
+          "code": 4303,
+          "nameHe": "נווה אטי\"ב",
+          "streetCount": 7
+        },
+        {
+          "code": 4013,
+          "nameHe": "אורטל",
+          "streetCount": 6
+        },
+        {
+          "code": 4003,
+          "nameHe": "אל-רום",
+          "streetCount": 1
+        },
+        {
+          "code": 4017,
+          "nameHe": "אלוני הבשן",
+          "streetCount": 1
+        },
+        {
+          "code": 4301,
+          "nameHe": "אפיק",
+          "streetCount": 1
+        },
+        {
+          "code": 4001,
+          "nameHe": "בוקעאתא",
+          "streetCount": 1
+        },
+        {
+          "code": 4022,
+          "nameHe": "גשור",
+          "streetCount": 1
+        },
+        {
+          "code": 4026,
+          "nameHe": "חד-נס",
+          "streetCount": 1
+        },
+        {
+          "code": 4028,
+          "nameHe": "כנף",
+          "streetCount": 1
+        },
+        {
+          "code": 4204,
+          "nameHe": "מבוא חמה",
+          "streetCount": 1
+        },
+        {
+          "code": 4201,
+          "nameHe": "מג'דל שמס",
+          "streetCount": 1
+        },
+        {
+          "code": 4203,
+          "nameHe": "מסעדה",
+          "streetCount": 1
+        },
+        {
+          "code": 4304,
+          "nameHe": "נוב",
+          "streetCount": 1
+        },
+        {
+          "code": 4035,
+          "nameHe": "נמרוד",
+          "streetCount": 1
+        },
+        {
+          "code": 4502,
+          "nameHe": "עין קנייא",
+          "streetCount": 1
+        },
+        {
+          "code": 4024,
+          "nameHe": "קלע",
+          "streetCount": 1
+        },
+        {
+          "code": 4702,
+          "nameHe": "רמות",
+          "streetCount": 1
+        },
+        {
+          "code": 4009,
+          "nameHe": "שעל",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 76,
+      "regionName": "בית לחם",
+      "cityCount": 20,
+      "citiesWithStreets": 20,
+      "streetCount": 584,
+      "topStreetNames": [
+        {
+          "nameHe": "האלה",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "מגדל עדר",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אבן עזרא",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "איבי הנחל",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "האלון",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "הדקל",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "החלמונית",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "הל\"ה",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "העירית",
+          "localityCount": 2
+        }
+      ],
+      "cities": [
+        {
+          "code": 3616,
+          "nameHe": "מעלה אדומים",
+          "streetCount": 178
+        },
+        {
+          "code": 3780,
+          "nameHe": "ביתר עילית",
+          "streetCount": 138
+        },
+        {
+          "code": 3650,
+          "nameHe": "אפרת",
+          "streetCount": 108
+        },
+        {
+          "code": 3604,
+          "nameHe": "אלון שבות",
+          "streetCount": 30
+        },
+        {
+          "code": 3726,
+          "nameHe": "נוקדים",
+          "streetCount": 27
+        },
+        {
+          "code": 3618,
+          "nameHe": "אלעזר",
+          "streetCount": 24
+        },
+        {
+          "code": 3603,
+          "nameHe": "הר גילה",
+          "streetCount": 19
+        },
+        {
+          "code": 3781,
+          "nameHe": "קדר",
+          "streetCount": 18
+        },
+        {
+          "code": 3725,
+          "nameHe": "נווה דניאל",
+          "streetCount": 16
+        },
+        {
+          "code": 3653,
+          "nameHe": "מעלה עמוס",
+          "streetCount": 12
+        },
+        {
+          "code": 3794,
+          "nameHe": "בת עין",
+          "streetCount": 3
+        },
+        {
+          "code": 3488,
+          "nameHe": "כפר עציון",
+          "streetCount": 2
+        },
+        {
+          "code": 3561,
+          "nameHe": "מגדל עוז",
+          "streetCount": 2
+        },
+        {
+          "code": 3905,
+          "nameHe": "אביה",
+          "streetCount": 1
+        },
+        {
+          "code": 3891,
+          "nameHe": "איבי הנחל",
+          "streetCount": 1
+        },
+        {
+          "code": 3499,
+          "nameHe": "בר כוכבא",
+          "streetCount": 1
+        },
+        {
+          "code": 3783,
+          "nameHe": "גבעות",
+          "streetCount": 1
+        },
+        {
+          "code": 3865,
+          "nameHe": "משמר יהודה",
+          "streetCount": 1
+        },
+        {
+          "code": 3602,
+          "nameHe": "ראש צורים",
+          "streetCount": 1
+        },
+        {
+          "code": 3563,
+          "nameHe": "תקוע",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 72,
+      "regionName": "שכם",
+      "cityCount": 12,
+      "citiesWithStreets": 12,
+      "streetCount": 157,
+      "topStreetNames": [
+        {
+          "nameHe": "חרמון",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אודם",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "ארץ חמדה",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "גלבוע",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "הגלעד",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "חברון",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "כרמל",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "סרטבה",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "שניר",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "אביר יעקב",
+          "localityCount": 1
+        }
+      ],
+      "cities": [
+        {
+          "code": 3765,
+          "nameHe": "עלי",
+          "streetCount": 65
+        },
+        {
+          "code": 3710,
+          "nameHe": "ברכה",
+          "streetCount": 20
+        },
+        {
+          "code": 3795,
+          "nameHe": "רבבה",
+          "streetCount": 19
+        },
+        {
+          "code": 3579,
+          "nameHe": "אלון מורה",
+          "streetCount": 17
+        },
+        {
+          "code": 3751,
+          "nameHe": "מגדלים",
+          "streetCount": 16
+        },
+        {
+          "code": 3822,
+          "nameHe": "רחלים",
+          "streetCount": 12
+        },
+        {
+          "code": 3571,
+          "nameHe": "שבי שומרון",
+          "streetCount": 3
+        },
+        {
+          "code": 3762,
+          "nameHe": "איתמר",
+          "streetCount": 1
+        },
+        {
+          "code": 3906,
+          "nameHe": "אסיף",
+          "streetCount": 1
+        },
+        {
+          "code": 3749,
+          "nameHe": "יצהר",
+          "streetCount": 1
+        },
+        {
+          "code": 3887,
+          "nameHe": "נזר שומרון",
+          "streetCount": 1
+        },
+        {
+          "code": 3880,
+          "nameHe": "עיבל",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 77,
+      "regionName": "חברון",
+      "cityCount": 25,
+      "citiesWithStreets": 25,
+      "streetCount": 138,
+      "topStreetNames": [
+        {
+          "nameHe": "אפיקי מים",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "דרך האבות",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "הזית",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "כלנית",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "נחל אשכול",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "סנסנה",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "אביגיל",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אדורה",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אדוריים",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אדמות ישי",
+          "localityCount": 1
+        }
+      ],
+      "cities": [
+        {
+          "code": 3611,
+          "nameHe": "קרית ארבע",
+          "streetCount": 26
+        },
+        {
+          "code": 3743,
+          "nameHe": "טנא",
+          "streetCount": 14
+        },
+        {
+          "code": 3759,
+          "nameHe": "אדורה",
+          "streetCount": 13
+        },
+        {
+          "code": 3764,
+          "nameHe": "חגי",
+          "streetCount": 13
+        },
+        {
+          "code": 3656,
+          "nameHe": "כרמל",
+          "streetCount": 12
+        },
+        {
+          "code": 3766,
+          "nameHe": "כרמי צור",
+          "streetCount": 11
+        },
+        {
+          "code": 3400,
+          "nameHe": "חברון",
+          "streetCount": 10
+        },
+        {
+          "code": 3754,
+          "nameHe": "אספר",
+          "streetCount": 9
+        },
+        {
+          "code": 3777,
+          "nameHe": "סנסנה",
+          "streetCount": 7
+        },
+        {
+          "code": 3719,
+          "nameHe": "תלם",
+          "streetCount": 7
+        },
+        {
+          "code": 3722,
+          "nameHe": "אשכולות",
+          "streetCount": 2
+        },
+        {
+          "code": 3869,
+          "nameHe": "אביגיל",
+          "streetCount": 1
+        },
+        {
+          "code": 3987,
+          "nameHe": "אדוריים",
+          "streetCount": 1
+        },
+        {
+          "code": 3745,
+          "nameHe": "בית יתיר",
+          "streetCount": 1
+        },
+        {
+          "code": 3896,
+          "nameHe": "יונדב",
+          "streetCount": 1
+        },
+        {
+          "code": 3657,
+          "nameHe": "מעון",
+          "streetCount": 1
+        },
+        {
+          "code": 3899,
+          "nameHe": "מצפה זיף",
+          "streetCount": 1
+        },
+        {
+          "code": 3724,
+          "nameHe": "נגוהות",
+          "streetCount": 1
+        },
+        {
+          "code": 3756,
+          "nameHe": "סוסיה",
+          "streetCount": 1
+        },
+        {
+          "code": 3861,
+          "nameHe": "עשהאל",
+          "streetCount": 1
+        },
+        {
+          "code": 3748,
+          "nameHe": "עתניאל",
+          "streetCount": 1
+        },
+        {
+          "code": 3723,
+          "nameHe": "פני חבר",
+          "streetCount": 1
+        },
+        {
+          "code": 3922,
+          "nameHe": "פני קדם",
+          "streetCount": 1
+        },
+        {
+          "code": 3923,
+          "nameHe": "קרן יער",
+          "streetCount": 1
+        },
+        {
+          "code": 3784,
+          "nameHe": "שמעה",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 71,
+      "regionName": "ג'נין",
+      "cityCount": 13,
+      "citiesWithStreets": 13,
+      "streetCount": 119,
+      "topStreetNames": [
+        {
+          "nameHe": "אורן",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אלון",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "גפן",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "שקד",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אגוז",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "ברוש",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "דובדבן",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "דקל",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "הדס",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "זית",
+          "localityCount": 2
+        }
+      ],
+      "cities": [
+        {
+          "code": 3643,
+          "nameHe": "חיננית",
+          "streetCount": 67
+        },
+        {
+          "code": 3649,
+          "nameHe": "שקד",
+          "streetCount": 21
+        },
+        {
+          "code": 3568,
+          "nameHe": "ריחן",
+          "streetCount": 13
+        },
+        {
+          "code": 3717,
+          "nameHe": "חרמש",
+          "streetCount": 9
+        },
+        {
+          "code": 3758,
+          "nameHe": "גנים",
+          "streetCount": 1
+        },
+        {
+          "code": 3907,
+          "nameHe": "הר בזק",
+          "streetCount": 1
+        },
+        {
+          "code": 3873,
+          "nameHe": "טל מנשה",
+          "streetCount": 1
+        },
+        {
+          "code": 3729,
+          "nameHe": "כדים",
+          "streetCount": 1
+        },
+        {
+          "code": 3569,
+          "nameHe": "מבוא דותן",
+          "streetCount": 1
+        },
+        {
+          "code": 3879,
+          "nameHe": "מעוז",
+          "streetCount": 1
+        },
+        {
+          "code": 3908,
+          "nameHe": "סחלב",
+          "streetCount": 1
+        },
+        {
+          "code": 3894,
+          "nameHe": "פרשים",
+          "streetCount": 1
+        },
+        {
+          "code": 3711,
+          "nameHe": "שא-נור",
+          "streetCount": 1
+        }
+      ]
+    },
+    {
+      "regionCode": 75,
+      "regionName": "ירדן )יריחו(",
+      "cityCount": 38,
+      "citiesWithStreets": 38,
+      "streetCount": 105,
+      "topStreetNames": [
+        {
+          "nameHe": "נהר הירדן",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "נחל תרצה",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "אבני מילואים",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אובנת",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אודם",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אורן",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אזור התעשיה",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אלה",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אלמוג",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "ארגמן",
+          "localityCount": 1
+        }
+      ],
+      "cities": [
+        {
+          "code": 3576,
+          "nameHe": "מצפה יריחו",
+          "streetCount": 33
+        },
+        {
+          "code": 3599,
+          "nameHe": "מחולה",
+          "streetCount": 12
+        },
+        {
+          "code": 3613,
+          "nameHe": "גיתית",
+          "streetCount": 10
+        },
+        {
+          "code": 3608,
+          "nameHe": "מעלה אפרים",
+          "streetCount": 10
+        },
+        {
+          "code": 3646,
+          "nameHe": "חמדת",
+          "streetCount": 7
+        },
+        {
+          "code": 3786,
+          "nameHe": "אובנת",
+          "streetCount": 1
+        },
+        {
+          "code": 3556,
+          "nameHe": "אלמוג",
+          "streetCount": 1
+        },
+        {
+          "code": 3598,
+          "nameHe": "ארגמן",
+          "streetCount": 1
+        },
+        {
+          "code": 3645,
+          "nameHe": "בית הערבה",
+          "streetCount": 1
+        },
+        {
+          "code": 3864,
+          "nameHe": "בית חוגלה",
+          "streetCount": 1
+        },
+        {
+          "code": 3612,
+          "nameHe": "בקעות",
+          "streetCount": 1
+        },
+        {
+          "code": 3757,
+          "nameHe": "ברוש הבקעה",
+          "streetCount": 1
+        },
+        {
+          "code": 3897,
+          "nameHe": "בתרון",
+          "streetCount": 1
+        },
+        {
+          "code": 3893,
+          "nameHe": "גודר",
+          "streetCount": 1
+        },
+        {
+          "code": 3606,
+          "nameHe": "גלגל",
+          "streetCount": 1
+        },
+        {
+          "code": 3639,
+          "nameHe": "ורד יריחו",
+          "streetCount": 1
+        },
+        {
+          "code": 3609,
+          "nameHe": "חמרה",
+          "streetCount": 1
+        },
+        {
+          "code": 3607,
+          "nameHe": "ייט\"ב",
+          "streetCount": 1
+        },
+        {
+          "code": 3566,
+          "nameHe": "יפית",
+          "streetCount": 1
+        },
+        {
+          "code": 3825,
+          "nameHe": "מבואות יריחו",
+          "streetCount": 1
+        },
+        {
+          "code": 3614,
+          "nameHe": "מכורה",
+          "streetCount": 1
+        },
+        {
+          "code": 3903,
+          "nameHe": "מצוקי ארץ",
+          "streetCount": 1
+        },
+        {
+          "code": 3610,
+          "nameHe": "מצפה שלם",
+          "streetCount": 1
+        },
+        {
+          "code": 3605,
+          "nameHe": "משואה",
+          "streetCount": 1
+        },
+        {
+          "code": 3785,
+          "nameHe": "משכיות",
+          "streetCount": 1
+        },
+        {
+          "code": 3877,
+          "nameHe": "נווה גדיד",
+          "streetCount": 1
+        },
+        {
+          "code": 3713,
+          "nameHe": "נעמ\"ה",
+          "streetCount": 1
+        },
+        {
+          "code": 3620,
+          "nameHe": "נערן",
+          "streetCount": 1
+        },
+        {
+          "code": 3555,
+          "nameHe": "נתיב הגדוד",
+          "streetCount": 1
+        },
+        {
+          "code": 3904,
+          "nameHe": "עין ייט\"ב",
+          "streetCount": 1
+        },
+        {
+          "code": 3615,
+          "nameHe": "פצאל",
+          "streetCount": 1
+        },
+        {
+          "code": 3895,
+          "nameHe": "קדם ערבה",
+          "streetCount": 1
+        },
+        {
+          "code": 3601,
+          "nameHe": "קליה",
+          "streetCount": 1
+        },
+        {
+          "code": 3619,
+          "nameHe": "רועי",
+          "streetCount": 1
+        },
+        {
+          "code": 3782,
+          "nameHe": "רותם",
+          "streetCount": 1
+        },
+        {
+          "code": 3578,
+          "nameHe": "שדמות מחולה",
+          "streetCount": 1
+        },
+        {
+          "code": 3558,
+          "nameHe": "תומר",
+          "streetCount": 1
+        },
+        {
+          "code": 3878,
+          "nameHe": "תמרה",
+          "streetCount": 1
+        }
+      ]
+    }
+  ]
+}

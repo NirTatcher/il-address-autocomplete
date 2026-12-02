@@ -1,8 +1,9 @@
 import path from "node:path";
-import type { BuiltStreet } from "../src/types.ts";
-import { MANIFEST_PATH, readJsonFile, STREETS_DIR, writeJsonFile } from "./utils.ts";
+import type { BuiltCity, BuiltStreet } from "../src/types.ts";
+import { GENERATED_DIR, MANIFEST_PATH, readJsonFile, STREETS_DIR } from "./utils.ts";
 import type { DataManifest } from "../src/types.ts";
 import { readdir, readFile } from "node:fs/promises";
+import { writeExploreStats } from "./dataset-explore-stats.ts";
 
 export interface TopStreetNameByLocality {
   nameHe: string;
@@ -36,7 +37,7 @@ export function computeTopStreetNamesByLocality(
     .slice(0, limit);
 }
 
-async function loadStreetsByCityFromGenerated(): Promise<Map<number, BuiltStreet[]>> {
+export async function loadStreetsByCityFromGenerated(): Promise<Map<number, BuiltStreet[]>> {
   const entries = await readdir(STREETS_DIR);
   const map = new Map<number, BuiltStreet[]>();
 
@@ -53,21 +54,27 @@ async function loadStreetsByCityFromGenerated(): Promise<Map<number, BuiltStreet
   return map;
 }
 
-export async function refreshManifestStreetNameStats(limit = 15): Promise<TopStreetNameByLocality[]> {
-  const streetsByCity = await loadStreetsByCityFromGenerated();
-  const topStreetNamesByLocality = computeTopStreetNamesByLocality(streetsByCity, limit);
+export async function refreshExploreStats(): Promise<TopStreetNameByLocality[]> {
   const manifest = await readJsonFile<DataManifest>(MANIFEST_PATH);
-  manifest.built.topStreetNamesByLocality = topStreetNamesByLocality;
-  await writeJsonFile(MANIFEST_PATH, manifest);
-  return topStreetNamesByLocality;
+  const cities = await readJsonFile<BuiltCity[]>(path.join(GENERATED_DIR, "cities.json"));
+  const streetsByCity = await loadStreetsByCityFromGenerated();
+  const generatedAt = manifest.built.generatedAt;
+  const { topStreetNames } = await writeExploreStats(
+    cities,
+    streetsByCity,
+    manifest.built.streetCountByCity,
+    generatedAt,
+  );
+  return topStreetNames;
 }
 
 async function main(): Promise<void> {
-  const top = await refreshManifestStreetNameStats(15);
+  const top = await refreshExploreStats();
   console.log(`  top street names by locality: ${top.length} entries`);
   for (const row of top.slice(0, 10)) {
     console.log(`    ${row.nameHe}: ${row.localityCount} יישובים`);
   }
+  console.log(`  wrote street-name-index.json + region-stats.json`);
   console.log(`  updated ${MANIFEST_PATH}`);
 }
 

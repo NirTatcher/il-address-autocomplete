@@ -12,6 +12,11 @@ export const MANIFEST_PATH = path.join(DATA_ROOT, "manifest.json");
 export const CHANGELOG_PATH = path.join(DATA_ROOT, "CHANGELOG.md");
 export const SYNC_SUMMARY_PATH = path.join(DATA_ROOT, "sync-summary.md");
 
+/** Matches @il-address/core fixGovHebrewParens — gov data uses )text( for RTL. */
+export function fixGovHebrewParens(value: string): string {
+  return value.replace(/\)([^()]*)\(/g, "($1)");
+}
+
 export function trimOrNull(value: string | null | undefined): string | null {
   if (value == null) return null;
   const trimmed = value.trim();

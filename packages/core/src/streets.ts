@@ -1,6 +1,15 @@
 import { loadStreetsForCity } from "@il-address/data/loader";
 import manifestData from "@il-address/data/manifest.json";
+import { fixGovHebrewParens } from "./normalize.js";
 import type { DataManifest, Street } from "./types.js";
+
+function normalizeStreet(street: Street): Street {
+  return {
+    ...street,
+    nameHe: fixGovHebrewParens(street.nameHe),
+    aliases: street.aliases.map(fixGovHebrewParens),
+  };
+}
 
 const manifest = manifestData as DataManifest;
 
@@ -20,7 +29,7 @@ export async function loadStreets(cityCode: number): Promise<Street[]> {
 
   if (!hasStreets(cityCode)) return [];
 
-  const streets = await loadStreetsForCity(cityCode);
+  const streets = (await loadStreetsForCity(cityCode)).map(normalizeStreet);
   streetCache.set(cityCode, streets);
   return streets;
 }

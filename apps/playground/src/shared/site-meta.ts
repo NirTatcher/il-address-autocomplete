@@ -4,6 +4,12 @@ export const SITE_ORIGIN =
 
 export const SITE_NAME = "כתובות בישראל — IL Address";
 
+/** Data site home (overview / סקירה). */
+export const DATA_OVERVIEW_PATH = "/";
+
+/** React autocomplete demo. */
+export const REACT_DEMO_PATH = "/react.html";
+
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
   const normalized = path.startsWith("/") ? path : `/${path}`;

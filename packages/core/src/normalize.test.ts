@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { normalizeHebrew, getSearchKeys } from "./normalize.js";
+import { fixGovHebrewParens, normalizeHebrew, getSearchKeys } from "./normalize.js";
 import { searchItems } from "./search.js";
+
+describe("fixGovHebrewParens", () => {
+  it("unwraps gov RTL parenthetical segments", () => {
+    expect(fixGovHebrewParens("אבו ג'ווייעד )שבט(")).toBe("אבו ג'ווייעד (שבט)");
+    expect(fixGovHebrewParens("תל אביב (יפו)")).toBe("תל אביב (יפו)");
+  });
+});
 
 describe("normalizeHebrew", () => {
   it("removes nikud and normalizes final letters for matching", () => {

@@ -1,18 +1,5 @@
-import {
-  loadStreets,
-  searchCities,
-  searchStreets,
-  type City,
-  type DataManifest,
-  type Street,
-} from "@il-address/core";
-import {
-  trackBrowseCity,
-  trackBrowseRegion,
-  trackDataTab,
-  trackExportAction,
-  trackExportBrowseJump,
-} from "../shared/analytics";
+import { loadStreets, type City, type DataManifest, type Street } from "@il-address/core";
+import { trackExportAction } from "../shared/analytics";
 import { copyToClipboard, downloadText } from "../shared/export";
 import {
   buildDatasetExport,
@@ -27,258 +14,16 @@ import {
 } from "../shared/export-formats";
 import { mountCityPicker } from "./city-picker";
 
-const BROWSE_PAGE_SIZE = 80;
-export type DataPanel = "overview" | "browse" | "export";
-
-type ToolContext = {
+export type ExportToolContext = {
   cities: City[];
   manifest: DataManifest;
-  onNavigate: (panel: DataPanel) => void;
-  onExportStreets?: (city: City) => void;
 };
-
-function renderStreetRow(street: Street): string {
-  const aliasHtml =
-    street.aliases.length > 0
-      ? `<div class="street-row__aliases">${street.aliases
-          .map((a) => `<span class="chip chip--alias">${a}</span>`)
-          .join("")}</div>`
-      : `<span class="street-row__no-alias">אין כינויים רשומים</span>`;
-
-  return `<article class="street-row">
-    <header class="street-row__head">
-      <strong>${street.nameHe}</strong>
-      <span class="street-row__code" dir="ltr">קוד ${street.code}</span>
-    </header>
-    ${aliasHtml}
-  </article>`;
-}
-
-export function mountDataTabs(root: HTMLElement): void {
-  const tabs = root.querySelectorAll<HTMLButtonElement>("[data-data-tab]");
-  const panels = root.querySelectorAll<HTMLElement>("[data-data-panel]");
-
-  const activate = (id: DataPanel) => {
-    tabs.forEach((tab) => {
-      const active = tab.dataset.dataTab === id;
-      tab.classList.toggle("data-tabs__tab--active", active);
-      tab.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    panels.forEach((panel) => {
-      panel.classList.toggle("hidden", panel.dataset.dataPanel !== id);
-    });
-    if (location.hash !== `#${id}`) {
-      history.replaceState(null, "", `#${id}`);
-    }
-  };
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const id = tab.dataset.dataTab as DataPanel;
-      activate(id);
-      trackDataTab(id);
-    });
-  });
-
-  const fromHash = location.hash.replace("#", "");
-  if (fromHash === "aliases") activate("browse");
-  else if (fromHash === "overview" || fromHash === "browse" || fromHash === "export") {
-    activate(fromHash);
-  } else activate("overview");
-}
-
-type StreetSort = "name" | "code" | "aliases";
-
-function sortStreets(streets: Street[], mode: StreetSort): Street[] {
-  const copy = [...streets];
-  if (mode === "code") {
-    copy.sort((a, b) => a.code - b.code);
-    return copy;
-  }
-  if (mode === "aliases") {
-    copy.sort((a, b) => {
-      const diff = b.aliases.length - a.aliases.length;
-      if (diff !== 0) return diff;
-      return a.nameHe.localeCompare(b.nameHe, "he");
-    });
-    return copy;
-  }
-  copy.sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"));
-  return copy;
-}
-
-export function mountBrowsePanel(panel: HTMLElement, ctx: ToolContext): {
-  openCity: (city: City) => void;
-} {
-  const cityInput = panel.querySelector<HTMLInputElement>("#browse-city-input")!;
-  const cityList = panel.querySelector<HTMLUListElement>("#browse-city-suggestions")!;
-  const filterInput = panel.querySelector<HTMLInputElement>("#browse-street-filter")!;
-  const sortSelect = panel.querySelector<HTMLSelectElement>("#browse-street-sort")!;
-  const toolbar = panel.querySelector<HTMLElement>("#browse-toolbar")!;
-  const status = panel.querySelector<HTMLElement>("#browse-status")!;
-  const list = panel.querySelector<HTMLElement>("#browse-street-list")!;
-  const loadMore = panel.querySelector<HTMLButtonElement>("#browse-load-more")!;
-  const exportStreetsBtn = panel.querySelector<HTMLButtonElement>("#browse-export-streets");
-  const regionSelect = panel.querySelector<HTMLSelectElement>("#browse-region")!;
-  let allStreets: Street[] = [];
-  let visible = BROWSE_PAGE_SIZE;
-  let currentCity: City | null = null;
-
-  const getSort = (): StreetSort => sortSelect.value as StreetSort;
-
-  const renderList = async () => {
-    if (!currentCity) return;
-
-    const q = filterInput.value.trim();
-    const sortedSource = sortStreets(
-      q
-        ? await searchStreets(currentCity.code, q, { limit: 500, minQueryLength: 1 })
-        : allStreets,
-      getSort(),
-    );
-
-    const slice = sortedSource.slice(0, visible);
-    list.innerHTML = slice.map((s) => renderStreetRow(s)).join("");
-
-    const total = sortedSource.length;
-    const sortLabel =
-      getSort() === "name"
-        ? "א׳–ב׳"
-        : getSort() === "code"
-          ? "קוד רחוב"
-          : "כינויים";
-    status.textContent = q
-      ? `${currentCity.nameHe}: ${total.toLocaleString("he-IL")} תוצאות לסינון «${q}» (מיון: ${sortLabel})`
-      : `${currentCity.nameHe}: מוצגים ${slice.length} מתוך ${total.toLocaleString("he-IL")} רחובות (מיון: ${sortLabel})`;
-
-    loadMore.classList.toggle("hidden", visible >= total);
-    loadMore.textContent = visible < total ? `הצג עוד (${total - visible} נוספים)` : "";
-  };
-
-  const syncExportButton = () => {
-    if (!exportStreetsBtn) return;
-    exportStreetsBtn.disabled = !currentCity;
-  };
-
-  const resetForNoCity = () => {
-    currentCity = null;
-    allStreets = [];
-    toolbar.classList.add("hidden");
-    filterInput.value = "";
-    filterInput.disabled = true;
-    sortSelect.disabled = true;
-    list.innerHTML = "";
-    loadMore.classList.add("hidden");
-    status.textContent = "בחרו ישוב כדי להציג רחובות.";
-    syncExportButton();
-  };
-
-  const loadCity = async (city: City) => {
-    currentCity = city;
-    visible = BROWSE_PAGE_SIZE;
-    filterInput.value = "";
-    filterInput.disabled = false;
-    sortSelect.disabled = false;
-    toolbar.classList.remove("hidden");
-    status.textContent = "טוען רשימת רחובות…";
-    list.innerHTML = "";
-    allStreets = await loadStreets(city.code);
-    trackBrowseCity(city.code);
-    syncExportButton();
-    if (!allStreets.length) {
-      status.textContent = `${city.nameHe}: אין רחובות במאגר.`;
-      return;
-    }
-    await renderList();
-  };
-
-  const getBrowseRegion = (): string => regionSelect.value;
-
-  const searchBrowseCities = (query: string): City[] => {
-    const region = getBrowseRegion();
-    const inRegion = region
-      ? ctx.cities.filter((c) => c.regionName === region)
-      : ctx.cities;
-    const q = query.trim();
-    if (!q) {
-      return [...inRegion]
-        .sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"))
-        .slice(0, 30);
-    }
-    const matches = searchCities(q, { limit: 25 });
-    return region ? matches.filter((c) => c.regionName === region) : matches;
-  };
-
-  const picker = mountCityPicker({
-    input: cityInput,
-    list: cityList,
-    placeholder: "הקלידו שם ישוב או בחרו מרשימה…",
-    search: searchBrowseCities,
-    onSelect: (city) => {
-      if (city) void loadCity(city);
-      else resetForNoCity();
-    },
-  });
-
-  regionSelect.addEventListener("change", () => {
-    trackBrowseRegion(regionSelect.value);
-    const city = picker.getCity();
-    if (city && getBrowseRegion() && city.regionName !== getBrowseRegion()) {
-      resetForNoCity();
-      cityInput.value = "";
-    }
-    picker.refreshSuggestions();
-  });
-
-  exportStreetsBtn?.addEventListener("click", () => {
-    if (currentCity && ctx.onExportStreets) {
-      trackExportBrowseJump();
-      ctx.onExportStreets(currentCity);
-    }
-  });
-
-  filterInput.addEventListener("input", () => {
-    visible = BROWSE_PAGE_SIZE;
-    void renderList();
-  });
-
-  sortSelect.addEventListener("change", () => {
-    visible = BROWSE_PAGE_SIZE;
-    void renderList();
-  });
-
-  loadMore.addEventListener("click", () => {
-    visible += BROWSE_PAGE_SIZE;
-    void renderList();
-  });
-
-  panel.querySelectorAll<HTMLButtonElement>("[data-quick-city]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const code = Number(btn.dataset.quickCity);
-      const city = ctx.cities.find((c) => c.code === code);
-      if (city) {
-        regionSelect.value = city.regionName;
-        picker.setCity(city);
-        void loadCity(city);
-      }
-    });
-  });
-
-  return {
-    openCity(city: City) {
-      ctx.onNavigate("browse");
-      regionSelect.value = city.regionName;
-      picker.setCity(city);
-      void loadCity(city);
-    },
-  };
-}
 
 const EXPORT_PREVIEW_MAX = 5000;
 
 export function mountExportPanel(
   panel: HTMLElement,
-  ctx: ToolContext,
+  ctx: ExportToolContext,
 ): { openCityStreets: (city: City) => void } {
   const scopeRadios = panel.querySelectorAll<HTMLInputElement>('input[name="export-scope"]');
   const formatSelect = panel.querySelector<HTMLSelectElement>("#export-format")!;
@@ -467,11 +212,8 @@ export function mountExportPanel(
 
   return {
     openCityStreets(city: City) {
-      ctx.onNavigate("export");
       const radio = panel.querySelector<HTMLInputElement>('input[name="export-scope"][value="city-streets"]');
-      if (radio) {
-        radio.checked = true;
-      }
+      if (radio) radio.checked = true;
       syncScopeUi();
       exportPicker.setCity(city);
       exportCity = city;
