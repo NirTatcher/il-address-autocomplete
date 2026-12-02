@@ -1,0 +1,77 @@
+import path from "node:path";
+import type { BuiltStreet } from "../src/types.ts";
+import { MANIFEST_PATH, readJsonFile, STREETS_DIR, writeJsonFile } from "./utils.ts";
+import type { DataManifest } from "../src/types.ts";
+import { readdir, readFile } from "node:fs/promises";
+
+export interface TopStreetNameByLocality {
+  nameHe: string;
+  localityCount: number;
+}
+
+/** Count how many localities (cities) use each official Hebrew street name (nameHe), once per city. */
+export function computeTopStreetNamesByLocality(
+  streetsByCity: Map<number, Pick<BuiltStreet, "nameHe">[]>,
+  limit = 15,
+): TopStreetNameByLocality[] {
+  const byName = new Map<string, number>();
+
+  for (const streets of streetsByCity.values()) {
+    const seenInCity = new Set<string>();
+    for (const street of streets) {
+      const name = street.nameHe.trim();
+      if (!name || seenInCity.has(name)) continue;
+      seenInCity.add(name);
+      byName.set(name, (byName.get(name) ?? 0) + 1);
+    }
+  }
+
+  return [...byName.entries()]
+    .map(([nameHe, localityCount]) => ({ nameHe, localityCount }))
+    .sort((a, b) => {
+      const diff = b.localityCount - a.localityCount;
+      if (diff !== 0) return diff;
+      return a.nameHe.localeCompare(b.nameHe, "he");
+    })
+    .slice(0, limit);
+}
+
+async function loadStreetsByCityFromGenerated(): Promise<Map<number, BuiltStreet[]>> {
+  const entries = await readdir(STREETS_DIR);
+  const map = new Map<number, BuiltStreet[]>();
+
+  for (const file of entries) {
+    if (!file.endsWith(".json")) continue;
+    const cityCode = Number(file.replace(/\.json$/, ""));
+    if (Number.isNaN(cityCode)) continue;
+    const streets = JSON.parse(
+      await readFile(path.join(STREETS_DIR, file), "utf8"),
+    ) as BuiltStreet[];
+    map.set(cityCode, streets);
+  }
+
+  return map;
+}
+
+export async function refreshManifestStreetNameStats(limit = 15): Promise<TopStreetNameByLocality[]> {
+  const streetsByCity = await loadStreetsByCityFromGenerated();
+  const topStreetNamesByLocality = computeTopStreetNamesByLocality(streetsByCity, limit);
+  const manifest = await readJsonFile<DataManifest>(MANIFEST_PATH);
+  manifest.built.topStreetNamesByLocality = topStreetNamesByLocality;
+  await writeJsonFile(MANIFEST_PATH, manifest);
+  return topStreetNamesByLocality;
+}
+
+async function main(): Promise<void> {
+  const top = await refreshManifestStreetNameStats(15);
+  console.log(`  top street names by locality: ${top.length} entries`);
+  for (const row of top.slice(0, 10)) {
+    console.log(`    ${row.nameHe}: ${row.localityCount} יישובים`);
+  }
+  console.log(`  updated ${MANIFEST_PATH}`);
+}
+
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exit(1);
+});

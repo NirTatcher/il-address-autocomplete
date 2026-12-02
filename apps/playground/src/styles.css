@@ -482,6 +482,22 @@ h1 {
   line-height: 1.6;
 }
 
+.top-street-names {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.top-street-names h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #312e81;
+}
+
+.top-street-names .hint {
+  margin: 0 0 12px;
+}
+
 .data-table__meta {
   display: block;
   margin-top: 2px;

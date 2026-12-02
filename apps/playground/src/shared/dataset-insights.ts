@@ -22,6 +22,7 @@ export interface DatasetInsights {
   anchors: { label: string; code: number; streetCount: number }[];
   singleStreetLocalities: number;
   generatedAtDate: string;
+  topStreetNamesByLocality: { nameHe: string; localityCount: number }[];
 }
 
 const ANCHOR_CITIES: { code: number; label: string }[] = [
@@ -98,6 +99,7 @@ export function computeDatasetInsights(
     anchors,
     singleStreetLocalities,
     generatedAtDate: manifest.built.generatedAtDate,
+    topStreetNamesByLocality: manifest.built.topStreetNamesByLocality ?? [],
   };
 }
 

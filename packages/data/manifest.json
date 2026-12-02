@@ -1336,6 +1336,68 @@
       "9800": 235
     },
     "generatedAt": "2026-11-01T10:23:39.509Z",
-    "generatedAtDate": "01-11-2026"
+    "generatedAtDate": "01-11-2026",
+    "topStreetNamesByLocality": [
+      {
+        "nameHe": "הזית",
+        "localityCount": 211
+      },
+      {
+        "nameHe": "הגפן",
+        "localityCount": 198
+      },
+      {
+        "nameHe": "התאנה",
+        "localityCount": 169
+      },
+      {
+        "nameHe": "הרימון",
+        "localityCount": 164
+      },
+      {
+        "nameHe": "התמר",
+        "localityCount": 122
+      },
+      {
+        "nameHe": "האלה",
+        "localityCount": 109
+      },
+      {
+        "nameHe": "הדקל",
+        "localityCount": 108
+      },
+      {
+        "nameHe": "השקד",
+        "localityCount": 108
+      },
+      {
+        "nameHe": "האלון",
+        "localityCount": 96
+      },
+      {
+        "nameHe": "הברוש",
+        "localityCount": 96
+      },
+      {
+        "nameHe": "החרוב",
+        "localityCount": 93
+      },
+      {
+        "nameHe": "המייסדים",
+        "localityCount": 86
+      },
+      {
+        "nameHe": "האורן",
+        "localityCount": 84
+      },
+      {
+        "nameHe": "רימון",
+        "localityCount": 75
+      },
+      {
+        "nameHe": "אלון",
+        "localityCount": 74
+      }
+    ]
   }
 }

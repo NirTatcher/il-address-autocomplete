@@ -54,6 +54,12 @@ export interface BuiltStreet {
   aliases: string[];
 }
 
+export interface TopStreetNameByLocality {
+  nameHe: string;
+  /** Number of localities where this official name (nameHe) appears at least once. */
+  localityCount: number;
+}
+
 export interface DataManifest {
   sources: {
     cities: SourceMeta;
@@ -64,6 +70,8 @@ export interface DataManifest {
     uniqueStreetCount: number;
     rawStreetRecordCount: number;
     streetCountByCity: Record<string, number>;
+    /** Precomputed at build: names appearing in the most localities (see data build script). */
+    topStreetNamesByLocality?: TopStreetNameByLocality[];
     /** ISO timestamp of last content write */
     generatedAt: string;
     /** Calendar date (DD-MM-YYYY) for README badges */

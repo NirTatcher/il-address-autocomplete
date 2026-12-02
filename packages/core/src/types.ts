@@ -35,6 +35,10 @@ export interface DataManifest {
     uniqueStreetCount: number;
     rawStreetRecordCount: number;
     streetCountByCity: Record<string, number>;
+    topStreetNamesByLocality?: {
+      nameHe: string;
+      localityCount: number;
+    }[];
     generatedAt: string;
     generatedAtDate: string;
   };

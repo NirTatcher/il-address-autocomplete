@@ -12,6 +12,7 @@ import {
   writeSyncSummaryFiles,
   type PreviousBuiltState,
 } from "./sync-summary.ts";
+import { computeTopStreetNamesByLocality } from "./street-name-stats.ts";
 import {
   CHANGELOG_PATH,
   ensureDir,
@@ -319,6 +320,7 @@ async function main(): Promise<void> {
     uniqueStreetCount,
     rawStreetRecordCount: rawStreets.length,
     streetCountByCity,
+    topStreetNamesByLocality: computeTopStreetNamesByLocality(streetsByCity, 15),
   };
 
   const nextFingerprint = contentFingerprint(cities, streetsByCity);

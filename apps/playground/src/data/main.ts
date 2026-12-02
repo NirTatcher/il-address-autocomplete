@@ -14,7 +14,11 @@ import { mountBrowsePanel, mountDataTabs, mountExportPanel, type DataPanel } fro
 import { ckanSearchUrl, CKAN_CATALOG } from "../shared/sources";
 import { buildTopCitiesByStreets } from "../shared/top-cities";
 import { computeDatasetInsights, formatNumber } from "../shared/dataset-insights";
-import { buildGeoAnswers, renderGeoAnswersHtml } from "../shared/geo-answers";
+import {
+  buildGeoAnswers,
+  renderGeoAnswersHtml,
+  renderTopStreetNamesTable,
+} from "../shared/geo-answers";
 import "../styles.css";
 
 initAnalytics();
@@ -152,6 +156,7 @@ app.innerHTML = `
     <h2 id="geo-heading">מספרים שכדאי לדעת</h2>
     <p class="section-lead">תשובות תמציתיות על סמך הסנכרון האחרון — לעיון מפתחים, לקוחות ממשל ומנועי חיפוש.</p>
     <div class="geo-answers">${renderGeoAnswersHtml(geoAnswers)}</div>
+    ${renderTopStreetNamesTable(insights.topStreetNamesByLocality)}
   </section>
 
   ${
