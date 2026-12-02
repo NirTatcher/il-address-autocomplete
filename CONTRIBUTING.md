@@ -51,6 +51,10 @@ Git pushes do **not** auto-deploy the playground. To update the live demo:
 
 Create the hook under Netlify → Site configuration → Build & deploy → Build hooks.
 
+**Live site:** [https://il-address.netlify.app](https://il-address.netlify.app) (canonical). If the old `il-address-autocomplete.netlify.app` hostname remains attached to the same Netlify site, configure it to **redirect to the primary domain** in Domain management.
+
+**Google Search Console:** set Netlify env `VITE_GOOGLE_SITE_VERIFICATION` to the `content` value from Google (HTML tag method). The playground build injects that meta tag into every HTML entry. After deploy, submit `https://il-address.netlify.app/sitemap.xml`. For local builds that need verification, add the same key to `apps/playground/.env.local` (gitignored).
+
 ### Validation
 
 `pnpm data:validate` checks:

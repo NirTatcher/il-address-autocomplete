@@ -11,3 +11,4 @@ packages/data/sync-summary.md
 packages/data/generated/street-loader.ts
 .env
 .env.*
+!.env.example
