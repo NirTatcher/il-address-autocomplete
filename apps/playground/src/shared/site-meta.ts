@@ -2,7 +2,7 @@
 export const SITE_ORIGIN =
   (import.meta.env.VITE_SITE_ORIGIN as string | undefined) ?? "https://il-address.netlify.app";
 
-export const SITE_NAME = "כתובות בישראל — IL Address";
+export const SITE_NAME = "מחוזות ערים ורחובות בישראל — IL Address";
 
 /** Data site home (overview / סקירה). */
 export const DATA_OVERVIEW_PATH = "/";

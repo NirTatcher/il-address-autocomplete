@@ -127,7 +127,7 @@ if (selected) {
     : `אין נתון יישוב מוביל במחוז ${selected.regionName} במאגר הנוכחי.`;
   const description = topCity
     ? `מחוז ${selected.regionName}: ${formatNumber(selected.cityCount)} יישובים, ${formatNumber(selected.streetCount)} רחובות. היישוב עם הכי הרבה רחובות: ${topCity.nameHe} (${formatNumber(topCity.streetCount)}).`
-    : `מחוז ${selected.regionName}: ${formatNumber(selected.cityCount)} יישובים, ${formatNumber(selected.streetCount)} רחובות במאגר כתובות בישראל מ-data.gov.il.`;
+    : `מחוז ${selected.regionName}: ${formatNumber(selected.cityCount)} יישובים, ${formatNumber(selected.streetCount)} רחובות במאגר מ-data.gov.il.`;
 
   setPageSeo({
     title: `מחוז ${selected.regionName} — יישובים ורחובות | ${SITE_NAME}`,
@@ -184,7 +184,7 @@ if (selected) {
   }
 } else {
   const description =
-    "סיכום מחוזות, יישובים ורחובות במאגר כתובות בישראל לפי נתוני data.gov.il.";
+    "סיכום מחוזות, ערים ורחובות במאגר לפי נתוני data.gov.il.";
   setPageSeo({
     title: `מחוזות בישראל — ${SITE_NAME}`,
     description,

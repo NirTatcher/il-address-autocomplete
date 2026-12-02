@@ -88,7 +88,7 @@ const changelogJsonLd = {
   "@graph": [
     {
       "@type": "WebPage",
-      name: "שינויים אחרונים בנתוני כתובות בישראל",
+      name: "שינויים אחרונים במאגר מחוזות, ערים ורחובות",
       url: absoluteUrl("/changes.html"),
       inLanguage: "he",
       dateModified: manifest.built.generatedAt,

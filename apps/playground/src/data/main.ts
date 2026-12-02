@@ -76,7 +76,7 @@ app.innerHTML = `
   ${renderDemoNav("data")}
 
   <header class="hero hero--compact">
-    <h1>מאגר כתובות בישראל</h1>
+    <h1>מחוזות, ערים ורחובות בישראל</h1>
     <p class="subtitle">
       נתונים רשמיים של יישובים ורחובות (כולל כינויים) מ־<a href="${CKAN_CATALOG}" target="_blank" rel="noreferrer">data.gov.il</a>,
       מסונכרנים אוטומטית. בחרו יישוב, מחוז או שם רחוב לעיון מפורט.
@@ -159,7 +159,7 @@ app.innerHTML = `
 `;
 
 setPageSeo({
-  title: `מאגר כתובות בישראל — ${SITE_NAME}`,
+  title: `מאגר נתונים — ${SITE_NAME}`,
   description:
     "סקירת נתוני יישובים ורחובות בישראל מ-data.gov.il — עיון לפי יישוב, מחוז ושם רחוב.",
   canonicalPath: "/",
@@ -176,7 +176,7 @@ const jsonLd = {
     },
     {
       "@type": "WebPage",
-      name: "מאגר כתובות בישראל",
+      name: "מחוזות, ערים ורחובות בישראל",
       url: absoluteUrl("/"),
       inLanguage: "he",
       isPartOf: { "@type": "WebSite", url: SITE_ORIGIN },

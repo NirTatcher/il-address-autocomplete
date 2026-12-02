@@ -27,7 +27,7 @@ const PRIMARY_NAV: NavLink[] = [
 ];
 
 const BRAND_HREF = DATA_OVERVIEW_PATH;
-const BRAND_LABEL = "כתובות בישראל";
+const BRAND_LABEL = "מחוזות ערים ורחובות בישראל";
 const TAGLINE = "נתוני יישובים ורחובות מסונכרנים מ-data.gov.il";
 
 function renderNavLink(link: NavLink, active: DemoTab): string {

@@ -95,13 +95,13 @@ const exportApi = mountExportPanel(app.querySelector(".export-panel")!, {
 
 setPageSeo({
   title: `ייצוא נתונים — ${SITE_NAME}`,
-  description: `ייצוא ${formatNumber(cities.length)} יישובים ו-${formatNumber(manifest.built.uniqueStreetCount)} רחובות ממאגר כתובות בישראל (CSV, JSON).`,
+  description: `ייצוא ${formatNumber(cities.length)} יישובים ו-${formatNumber(manifest.built.uniqueStreetCount)} רחובות מהמאגר (CSV, JSON).`,
   canonicalPath: "/export.html",
 });
 
 injectJsonLd({
   "@type": "WebPage",
-  name: "ייצוא מאגר כתובות בישראל",
+  name: "ייצוא מהמאגר",
   url: absoluteUrl("/export.html"),
   inLanguage: "he",
   isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_ORIGIN },

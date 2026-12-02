@@ -53,8 +53,6 @@ Create the hook under Netlify → Site configuration → Build & deploy → Buil
 
 **Live site:** [https://il-address.netlify.app](https://il-address.netlify.app) (canonical). If the old `il-address-autocomplete.netlify.app` hostname remains attached to the same Netlify site, configure it to **redirect to the primary domain** in Domain management.
 
-**Google Search Console:** ownership uses the static file `apps/playground/public/google8d47fa8d1039ee70.html` (served at site root after deploy). Verify with the **HTML file** method, then submit `https://il-address.netlify.app/sitemap.xml`. You can remove `VITE_GOOGLE_SITE_VERIFICATION` from Netlify if it was set for the old meta-tag flow.
-
 **GoatCounter (optional):** set `VITE_GOATCOUNTER_COUNT_URL` (e.g. `https://il-address.goatcounter.com/count`). The client loads `count.js` at runtime — no script in HTML. Optional: `VITE_GOATCOUNTER_SCRIPT` (default `https://gc.zgo.at/count.js`), `VITE_ANALYTICS_DEV=true` to send hits from `pnpm dev`.
 
 **Explore stats JSON:** after data changes, `pnpm --filter @il-address/data stats:streets` rebuilds `generated/street-name-index.json` and `region-stats.json` (also written on full `data:build`).

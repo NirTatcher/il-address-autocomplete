@@ -11,7 +11,7 @@ const PRIMARY_NAV: { id: DemoTab; href: string; label: string; title: string }[]
 ];
 
 const BRAND_HREF = DATA_OVERVIEW_PATH;
-const BRAND_LABEL = "כתובות בישראל";
+const BRAND_LABEL = "מחוזות ערים ורחובות בישראל";
 const TAGLINE = "נתוני יישובים ורחובות מסונכרנים מ-data.gov.il";
 
 export function DemoNav({ active }: { active: DemoTab }) {

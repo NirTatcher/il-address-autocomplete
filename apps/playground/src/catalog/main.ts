@@ -181,13 +181,13 @@ mount();
 
 setPageSeo({
   title: `כל היישובים — ${SITE_NAME}`,
-  description: "רשימת יישובים במאגר כתובות בישראל — חיפוש, מחוז, מספר רחובות וקישור לעמוד היישוב.",
+  description: "רשימת יישובים במאגר — חיפוש, מחוז, מספר רחובות וקישור לעמוד היישוב.",
   canonicalPath: "/catalog.html",
 });
 
 injectJsonLd({
   "@type": "WebPage",
-  name: "כל היישובים במאגר כתובות בישראל",
+  name: "כל היישובים במאגר",
   url: absoluteUrl("/catalog.html"),
   inLanguage: "he",
   isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SEO_SITE_ORIGIN },
