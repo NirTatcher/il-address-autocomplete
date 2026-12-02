@@ -1,7 +1,7 @@
 # IL Address Autocomplete
 
 [![CI](https://github.com/NirTatcher/il-address-autocomplete/actions/workflows/ci.yml/badge.svg)](https://github.com/NirTatcher/il-address-autocomplete/actions/workflows/ci.yml)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/798062b8-bf26-46ad-8741-99d42ffecb00/deploy-status)](https://app.netlify.com/projects/il-address-autocomplete/deploys)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/798062b8-bf26-46ad-8741-99d42ffecb00/deploy-status)](https://app.netlify.com/projects/il-address/deploys)
 [![npm version](https://img.shields.io/npm/v/@il-address/core)](https://www.npmjs.com/package/@il-address/core)
 ![npm](https://img.shields.io/npm/dw/@il-address/core)
 ![npm](https://img.shields.io/npm/dm/@il-address/core)
@@ -13,7 +13,7 @@
 
 Headless Israeli city & street autocomplete for JavaScript and React. Data sourced from the official [data.gov.il](https://data.gov.il) CKAN API (Population & Immigration Authority).
 
-**[Live demo](https://il-address-autocomplete.netlify.app)** · [Vanilla JS demo](https://il-address-autocomplete.netlify.app/vanilla.html) · [Playground source](./apps/playground)
+**[Live demo](https://il-address.netlify.app)** · [Vanilla JS demo](https://il-address.netlify.app/vanilla.html) · [Playground source](./apps/playground)
 
 ## Install
 
@@ -99,7 +99,7 @@ function AddressForm() {
 
 Hooks are **headless** — you own the markup and styling.
 
-**Live examples:** [React demo](https://il-address-autocomplete.netlify.app) · [Vanilla JS demo](https://il-address-autocomplete.netlify.app/vanilla.html) · [source](./apps/playground)
+**Live examples:** [React demo](https://il-address.netlify.app) · [Vanilla JS demo](https://il-address.netlify.app/vanilla.html) · [source](./apps/playground)
 
 ## Data model
 

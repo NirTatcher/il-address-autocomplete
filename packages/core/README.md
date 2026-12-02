@@ -7,7 +7,7 @@
 
 Headless Israeli city & street autocomplete for JavaScript. Works with any framework or plain DOM.
 
-**[Live vanilla demo](https://il-address-autocomplete.netlify.app/vanilla.html)** · [source](https://github.com/NirTatcher/il-address-autocomplete/tree/main/apps/playground)
+**[Live vanilla demo](https://il-address.netlify.app/vanilla.html)** · [source](https://github.com/NirTatcher/il-address-autocomplete/tree/main/apps/playground)
 
 ## Install
 
@@ -72,7 +72,7 @@ streetInput.addEventListener("input", async () => {
 });
 ```
 
-See the [full working demo](https://il-address-autocomplete.netlify.app/vanilla.html) with keyboard navigation.
+See the [full working demo](https://il-address.netlify.app/vanilla.html) with keyboard navigation.
 
 ## API
 

@@ -8,13 +8,14 @@
     "url": "https://github.com/NirTatcher/il-address-autocomplete.git",
     "directory": "packages/data"
   },
-  "homepage": "https://il-address-autocomplete.netlify.app",
+  "homepage": "https://il-address.netlify.app/data.html",
   "bugs": {
     "url": "https://github.com/NirTatcher/il-address-autocomplete/issues"
   },
   "type": "module",
   "exports": {
     "./manifest.json": "./manifest.json",
+    "./CHANGELOG.md": "./CHANGELOG.md",
     "./cities.json": "./generated/cities.json",
     "./streets/*.json": "./generated/streets/*.json",
     "./loader": {
