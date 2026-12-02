@@ -88,7 +88,7 @@ const geoAnswers = buildGeoAnswers(insights);
 const changelogEntries = parseChangelog(changelogRaw);
 const latest = changelogEntries[0];
 
-const app = document.querySelector("#app")!;
+const app = document.querySelector<HTMLElement>("#app")!;
 app.innerHTML = `
   ${renderDemoNav("data")}
 

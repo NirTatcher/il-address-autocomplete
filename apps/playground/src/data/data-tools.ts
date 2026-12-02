@@ -1,6 +1,5 @@
 import {
   loadStreets,
-  normalizeHebrew,
   searchCities,
   searchStreets,
   type City,
@@ -70,10 +69,11 @@ export function mountDataTabs(root: HTMLElement): void {
     tab.addEventListener("click", () => activate(tab.dataset.dataTab as DataPanel));
   });
 
-  const fromHash = location.hash.replace("#", "") as DataPanel;
+  const fromHash = location.hash.replace("#", "");
   if (fromHash === "aliases") activate("browse");
-  else if (["overview", "browse", "export"].includes(fromHash)) activate(fromHash);
-  else activate("overview");
+  else if (fromHash === "overview" || fromHash === "browse" || fromHash === "export") {
+    activate(fromHash);
+  } else activate("overview");
 }
 
 type StreetSort = "name" | "code" | "aliases";
