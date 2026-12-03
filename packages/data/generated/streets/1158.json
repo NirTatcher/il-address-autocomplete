@@ -1,12 +1,71 @@
 [
   {
+    "code": 110,
+    "nameHe": "אדום",
+    "aliases": [
+      "הרי אדום"
+    ]
+  },
+  {
+    "code": 103,
+    "nameHe": "אור",
+    "aliases": []
+  },
+  {
     "code": 101,
     "nameHe": "בית ראשון במולדת",
     "aliases": []
   },
   {
+    "code": 105,
+    "nameHe": "דקל",
+    "aliases": []
+  },
+  {
+    "code": 112,
+    "nameHe": "המשק",
+    "aliases": []
+  },
+  {
     "code": 9000,
     "nameHe": "יהל",
+    "aliases": []
+  },
+  {
+    "code": 109,
+    "nameHe": "יעלון",
+    "aliases": []
+  },
+  {
+    "code": 102,
+    "nameHe": "לב הקיבוץ",
+    "aliases": []
+  },
+  {
+    "code": 108,
+    "nameHe": "מעיין במדבר",
+    "aliases": [
+      "מעיין המדבר"
+    ]
+  },
+  {
+    "code": 111,
+    "nameHe": "ניר",
+    "aliases": []
+  },
+  {
+    "code": 106,
+    "nameHe": "ערבה",
+    "aliases": []
+  },
+  {
+    "code": 107,
+    "nameHe": "רגב",
+    "aliases": []
+  },
+  {
+    "code": 104,
+    "nameHe": "תלם",
     "aliases": []
   }
 ]

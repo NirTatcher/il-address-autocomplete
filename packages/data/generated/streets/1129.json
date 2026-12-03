@@ -10,8 +10,58 @@
     "aliases": []
   },
   {
+    "code": 118,
+    "nameHe": "ברוש",
+    "aliases": []
+  },
+  {
+    "code": 123,
+    "nameHe": "גבע",
+    "aliases": []
+  },
+  {
+    "code": 109,
+    "nameHe": "גבתון",
+    "aliases": []
+  },
+  {
+    "code": 119,
+    "nameHe": "גפן",
+    "aliases": []
+  },
+  {
     "code": 9000,
     "nameHe": "גרופית",
+    "aliases": []
+  },
+  {
+    "code": 110,
+    "nameHe": "דוכיפת",
+    "aliases": []
+  },
+  {
+    "code": 117,
+    "nameHe": "דקל",
+    "aliases": []
+  },
+  {
+    "code": 121,
+    "nameHe": "הגבעה",
+    "aliases": []
+  },
+  {
+    "code": 116,
+    "nameHe": "הדס",
+    "aliases": []
+  },
+  {
+    "code": 120,
+    "nameHe": "הרדוף",
+    "aliases": []
+  },
+  {
+    "code": 115,
+    "nameHe": "ורד",
     "aliases": []
   },
   {
@@ -20,9 +70,46 @@
     "aliases": []
   },
   {
+    "code": 122,
+    "nameHe": "זוטה",
+    "aliases": []
+  },
+  {
+    "code": 114,
+    "nameHe": "זית",
+    "aliases": []
+  },
+  {
+    "code": 113,
+    "nameHe": "חרוב",
+    "aliases": []
+  },
+  {
+    "code": 112,
+    "nameHe": "טופח",
+    "aliases": []
+  },
+  {
+    "code": 111,
+    "nameHe": "יערה",
+    "aliases": []
+  },
+  {
     "code": 106,
     "nameHe": "כלנית",
     "aliases": []
+  },
+  {
+    "code": 107,
+    "nameHe": "לילך",
+    "aliases": []
+  },
+  {
+    "code": 108,
+    "nameHe": "מרווה",
+    "aliases": [
+      "מרוה"
+    ]
   },
   {
     "code": 103,

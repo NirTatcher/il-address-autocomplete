@@ -1237,6 +1237,7 @@ const loaders = {
   3910: () => import("./streets/3910.json"),
   3922: () => import("./streets/3922.json"),
   3923: () => import("./streets/3923.json"),
+  3924: () => import("./streets/3924.json"),
   3987: () => import("./streets/3987.json"),
   4000: () => import("./streets/4000.json"),
   4001: () => import("./streets/4001.json"),
