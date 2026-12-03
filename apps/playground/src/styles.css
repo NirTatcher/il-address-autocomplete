@@ -793,6 +793,80 @@ h1 {
   background: #eef2ff;
 }
 
+.badge-new {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1e3a8a;
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  border-radius: 999px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.badge-new--muted {
+  color: #047857;
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+.changelog-chip--new .badge-new {
+  margin-inline-start: 4px;
+}
+
+.changelog-delta__detail-row td {
+  padding-top: 0;
+  padding-bottom: 14px;
+  background: #f8fafc;
+}
+
+.changelog-streets-added {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.changelog-streets-added summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #334155;
+}
+
+.changelog-streets-added__list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 6px 12px;
+}
+
+.changelog-streets-added__list a {
+  font-weight: 600;
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+.changelog-streets-added__list a:hover {
+  text-decoration: underline;
+}
+
+.changelog-street-code {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-inline-start: 4px;
+}
+
+.data-table__row--fresh td:first-child {
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.35), transparent);
+}
+
 .changelog-fallback-list {
   margin: 8px 0;
   padding-right: 1.25rem;

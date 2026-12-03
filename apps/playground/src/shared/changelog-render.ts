@@ -1,5 +1,10 @@
-import { cityPageUrl } from "./data-urls";
+import { cityPageUrl, streetPageUrl } from "./data-urls";
 import { displayHebrew, escapeHtml, hebrewLabelHtml } from "./hebrew-display";
+import type { SyncStreetDelta } from "./sync-delta";
+
+export type ChangelogRenderOptions = {
+  streetsAddedByCity?: Record<string, SyncStreetDelta[]>;
+};
 
 function deltaBadge(delta: number, suffix?: string): string {
   const cls =
@@ -45,13 +50,20 @@ function parseSummaryBullet(text: string): string | null {
   return null;
 }
 
-function parseCityCountRow(line: string): string | null {
+const STREET_DETAIL_PREVIEW = 30;
+
+function parseCityCountRow(
+  line: string,
+  streetsAddedByCity?: Record<string, SyncStreetDelta[]>,
+): string | null {
   const m = line.match(/^(.+?) \(קוד (\d+)\): (\d+) ← (\d+) \(([+-]?\d+) רחובות\)$/);
   if (!m) return null;
   const [, nameHe, code, before, after, deltaRaw] = m;
   const delta = Number(deltaRaw);
   const codeNum = Number(code);
   const cityUrl = cityPageUrl(codeNum);
+  const streets = delta > 0 ? streetsAddedByCity?.[String(codeNum)] ?? [] : [];
+
   return `<tr>
     <td class="changelog-delta__city">
       <a class="changelog-delta__link" href="${cityUrl}">${hebrewLabelHtml(nameHe!)}</a>
@@ -61,6 +73,30 @@ function parseCityCountRow(line: string): string | null {
       <span class="changelog-count-range">מ־<span class="changelog-count changelog-count--before">${Number(before).toLocaleString("he-IL")}</span> ל־<span class="changelog-count changelog-count--after">${Number(after).toLocaleString("he-IL")}</span></span>
     </td>
     <td class="changelog-delta__change">${deltaBadge(delta, "רחובות")}</td>
+  </tr>${streets.length > 0 ? renderStreetsAddedDetailRow(streets, cityUrl) : ""}`;
+}
+
+function renderStreetsAddedDetailRow(
+  streets: SyncStreetDelta[],
+  cityUrl: string,
+  colSpan = 3,
+): string {
+  const preview = streets.slice(0, STREET_DETAIL_PREVIEW);
+  const rest = streets.length - preview.length;
+  const items = preview
+    .map(
+      (s) =>
+        `<li><a href="${streetPageUrl(s.nameHe)}">${hebrewLabelHtml(s.nameHe)}</a> <span class="changelog-street-code" dir="ltr">${s.code}</span></li>`,
+    )
+    .join("");
+  return `<tr class="changelog-delta__detail-row">
+    <td colspan="${colSpan}">
+      <details class="changelog-streets-added">
+        <summary>רחובות שנוספו (${streets.length.toLocaleString("he-IL")})</summary>
+        <ul class="changelog-streets-added__list">${items}</ul>
+        ${rest > 0 ? `<p class="hint">ועוד ${rest.toLocaleString("he-IL")} ברשימת הרחובות — <a href="${cityUrl}#streets">לעמוד היישוב</a></p>` : ""}
+      </details>
+    </td>
   </tr>`;
 }
 
@@ -68,19 +104,23 @@ function parseCityAddedChip(line: string): string | null {
   const m = line.match(/^(.+?) \(קוד (\d+)\)$/);
   if (!m) return null;
   const code = Number(m[2]);
-  return `<a class="changelog-chip" href="${cityPageUrl(code)}">${hebrewLabelHtml(m[1]!)} <span dir="ltr">${code}</span></a>`;
+  return `<a class="changelog-chip changelog-chip--new" href="${cityPageUrl(code)}">${hebrewLabelHtml(m[1]!)} <span dir="ltr">${code}</span> <span class="badge-new">חדש</span></a>`;
 }
 
-function parseCityGainedRow(line: string): string | null {
-  const m = line.match(/^(.+?) \(קוד (\d+)\) — (\d+) רחובות חדשות$/);
+function parseCityGainedRow(
+  line: string,
+  streetsAddedByCity?: Record<string, SyncStreetDelta[]>,
+): string | null {
+  const m = line.match(/^(.+?) \(קוד (\d+)\) — (\d+) רחובות חדש(?:ות|ים)$/);
   if (!m) return null;
   const code = Number(m[2]);
   const count = Number(m[3]);
   const cityUrl = cityPageUrl(code);
+  const streets = streetsAddedByCity?.[String(code)] ?? [];
   return `<tr>
     <td><a href="${cityUrl}">${hebrewLabelHtml(m[1]!)}</a> <a class="changelog-delta__code" href="${cityUrl}" dir="ltr">${code}</a></td>
-    <td>${deltaBadge(count, "רחובות חדשות")}</td>
-  </tr>`;
+    <td>${deltaBadge(count, "רחובות חדשים")}</td>
+  </tr>${streets.length > 0 ? renderStreetsAddedDetailRow(streets, cityUrl, 2) : ""}`;
 }
 
 function deltaTableHtml(rows: string[]): string {
@@ -101,7 +141,8 @@ function gainedTableHtml(rows: string[]): string {
   </div>`;
 }
 
-export function renderChangelogBodyRich(body: string): string {
+export function renderChangelogBodyRich(body: string, options?: ChangelogRenderOptions): string {
+  const streetsAddedByCity = options?.streetsAddedByCity;
   const parts: string[] = [];
   const summaryKpis: string[] = [];
   let inList = false;
@@ -210,7 +251,7 @@ export function renderChangelogBodyRich(body: string): string {
       }
 
       if (section === "count" && deltaRows) {
-        const row = parseCityCountRow(bullet);
+        const row = parseCityCountRow(bullet, streetsAddedByCity);
         if (row) {
           deltaRows.push(row);
           continue;
@@ -226,7 +267,7 @@ export function renderChangelogBodyRich(body: string): string {
       }
 
       if (section === "gained" && gainedRows) {
-        const row = parseCityGainedRow(bullet);
+        const row = parseCityGainedRow(bullet, streetsAddedByCity);
         if (row) {
           gainedRows.push(row);
           continue;

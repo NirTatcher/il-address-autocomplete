@@ -74,7 +74,7 @@ async function main(): Promise<void> {
   for (const row of top.slice(0, 10)) {
     console.log(`    ${row.nameHe}: ${row.localityCount} יישובים`);
   }
-  console.log(`  wrote street-name-index.json + region-stats.json`);
+  console.log(`  wrote site/street-name-index.json + site/region-stats.json`);
   console.log(`  updated ${MANIFEST_PATH}`);
 }
 

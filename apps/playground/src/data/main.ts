@@ -1,10 +1,11 @@
-import changelogRaw from "@il-address/data/CHANGELOG.md?raw";
+import changelogRaw from "@il-address/site-data/CHANGELOG.md?raw";
 import { getCities, getDataManifest } from "@il-address/core";
 import {
   analyzeChangelogEntry,
   renderSyncStatsHtml,
 } from "../shared/changelog-stats";
 import { parseChangelog, renderChangelogBody } from "../shared/changelog";
+import { changelogStreetsOptionsForDate } from "../shared/sync-delta";
 import { formatBuildDate, formatGovDate } from "../shared/dates";
 import { initAnalytics } from "../shared/analytics";
 import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
@@ -131,7 +132,7 @@ app.innerHTML = `
       const stats = analyzeChangelogEntry(latest.body, cities);
       return stats ? renderSyncStatsHtml(stats) : "";
     })()}
-    <div class="changelog-body changelog-body--compact">${renderChangelogBody(latest.body)}</div>
+    <div class="changelog-body changelog-body--compact">${renderChangelogBody(latest.body, latest ? changelogStreetsOptionsForDate(latest.date) : undefined)}</div>
     <p><a href="/changes.html">כל יומן השינויים ←</a></p>
   </section>`
       : ""

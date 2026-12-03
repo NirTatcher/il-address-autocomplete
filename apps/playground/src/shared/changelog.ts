@@ -34,9 +34,11 @@ export function parseChangelog(markdown: string): ChangelogEntry[] {
 }
 
 import { localizeChangelogBody } from "./changelog-he";
-import { renderChangelogBodyRich } from "./changelog-render";
+import { renderChangelogBodyRich, type ChangelogRenderOptions } from "./changelog-render";
+
+export type { ChangelogRenderOptions };
 
 /** Rich Hebrew layout for automated changelog entries (KPIs + delta tables). */
-export function renderChangelogBody(body: string): string {
-  return renderChangelogBodyRich(localizeChangelogBody(body));
+export function renderChangelogBody(body: string, options?: ChangelogRenderOptions): string {
+  return renderChangelogBodyRich(localizeChangelogBody(body), options);
 }

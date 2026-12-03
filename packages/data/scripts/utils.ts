@@ -8,8 +8,10 @@ export const DATA_ROOT = path.resolve(__dirname, "..");
 export const RAW_DIR = path.join(DATA_ROOT, "raw");
 export const GENERATED_DIR = path.join(DATA_ROOT, "generated");
 export const STREETS_DIR = path.join(GENERATED_DIR, "streets");
+/** Netlify demo / playground only — not published to npm. */
+export const SITE_DIR = path.join(DATA_ROOT, "site");
 export const MANIFEST_PATH = path.join(DATA_ROOT, "manifest.json");
-export const CHANGELOG_PATH = path.join(DATA_ROOT, "CHANGELOG.md");
+export const CHANGELOG_PATH = path.join(SITE_DIR, "CHANGELOG.md");
 export const SYNC_SUMMARY_PATH = path.join(DATA_ROOT, "sync-summary.md");
 
 /** Matches @il-address/core fixGovHebrewParens — gov data uses )text( for RTL. */

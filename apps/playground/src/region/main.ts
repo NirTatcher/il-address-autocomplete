@@ -1,4 +1,4 @@
-import regionStats from "@il-address/data/region-stats.json";
+import regionStats from "@il-address/site-data/region-stats.json";
 import { initAnalytics } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";

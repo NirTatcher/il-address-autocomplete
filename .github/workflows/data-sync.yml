@@ -6,7 +6,7 @@
 #   3. Validates record counts against live CKAN
 #   4. Opens a PR only when city/street JSON actually changed
 #      (CKAN lastModified / generatedAt-only diffs do not create a PR)
-#   5. PR body + packages/data/CHANGELOG.md summarize cities/streets deltas
+#   5. PR body + packages/data/site/CHANGELOG.md summarize cities/streets deltas
 #
 # Schedule: Sunday + Wednesday at 03:17 UTC (same hour band as car-check's
 # reliable daily cron; dual weekly slots so one GitHub drop does not miss the week).
@@ -58,7 +58,7 @@ jobs:
       # Only creates a PR when city/street JSON content changed.
       # CKAN lastModified or generatedAt-only refreshes leave the tree clean — no PR.
       # Review and merge manually — no auto-deploy.
-      # Build writes packages/data/sync-summary.md (gitignored) + appends CHANGELOG.md.
+      # Build writes packages/data/sync-summary.md (gitignored) + appends site/CHANGELOG.md.
       - name: Prepare PR body
         run: |
           SUMMARY="packages/data/sync-summary.md"

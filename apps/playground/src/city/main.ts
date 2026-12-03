@@ -1,5 +1,5 @@
-import changelogRaw from "@il-address/data/CHANGELOG.md?raw";
-import regionStats from "@il-address/data/region-stats.json";
+import changelogRaw from "@il-address/site-data/CHANGELOG.md?raw";
+import regionStats from "@il-address/site-data/region-stats.json";
 import { getCities, getDataManifest, loadStreets, type Street } from "@il-address/core";
 import { parseChangelog } from "../shared/changelog";
 import { findLatestCityChangelogHit } from "../shared/changelog-city";
@@ -14,6 +14,7 @@ import { mountTableListControls } from "../shared/paginated-table";
 import { focusDataPageContent } from "../shared/page-focus";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN } from "../shared/page-seo";
 import { streetPageUrl } from "../shared/data-urls";
+import { newStreetCodesInCity, renderNewBadge } from "../shared/sync-delta";
 import { absoluteUrl, DATA_OVERVIEW_PATH } from "../shared/site-meta";
 import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
 import "../styles.css";
@@ -57,10 +58,11 @@ function streetsCsv(streets: Street[]): string {
   return [header, ...lines].join("\n");
 }
 
-function renderStreetsTable(streets: Street[]): string {
+function renderStreetsTable(streets: Street[], newStreetCodes: Set<number>): string {
   const sorted = [...streets].sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"));
   const rows = sorted
     .map((s) => {
+      const newMark = newStreetCodes.has(s.code) ? ` ${renderNewBadge()}` : "";
       const aliases =
         s.aliases.length > 0
           ? `${s.aliases
@@ -69,7 +71,7 @@ function renderStreetsTable(streets: Street[]): string {
               .join(" ")}${s.aliases.length > 3 ? ` <span class="hint">+${s.aliases.length - 3}</span>` : ""}`
           : "—";
       return `<tr>
-        <td class="data-table__hebrew"><a href="${streetPageUrl(s.nameHe)}" title="שם הרחוב בכל הארץ">${hebrewLabelHtml(s.nameHe)}</a></td>
+        <td class="data-table__hebrew"><a href="${streetPageUrl(s.nameHe)}" title="שם הרחוב בכל הארץ">${hebrewLabelHtml(s.nameHe)}</a>${newMark}</td>
         <td class="data-table__code-col" dir="ltr">${s.code}</td>
         <td>${aliases}</td>
       </tr>`;
@@ -147,7 +149,7 @@ async function main() {
     </section>
   <section class="card" id="city-streets">
     <h2>רחובות ב${city.nameHe}</h2>
-    ${streets.length > 0 ? renderStreetsTable(streets) : "<p>אין רחובות במאגר ליישוב זה.</p>"}
+    ${streets.length > 0 ? renderStreetsTable(streets, newStreetCodesInCity(city.code)) : "<p>אין רחובות במאגר ליישוב זה.</p>"}
   </section>
   </article>
   ${renderSiteFooter()}`;

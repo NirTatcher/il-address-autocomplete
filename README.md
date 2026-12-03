@@ -188,7 +188,7 @@ Requires an npm org named `@il-address` (create at [npmjs.com/org/create](https:
 packages/
   core/       # search, normalize, loadStreets
   react/      # useCityAutocomplete, useStreetAutocomplete, useAddressAutocomplete
-  data/       # fetch/build scripts, generated JSON, manifest.json
+  data/       # fetch/build; `generated/` (npm) + `site/` (playground only)
 apps/
   playground/ # Vite demo
 ```

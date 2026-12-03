@@ -12,6 +12,7 @@ import {
   writeSyncSummaryFiles,
   type PreviousBuiltState,
 } from "./sync-summary.ts";
+import { computeSyncDeltaFromMaps, writeSyncDeltaLatest } from "./sync-delta.ts";
 import { computeTopStreetNamesByLocality } from "./street-name-stats.ts";
 import { writeExploreStats } from "./dataset-explore-stats.ts";
 import {
@@ -23,6 +24,7 @@ import {
   RAW_DIR,
   readJsonFile,
   sha256,
+  SITE_DIR,
   STREETS_DIR,
   fixGovHebrewParens,
   trimOrNull,
@@ -344,8 +346,41 @@ async function main(): Promise<void> {
     return;
   }
 
+  const prevCityCodes = new Set((previousBuilt?.cities ?? []).map((c) => c.code));
+  const citiesAdded = cities.filter((c) => !prevCityCodes.has(c.code)).map((c) => c.code);
+  const previousStreetsByCity = new Map<number, BuiltStreet[]>();
+  if (previousBuilt) {
+    const changedCodes = new Set<number>(citiesAdded);
+    for (const key of Object.keys(streetCountByCity)) {
+      const cityCode = Number(key);
+      const before = previousBuilt.streetCountByCity[key] ?? 0;
+      const after = streetCountByCity[key] ?? 0;
+      if (after > before) changedCodes.add(cityCode);
+    }
+    for (const cityCode of changedCodes) {
+      try {
+        const prev = await readJsonFile<BuiltStreet[]>(
+          path.join(STREETS_DIR, `${cityCode}.json`),
+        );
+        previousStreetsByCity.set(cityCode, prev);
+      } catch {
+        previousStreetsByCity.set(cityCode, []);
+      }
+    }
+  }
+  const generatedAt = new Date().toISOString();
+  const generatedAtDate = formatGeneratedAtDate(generatedAt);
+  const syncDelta = computeSyncDeltaFromMaps(
+    previousBuilt,
+    previousStreetsByCity,
+    streetsByCity,
+    generatedAtDate,
+    citiesAdded,
+  );
+
   await ensureDir(GENERATED_DIR);
   await ensureDir(STREETS_DIR);
+  await ensureDir(SITE_DIR);
 
   await writeJsonFile(path.join(GENERATED_DIR, "cities.json"), cities);
 
@@ -353,9 +388,7 @@ async function main(): Promise<void> {
     await writeJsonFile(path.join(STREETS_DIR, `${cityCode}.json`), streets);
   }
 
-  const generatedAt = new Date().toISOString();
   await writeExploreStats(cities, streetsByCity, streetCountByCity, generatedAt);
-  const generatedAtDate = formatGeneratedAtDate(generatedAt);
   const manifest: DataManifest = {
     sources,
     built: {
@@ -380,6 +413,8 @@ async function main(): Promise<void> {
     nextUniqueStreetCount: uniqueStreetCount,
     generatedAtDate,
   });
+
+  await writeSyncDeltaLatest(syncDelta);
 
   const citiesChecksum = sha256(JSON.stringify(cities));
   console.log(`  data changed — wrote new generated/ + manifest`);

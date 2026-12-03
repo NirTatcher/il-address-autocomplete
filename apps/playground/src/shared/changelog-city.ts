@@ -46,7 +46,7 @@ function parseCityInBody(body: string, cityCode: number): Omit<CityChangelogHit,
       };
     }
 
-    const heGained = line.match(/^- .+? \(קוד (\d+)\) — (\d+) רחובות חדשות$/);
+    const heGained = line.match(/^- .+? \(קוד (\d+)\) — (\d+) רחובות חדש(?:ות|ים)$/);
     if (heGained && Number(heGained[1]) === cityCode) {
       return {
         kind: "first_streets",

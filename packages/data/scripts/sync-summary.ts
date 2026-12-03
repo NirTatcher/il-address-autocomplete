@@ -137,7 +137,7 @@ export function buildSyncChangeBullets(input: SyncSummaryInput): string {
       ...formatLimitedList(
         gainedStreets.map((code) => {
           const count = nextStreetCountByCity[String(code)] ?? 0;
-          return `- ${cityLabel(code, byCode)} — ${count} רחובות חדשות`;
+          return `- ${cityLabel(code, byCode)} — ${count} רחובות חדשים`;
         }),
       ),
     );
@@ -303,7 +303,7 @@ export function buildPrBody(input: SyncSummaryInput, bullets: string): string {
     "### Review",
     "",
     "- [ ] Review city/street count changes in `packages/data/manifest.json`",
-    "- [ ] Skim `packages/data/CHANGELOG.md` entry",
+    "- [ ] Skim `packages/data/site/CHANGELOG.md` entry",
     "- [ ] CI passes",
     "",
   ].join("\n");

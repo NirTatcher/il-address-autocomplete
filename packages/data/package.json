@@ -1,6 +1,6 @@
 {
   "name": "@il-address/data",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Israeli city and street data for @il-address/core",
   "license": "MIT",
   "repository": {
@@ -15,10 +15,7 @@
   "type": "module",
   "exports": {
     "./manifest.json": "./manifest.json",
-    "./CHANGELOG.md": "./CHANGELOG.md",
     "./cities.json": "./generated/cities.json",
-    "./street-name-index.json": "./generated/street-name-index.json",
-    "./region-stats.json": "./generated/region-stats.json",
     "./streets/*.json": "./generated/streets/*.json",
     "./loader": {
       "types": "./generated/street-loader.d.ts",
@@ -27,9 +24,11 @@
     }
   },
   "files": [
-    "generated",
+    "generated/cities.json",
+    "generated/street-loader.js",
+    "generated/street-loader.d.ts",
+    "generated/streets",
     "manifest.json",
-    "CHANGELOG.md",
     "README.md"
   ],
   "scripts": {
@@ -37,6 +36,7 @@
     "build": "tsx scripts/build.ts",
     "stats:streets": "tsx scripts/street-name-stats.ts",
     "validate": "tsx scripts/validate-data.ts",
+    "backfill:sync-delta": "tsx scripts/backfill-sync-delta.ts",
     "typecheck": "tsc --noEmit"
   },
   "publishConfig": {

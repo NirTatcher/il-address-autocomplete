@@ -1,4 +1,4 @@
-import changelogRaw from "@il-address/data/CHANGELOG.md?raw";
+import changelogRaw from "@il-address/site-data/CHANGELOG.md?raw";
 import { getCities, getDataManifest } from "@il-address/core";
 import { parseChangelog, renderChangelogBody } from "../shared/changelog";
 import { formatBuildDate } from "../shared/dates";
@@ -12,6 +12,7 @@ import {
   analyzeChangelogEntry,
   renderSyncStatsHtml,
 } from "../shared/changelog-stats";
+import { changelogStreetsOptionsForDate } from "../shared/sync-delta";
 import "../styles.css";
 
 initAnalytics();
@@ -35,7 +36,7 @@ function entryArticle(entry: (typeof entries)[number], highlight: boolean): stri
       <button type="button" class="btn btn--small btn-copy-entry" data-date="${entry.date}">העתק טקסט</button>
     </header>
     ${statsHtml}
-    <div class="changelog-body">${renderChangelogBody(entry.body)}</div>
+    <div class="changelog-body">${renderChangelogBody(entry.body, changelogStreetsOptionsForDate(entry.date))}</div>
   </article>`;
 }
 

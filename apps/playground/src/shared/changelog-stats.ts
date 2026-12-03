@@ -74,7 +74,7 @@ export function analyzeChangelogEntry(
       continue;
     }
 
-    const heGained = line.match(/^- (.+?) \(קוד (\d+)\) — (\d+) רחובות חדשות$/);
+    const heGained = line.match(/^- (.+?) \(קוד (\d+)\) — (\d+) רחובות חדש(?:ות|ים)$/);
     if (heGained) {
       const code = Number(heGained[2]);
       const city = byCode.get(code);

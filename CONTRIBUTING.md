@@ -68,7 +68,7 @@ Custom **events** (path prefix `event/`, `event: true` in GoatCounter):
 
 Page views use the real URL (pathname, query, hash), not under `event/`.
 
-**Explore stats JSON:** after data changes, `pnpm --filter @il-address/data stats:streets` rebuilds `generated/street-name-index.json` and `region-stats.json` (also written on full `data:build`).
+**Site artifacts (not npm):** after data changes, full `data:build` writes `packages/data/site/` — changelog, region/street explore stats, sync street deltas. Playground imports them via `@il-address/site-data/...`.
 
 ### Validation
 

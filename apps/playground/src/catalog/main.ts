@@ -4,6 +4,12 @@ import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
 import { formatNumber } from "../shared/dataset-insights";
 import { cityPageUrl } from "../shared/data-urls";
+import {
+  cityHadStreetAddsInLatestSync,
+  isCityNewInLatestSync,
+  renderNewBadge,
+  streetsAddedInCity,
+} from "../shared/sync-delta";
 import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
 import { absoluteUrl } from "../shared/site-meta";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN as SEO_SITE_ORIGIN } from "../shared/page-seo";
@@ -70,8 +76,15 @@ function syncUrl() {
 
 function cityRowHtml(city: (typeof cities)[number]): string {
   const sc = counts[String(city.code)] ?? 0;
-  return `<tr>
-        <td><a href="/city.html?code=${city.code}">${hebrewLabelHtml(city.nameHe)}</a></td>
+  const newCity = isCityNewInLatestSync(city.code);
+  const addedStreets = streetsAddedInCity(city.code).length;
+  const badge = newCity
+    ? ` ${renderNewBadge("יישוב חדש בסנכרון האחרון")}`
+    : addedStreets > 0
+      ? ` <span class="badge-new badge-new--muted" title="רחובות שנוספו בסנכרון האחרון">+${addedStreets}</span>`
+      : "";
+  return `<tr${newCity || cityHadStreetAddsInLatestSync(city.code) ? ' class="data-table__row--fresh"' : ""}>
+        <td><a href="/city.html?code=${city.code}">${hebrewLabelHtml(city.nameHe)}</a>${badge}</td>
         <td dir="ltr">${city.code}</td>
         <td><a href="/regions.html?region=${encodeURIComponent(displayHebrew(city.regionName))}">${hebrewLabelHtml(city.regionName)}</a></td>
         <td>${formatNumber(sc)}</td>

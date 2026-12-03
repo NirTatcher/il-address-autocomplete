@@ -2,7 +2,7 @@ import path from "node:path";
 import type { BuiltCity, BuiltStreet } from "../src/types.ts";
 import type { TopStreetNameByLocality } from "./street-name-stats.ts";
 import { computeTopStreetNamesByLocality } from "./street-name-stats.ts";
-import { GENERATED_DIR, MANIFEST_PATH, writeJsonFile, readJsonFile } from "./utils.ts";
+import { ensureDir, MANIFEST_PATH, SITE_DIR, writeJsonFile, readJsonFile } from "./utils.ts";
 import type { DataManifest } from "../src/types.ts";
 
 export interface StreetNameIndexEntry {
@@ -178,8 +178,8 @@ export function buildRegionStats(
   return { generatedAt, regions };
 }
 
-const STREET_INDEX_PATH = path.join(GENERATED_DIR, "street-name-index.json");
-const REGION_STATS_PATH = path.join(GENERATED_DIR, "region-stats.json");
+const STREET_INDEX_PATH = path.join(SITE_DIR, "street-name-index.json");
+const REGION_STATS_PATH = path.join(SITE_DIR, "region-stats.json");
 
 export async function writeExploreStats(
   cities: BuiltCity[],
@@ -191,6 +191,7 @@ export async function writeExploreStats(
   const streetIndex = buildStreetNameIndex(cities, streetsByCity, generatedAt);
   const regionStats = buildRegionStats(cities, streetsByCity, streetCountByCity, generatedAt);
 
+  await ensureDir(SITE_DIR);
   await writeJsonFile(STREET_INDEX_PATH, streetIndex);
   await writeJsonFile(REGION_STATS_PATH, regionStats);
 

@@ -85,16 +85,8 @@ export default defineConfig({
         replacement: path.join(dataRoot, "manifest.json"),
       },
       {
-        find: "@il-address/data/street-name-index.json",
-        replacement: path.join(dataRoot, "generated/street-name-index.json"),
-      },
-      {
-        find: "@il-address/data/region-stats.json",
-        replacement: path.join(dataRoot, "generated/region-stats.json"),
-      },
-      {
-        find: "@il-address/data/CHANGELOG.md",
-        replacement: path.join(dataRoot, "CHANGELOG.md"),
+        find: /^@il-address\/site-data\/(.+)$/,
+        replacement: path.join(dataRoot, "site/$1"),
       },
       {
         find: "@il-address/data/loader",

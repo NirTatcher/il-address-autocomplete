@@ -1,5 +1,5 @@
 import { normalizeHebrew } from "@il-address/core";
-import indexUrl from "@il-address/data/street-name-index.json?url";
+import indexUrl from "@il-address/site-data/street-name-index.json?url";
 
 export interface StreetNameIndexEntry {
   nameHe: string;

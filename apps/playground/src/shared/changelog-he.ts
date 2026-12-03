@@ -85,7 +85,7 @@ function localizeCityDeltaLine(line: string): string {
     /^- (\d+) ([\u0590-\u05FF\s\-'״]+?)(?:\s*\/\s*[A-Za-z0-9'\\-\\s]+)?\s*\(\+(\d+)\)$/,
   );
   if (gained) {
-    return `- ${gained[2]!.trim()}: ${gained[3]} רחובות חדשות במאגר`;
+    return `- ${gained[2]!.trim()}: ${gained[3]} רחובות חדשים במאגר`;
   }
 
   const removed = line.match(
