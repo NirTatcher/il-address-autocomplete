@@ -36,6 +36,7 @@
     "build": "tsx scripts/build.ts",
     "stats:streets": "tsx scripts/street-name-stats.ts",
     "validate": "tsx scripts/validate-data.ts",
+    "check:ckan": "tsx scripts/check-ckan-freshness.ts",
     "backfill:sync-delta": "tsx scripts/backfill-sync-delta.ts",
     "typecheck": "tsc --noEmit"
   },

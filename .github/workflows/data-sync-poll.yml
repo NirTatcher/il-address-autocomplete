@@ -1,0 +1,87 @@
+# Daily probe of data.gov.il CKAN vs committed manifest.json.
+# Runs full Data Sync steps only when last_modified or record counts differ.
+# No npm publish — repo/PR only. Pairs with data-sync.yml (Sun/Wed backup).
+name: Data Sync Poll
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # daily 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      stale: ${{ steps.decide.outputs.stale }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Compare manifest to CKAN
+        id: decide
+        run: |
+          set +e
+          pnpm --filter @il-address/data check:ckan
+          code=$?
+          if [ "$code" -eq 0 ]; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$code" -eq 2 ]; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          else
+            exit "$code"
+          fi
+
+  sync:
+    needs: check
+    if: needs.check.outputs.stale == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Fetch and rebuild data
+        run: |
+          pnpm --filter @il-address/data fetch:gov
+          pnpm --filter @il-address/data build
+
+      - name: Validate and test
+        run: |
+          pnpm data:validate
+          pnpm test
+          pnpm build
+
+      - name: Prepare PR body
+        run: |
+          SUMMARY="packages/data/sync-summary.md"
+          if [ ! -f "$SUMMARY" ]; then
+            printf '%s\n' \
+              'Automated sync from [data.gov.il](https://data.gov.il) (CKAN poll).' \
+              '' \
+              'No city/street content changes detected (metadata-only or empty run).' \
+              > "$SUMMARY"
+          fi
+
+      - name: Create PR if data changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          title: "chore(data): sync from data.gov.il"
+          commit-message: "chore(data): sync from data.gov.il"
+          body-path: packages/data/sync-summary.md
+          branch: chore/data-sync
+          delete-branch: true

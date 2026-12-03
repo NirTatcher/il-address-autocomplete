@@ -31,9 +31,12 @@ pnpm data:sync
 
 This fetches from CKAN into `packages/data/raw/` and rebuilds `packages/data/generated/`.
 
-### Automated weekly sync
+### Automated sync
 
-The `data-sync` GitHub Action runs twice a week (~03:17 UTC on Sunday and Wednesday). The second slot is a backup if GitHub drops a scheduled run. It:
+- **`data-sync-poll`** — daily (~04:17 UTC): calls `pnpm --filter @il-address/data check:ckan` (CKAN vs `manifest.json`). Runs full fetch/build/PR only when gov.il `last_modified` or record counts differ.
+- **`data-sync`** — Sunday + Wednesday (~03:17 UTC) backup; scheduled runs skip the heavy download when already in sync.
+
+Both workflows:
 
 1. Fetches fresh data from data.gov.il
 2. Rebuilds generated JSON

@@ -8,9 +8,9 @@
 #      (CKAN lastModified / generatedAt-only diffs do not create a PR)
 #   5. PR body + packages/data/site/CHANGELOG.md summarize cities/streets deltas
 #
-# Schedule: Sunday + Wednesday at 03:17 UTC (same hour band as car-check's
-# reliable daily cron; dual weekly slots so one GitHub drop does not miss the week).
-# Manual run: Actions tab → Data Sync → Run workflow
+# Schedule: Sunday + Wednesday at 03:17 UTC (backup if daily data-sync-poll missed a change).
+# Skips fetch when manifest already matches CKAN (see check:ckan).
+# Manual run: Actions tab → Data Sync → Run workflow (always fetches when dispatched).
 name: Data Sync
 
 on:
@@ -40,16 +40,39 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Compare manifest to CKAN
+        id: ckan
+        if: github.event_name == 'schedule'
+        run: |
+          set +e
+          pnpm --filter @il-address/data check:ckan
+          code=$?
+          if [ "$code" -eq 0 ]; then
+            echo "skip_fetch=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$code" -eq 2 ]; then
+            echo "skip_fetch=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          else
+            exit "$code"
+          fi
+
       # Download ~1,300 cities and ~152k street records from data.gov.il,
       # then transform into generated/cities.json + generated/streets/{code}.json
       - name: Fetch and rebuild data
+        if: github.event_name == 'workflow_dispatch' || steps.ckan.outputs.skip_fetch != 'true'
         run: |
           pnpm --filter @il-address/data fetch:gov
           pnpm --filter @il-address/data build
 
+      - name: Already in sync (scheduled)
+        if: github.event_name == 'schedule' && steps.ckan.outputs.skip_fetch == 'true'
+        run: echo "CKAN matches manifest — skipping fetch and PR."
+
       # Compare local manifest against live CKAN counts + anchor city checks
       # (Tel Aviv, Jerusalem, Haifa). Fails the job if counts don't match.
       - name: Validate and test
+        if: github.event_name == 'workflow_dispatch' || steps.ckan.outputs.skip_fetch != 'true'
         run: |
           pnpm data:validate
           pnpm test
@@ -60,6 +83,7 @@ jobs:
       # Review and merge manually — no auto-deploy.
       # Build writes packages/data/sync-summary.md (gitignored) + appends site/CHANGELOG.md.
       - name: Prepare PR body
+        if: github.event_name == 'workflow_dispatch' || steps.ckan.outputs.skip_fetch != 'true'
         run: |
           SUMMARY="packages/data/sync-summary.md"
           if [ ! -f "$SUMMARY" ]; then
@@ -71,6 +95,7 @@ jobs:
           fi
 
       - name: Create PR if data changed
+        if: github.event_name == 'workflow_dispatch' || steps.ckan.outputs.skip_fetch != 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           title: "chore(data): sync from data.gov.il"
