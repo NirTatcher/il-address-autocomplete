@@ -52,6 +52,13 @@
     "aliases": []
   },
   {
+    "code": 155,
+    "nameHe": "ארגמן",
+    "aliases": [
+      "מעלה ארגמן"
+    ]
+  },
+  {
     "code": 165,
     "nameHe": "ארזים",
     "aliases": [
@@ -170,6 +177,11 @@
     "aliases": []
   },
   {
+    "code": 133,
+    "nameHe": "מישרים",
+    "aliases": []
+  },
+  {
     "code": 6501,
     "nameHe": "מכללת אורות",
     "aliases": []
@@ -180,21 +192,9 @@
     "aliases": []
   },
   {
-    "code": 155,
-    "nameHe": "מעלה ארגמן",
-    "aliases": []
-  },
-  {
     "code": 128,
     "nameHe": "משכנות הרועים",
     "aliases": []
-  },
-  {
-    "code": 151,
-    "nameHe": "משעול ספיר",
-    "aliases": [
-      "ספיר"
-    ]
   },
   {
     "code": 152,
@@ -214,6 +214,13 @@
     "code": 141,
     "nameHe": "סמדר",
     "aliases": []
+  },
+  {
+    "code": 151,
+    "nameHe": "ספיר",
+    "aliases": [
+      "משעול ספיר"
+    ]
   },
   {
     "code": 160,

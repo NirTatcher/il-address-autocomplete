@@ -3,5 +3,115 @@
     "code": 9000,
     "nameHe": "איבי הנחל",
     "aliases": []
+  },
+  {
+    "code": 105,
+    "nameHe": "בורות המים",
+    "aliases": []
+  },
+  {
+    "code": 107,
+    "nameHe": "גבים",
+    "aliases": []
+  },
+  {
+    "code": 106,
+    "nameHe": "הרודיון",
+    "aliases": []
+  },
+  {
+    "code": 104,
+    "nameHe": "הרועים",
+    "aliases": []
+  },
+  {
+    "code": 102,
+    "nameHe": "ים המלח",
+    "aliases": []
+  },
+  {
+    "code": 108,
+    "nameHe": "מצדה",
+    "aliases": []
+  },
+  {
+    "code": 103,
+    "nameHe": "מצוקי דרגות",
+    "aliases": []
+  },
+  {
+    "code": 116,
+    "nameHe": "משעול החצב",
+    "aliases": [
+      "החצב"
+    ]
+  },
+  {
+    "code": 119,
+    "nameHe": "משעול הרותם",
+    "aliases": [
+      "הרותם"
+    ]
+  },
+  {
+    "code": 117,
+    "nameHe": "משעול מרווה",
+    "aliases": [
+      "מרווה"
+    ]
+  },
+  {
+    "code": 120,
+    "nameHe": "משעול עירית",
+    "aliases": [
+      "עירית"
+    ]
+  },
+  {
+    "code": 118,
+    "nameHe": "משעול עץ הרימון",
+    "aliases": [
+      "עץ הרימון"
+    ]
+  },
+  {
+    "code": 109,
+    "nameHe": "נחל דוד",
+    "aliases": []
+  },
+  {
+    "code": 113,
+    "nameHe": "נחל זוהר",
+    "aliases": []
+  },
+  {
+    "code": 114,
+    "nameHe": "נחל ערוגות",
+    "aliases": []
+  },
+  {
+    "code": 111,
+    "nameHe": "נחל קדם",
+    "aliases": []
+  },
+  {
+    "code": 112,
+    "nameHe": "נחל קדרון",
+    "aliases": []
+  },
+  {
+    "code": 110,
+    "nameHe": "נחל רחף",
+    "aliases": []
+  },
+  {
+    "code": 115,
+    "nameHe": "ספר המדבר",
+    "aliases": []
+  },
+  {
+    "code": 101,
+    "nameHe": "שער למדבר",
+    "aliases": []
   }
 ]

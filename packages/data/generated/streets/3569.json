@@ -1,10 +1,60 @@
 [
   {
+    "code": 109,
+    "nameHe": "אודם",
+    "aliases": []
+  },
+  {
+    "code": 107,
+    "nameHe": "ארבל",
+    "aliases": []
+  },
+  {
+    "code": 108,
+    "nameHe": "ארגמן",
+    "aliases": []
+  },
+  {
+    "code": 103,
+    "nameHe": "גלבוע",
+    "aliases": []
+  },
+  {
+    "code": 101,
+    "nameHe": "הצופים",
+    "aliases": []
+  },
+  {
+    "code": 104,
+    "nameHe": "חרמון",
+    "aliases": []
+  },
+  {
+    "code": 105,
+    "nameHe": "כרמל",
+    "aliases": []
+  },
+  {
     "code": 9000,
     "nameHe": "מבוא דותן",
     "aliases": [
       "דותן",
       "סאנור"
     ]
+  },
+  {
+    "code": 102,
+    "nameHe": "מוריה",
+    "aliases": []
+  },
+  {
+    "code": 111,
+    "nameHe": "נבו",
+    "aliases": []
+  },
+  {
+    "code": 106,
+    "nameHe": "תבור",
+    "aliases": []
   }
 ]
