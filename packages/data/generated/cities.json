@@ -203,6 +203,13 @@
     "regionName": "טול כרם"
   },
   {
+    "code": 3926,
+    "nameHe": "אבנר",
+    "nameEn": "AVNER",
+    "regionCode": 71,
+    "regionName": "ג'נין"
+  },
+  {
     "code": 1311,
     "nameHe": "אבשלום",
     "nameEn": "AVSHALOM",
@@ -439,6 +446,13 @@
     "nameEn": "AHITUV",
     "regionCode": 41,
     "regionName": "השרון"
+  },
+  {
+    "code": 3927,
+    "nameHe": "אחינועם",
+    "nameEn": "AHINO'AM",
+    "regionCode": 71,
+    "regionName": "ג'נין"
   },
   {
     "code": 804,
@@ -805,6 +819,13 @@
     "regionName": "שכם"
   },
   {
+    "code": 3931,
+    "nameHe": "אסנת",
+    "nameEn": "ASNAT",
+    "regionCode": 73,
+    "regionName": "טול כרם"
+  },
+  {
     "code": 3754,
     "nameHe": "אספר",
     "nameEn": "ASEFAR",
@@ -887,6 +908,13 @@
     "nameEn": "ARI'EL",
     "regionCode": 73,
     "regionName": "טול כרם"
+  },
+  {
+    "code": 3934,
+    "nameHe": "ארמונות",
+    "nameEn": "ARMONOT",
+    "regionCode": 75,
+    "regionName": "ירדן (יריחו)"
   },
   {
     "code": 1324,
@@ -1750,6 +1778,13 @@
     "regionName": "פתח תקווה"
   },
   {
+    "code": 3925,
+    "nameHe": "בשם",
+    "nameEn": "BESEM",
+    "regionCode": 71,
+    "regionName": "ג'נין"
+  },
+  {
     "code": 1323,
     "nameHe": "בת הדר",
     "nameEn": "BAT HADAR",
@@ -1902,6 +1937,13 @@
     "nameEn": "GEVA KARMEL",
     "regionCode": 32,
     "regionName": "חדרה"
+  },
+  {
+    "code": 3930,
+    "nameHe": "גבע שומרון",
+    "nameEn": "GEVA SHOMRON",
+    "regionCode": 71,
+    "regionName": "ג'נין"
   },
   {
     "code": 2014,
@@ -3304,6 +3346,13 @@
     "regionName": "צפת"
   },
   {
+    "code": 3928,
+    "nameHe": "טובים",
+    "nameEn": "TOVIM",
+    "regionCode": 71,
+    "regionName": "ג'נין"
+  },
+  {
     "code": 498,
     "nameHe": "טורעאן",
     "nameEn": "TUR'AN",
@@ -3512,6 +3561,13 @@
     "nameEn": "YEHUD-MONOSON",
     "regionCode": 42,
     "regionName": "פתח תקווה"
+  },
+  {
+    "code": 3929,
+    "nameHe": "יהודית",
+    "nameEn": "YEHUDIT",
+    "regionCode": 71,
+    "regionName": "ג'נין"
   },
   {
     "code": 1158,
@@ -5698,6 +5754,13 @@
     "regionName": "ירדן (יריחו)"
   },
   {
+    "code": 3933,
+    "nameHe": "משואות הר",
+    "nameEn": "MASSU'OT HAR",
+    "regionCode": 76,
+    "regionName": "בית לחם"
+  },
+  {
     "code": 620,
     "nameHe": "משואות יצחק",
     "nameEn": "MASSUOT YIZHAQ",
@@ -6704,6 +6767,13 @@
     "nameEn": "AGUR",
     "regionCode": 11,
     "regionName": "ירושלים"
+  },
+  {
+    "code": 3932,
+    "nameHe": "עדולם",
+    "nameEn": "ADULLAM",
+    "regionCode": 76,
+    "regionName": "בית לחם"
   },
   {
     "code": 1199,
