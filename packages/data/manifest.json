@@ -2,19 +2,19 @@
   "sources": {
     "cities": {
       "resourceId": "8f714b6f-c35c-4b40-a0e7-547b675eee0e",
-      "lastModified": "2026-12-01T08:17:02.895991",
-      "recordCount": 1317
+      "lastModified": "2026-12-06T06:35:24.072104",
+      "recordCount": 1327
     },
     "streets": {
       "resourceId": "bf185c7f-1a4e-4662-88c5-fa118a244bda",
-      "lastModified": "2026-12-01T08:17:15.040528",
-      "recordCount": 152836
+      "lastModified": "2026-12-06T01:31:31.448513",
+      "recordCount": 152843
     }
   },
   "built": {
-    "cityCount": 1317,
-    "uniqueStreetCount": 63990,
-    "rawStreetRecordCount": 152836,
+    "cityCount": 1327,
+    "uniqueStreetCount": 63999,
+    "rawStreetRecordCount": 152843,
     "streetCountByCity": {
       "7": 8,
       "10": 1,
@@ -1071,7 +1071,7 @@
       "2640": 448,
       "2650": 432,
       "2660": 271,
-      "2710": 475,
+      "2710": 474,
       "2720": 439,
       "2730": 21,
       "2742": 3,
@@ -1255,6 +1255,16 @@
       "3922": 1,
       "3923": 1,
       "3924": 1,
+      "3925": 1,
+      "3926": 1,
+      "3927": 1,
+      "3928": 1,
+      "3929": 1,
+      "3930": 1,
+      "3931": 1,
+      "3932": 1,
+      "3933": 1,
+      "3934": 1,
       "3987": 1,
       "4000": 1442,
       "4001": 63,
@@ -1398,7 +1408,7 @@
         "localityCount": 75
       }
     ],
-    "generatedAt": "2026-12-03T02:24:20.036Z",
-    "generatedAtDate": "03-12-2026"
+    "generatedAt": "2026-12-06T13:35:57.154Z",
+    "generatedAtDate": "06-12-2026"
   }
 }
