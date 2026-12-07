@@ -36,6 +36,7 @@
     "fetch:cbs": "tsx scripts/fetch-cbs-localities.ts",
     "build": "tsx scripts/build.ts",
     "stats:streets": "tsx scripts/street-name-stats.ts",
+    "stats:cbs": "tsx scripts/refresh-cbs-site-stats.ts",
     "validate": "tsx scripts/validate-data.ts",
     "check:ckan": "tsx scripts/check-ckan-freshness.ts",
     "check:cbs": "tsx scripts/check-cbs-freshness.ts",

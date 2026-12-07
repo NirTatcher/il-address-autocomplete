@@ -1,6 +1,6 @@
 /**
  * Lightweight CKAN probe for CBS (LAMAS) localities — playground site stats only.
- * Exit 0 if committed site stats match live CKAN; exit 2 if fetch:cbs + stats:streets is warranted.
+ * Exit 0 if committed site stats match live CKAN; exit 2 if fetch:cbs + stats:cbs is warranted.
  */
 import { CBS_LOCALITIES_RESOURCE, CKAN_BASE, CKAN_USER_AGENT } from "../src/config.ts";
 import type { CkanDatastoreSearchResult, CkanResourceShowResult } from "../src/types.ts";
@@ -90,7 +90,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  console.log("CBS differs from committed site stats — run fetch:cbs && stats:streets.");
+  console.log("CBS differs from committed site stats — run fetch:cbs && stats:cbs.");
   for (const r of reasons) {
     console.log(`  - ${r.detail}`);
   }
