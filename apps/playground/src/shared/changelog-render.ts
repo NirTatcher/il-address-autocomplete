@@ -141,6 +141,20 @@ function gainedTableHtml(rows: string[]): string {
   </div>`;
 }
 
+/** Top-of-entry bullets only (ערים / רחובות / קבצים) — for overview teaser. */
+export function renderChangelogSummaryKpis(body: string): string {
+  const summaryKpis: string[] = [];
+  for (const rawLine of body.split("\n")) {
+    const line = rawLine.trim();
+    if (line.startsWith("### ")) break;
+    if (!line.startsWith("- ")) continue;
+    const kpi = parseSummaryBullet(line.slice(2).trim());
+    if (kpi) summaryKpis.push(kpi);
+  }
+  if (!summaryKpis.length) return "";
+  return `<div class="changelog-kpis">${summaryKpis.join("")}</div>`;
+}
+
 export function renderChangelogBodyRich(body: string, options?: ChangelogRenderOptions): string {
   const streetsAddedByCity = options?.streetsAddedByCity;
   const parts: string[] = [];

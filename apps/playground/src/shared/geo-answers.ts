@@ -1,5 +1,16 @@
+import councilStats from "@il-address/site-data/regional-council-stats.json";
+import settlementStats from "@il-address/site-data/settlement-type-stats.json";
+import {
+  UI_LAMAS,
+  UI_LAMAS_LOCALITIES_FILE,
+  UI_LAMAS_MATCH_SHORT,
+  UI_POPULATION_AUTHORITY,
+  UI_POPULATION_AUTHORITY_BUREAU,
+  UI_SETTLEMENTS_REGISTRY,
+} from "./data-source-copy";
 import type { DatasetInsights } from "./dataset-insights";
 import { formatNumber } from "./dataset-insights";
+import { councilPageUrl } from "./council-urls";
 import { buildTopStreetNamesFaqAnswer } from "./top-street-names";
 import { renderStreetRankTable } from "./street-rank-table";
 
@@ -45,6 +56,36 @@ export function buildGeoAnswers(insights: DatasetInsights): GeoAnswer[] {
       answer: `מחוז ${topRegion.regionName}: ${formatNumber(topRegion.streetCount)} רחובות ב־${formatNumber(topRegion.cityCount)} יישובים (סיכום לפי שדה המחוז ברשימת הישובים).`,
     });
   }
+
+  const ashkol = councilStats.councils.find((c) => c.councilCode === 38);
+  const { summary } = councilStats;
+  answers.push({
+    question: "כמה מועצות אזוריות וכמה יישובים תחת מועצה במאגר?",
+    answer: `לפי שדה המועצה האזורית ברשימת הישובים (data.gov.il): ${formatNumber(summary.regionalCouncilCount)} מועצות אזוריות, ${formatNumber(summary.settlementsUnderCouncils)} יישובים תחת מועצה, ו־${formatNumber(summary.unaffiliatedCount)} יישובים עם קוד מועצה 0 (לא משויכים למועצה אזורית בשדה זה). פירוט: <a href="/councils.html">מועצות אזוריות</a>.`,
+  });
+  if (ashkol) {
+    answers.push({
+      question: "כמה יישובים יש במועצה האזורית אשכול?",
+      answer: `${formatNumber(ashkol.cityCount)} יישובים (קוד מועצה 38), מתוכם ${formatNumber(ashkol.citiesWithStreets)} עם רשימת רחובות במאגר — ${formatNumber(ashkol.streetCount)} רחובות בסך הכל. <a href="${councilPageUrl(38)}">עמוד המועצה</a>.`,
+    });
+  }
+
+  const h = settlementStats.highlights;
+  const m = settlementStats.match;
+  answers.push({
+    question: "כמה עיריות, מועצות מקומיות, קיבוצים ומושבים במאגר?",
+    answer: `מיזוג לפי סמל יישוב עם ${UI_LAMAS_LOCALITIES_FILE} (${settlementStats.source.cbsYear ?? "שנת הקובץ"}): ${formatNumber(h.citiesMunicipal)} עיריות, ${formatNumber(h.localCouncilsMunicipal)} מועצות מקומיות, ${formatNumber(h.kibbutzForm)} קיבוצים (צורה 330), ${formatNumber(h.moshavForm)} מושבים (310) — מתוך ${formatNumber(m.matchedCount)} יישובים עם ${UI_LAMAS_MATCH_SHORT}. <a href="/settlement-types.html">פירוט סוגי יישוב</a>.`,
+  });
+  answers.push({
+    question: "אילו שדות יש ברשימת הישובים של החבילה (8f714b6f…)?",
+    answer:
+      `סמל ושם יישוב, מחוז (<code>region_*</code>), ${UI_POPULATION_AUTHORITY_BUREAU} (<code>PIBA_bureau_*</code>), ומועצה אזורית (<code>Regional_Council_*</code>) — מ${UI_SETTLEMENTS_REGISTRY} של ${UI_POPULATION_AUTHORITY}. אין עירייה, מועצה מקומית, קיבוץ או מושב. <a href=\"/\">טבלת שכבות</a>.`,
+  });
+  answers.push({
+    question: `מה ההבדל בין מעמד מוניציפלי לצורת יישוב של ${UI_LAMAS}?`,
+    answer:
+      `ב${UI_SETTLEMENTS_REGISTRY} של החבילה אין סוג יישוב. באתר מצרפים ${UI_LAMAS_LOCALITIES_FILE}: «מעמד מוניציפלי» (למשל עירייה, מועצה מקומית, או שם מועצה אזורית לחבר יישוב) שונה מ«צורת יישוב שוטפת» (גודל עיר או סוג כפרי — קיבוץ/מושב). שדה <code>Regional_Council_*</code> ברשימת הישובים הוא רק שיוך למועצה אזורית, לא תחליף לנתוני ${UI_LAMAS}.`,
+  });
 
   const topNames = insights.topStreetNamesByLocality;
   if (topNames.length > 0) {

@@ -1,10 +1,23 @@
 import { normalizeHebrew } from "@il-address/core";
 import indexUrl from "@il-address/site-data/street-name-index.json?url";
 
+export interface StreetNameCouncilSlice {
+  councilCode: number;
+  councilName: string;
+  localityCount: number;
+}
+
+export interface StreetNameFormSlice {
+  formCode: number;
+  localityCount: number;
+}
+
 export interface StreetNameIndexEntry {
   nameHe: string;
   localityCount: number;
   regions: [string, number][];
+  councils?: StreetNameCouncilSlice[];
+  forms?: StreetNameFormSlice[];
   cityCodes: number[];
 }
 

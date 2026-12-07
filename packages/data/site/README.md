@@ -6,6 +6,8 @@ Artifacts for the Netlify playground (`apps/playground`) only. Built by `pnpm --
 |------|-----|
 | `CHANGELOG.md` | שינויים page / sync history |
 | `region-stats.json` | מחוזות drill-down |
+| `regional-council-stats.json` | מועצות אזוריות (מ־`Regional_Council_*` ב־raw cities) |
+| `settlement-type-stats.json` | עירייה / מושב / קיבוץ וכו׳ (מיזוג CBS לפי סמל יישוב) |
 | `street-name-index.json` | שם רחוב hub & rankings |
 | `sync-delta-latest.json` | חדש badges + street lists in changelog |
 

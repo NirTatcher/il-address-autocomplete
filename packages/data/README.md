@@ -37,7 +37,7 @@ Fetches use paginated `datastore_search` (32k page size — CKAN’s cap) with `
 | `generated/street-loader.js` | Lazy loader map (`cityCode → import(...)`) |
 | `manifest.json` | CKAN `lastModified`, record counts, build timestamp |
 
-**Not on npm** — committed under `site/` for the [playground](https://il-address.netlify.app) only: `CHANGELOG.md`, `region-stats.json`, `street-name-index.json`, `sync-delta-latest.json`. See [`site/README.md`](./site/README.md).
+**Not on npm** — committed under `site/` for the [playground](https://il-address.netlify.app) only: `CHANGELOG.md`, `region-stats.json`, `regional-council-stats.json`, `settlement-type-stats.json`, `street-name-index.json`, `sync-delta-latest.json`. CBS enrichment: `pnpm fetch:cbs` (optional; also auto-fetched when building site stats). See [`site/README.md`](./site/README.md).
 
 ## Data shapes
 

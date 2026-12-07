@@ -37,6 +37,30 @@ export function computeTopStreetNamesByLocality(
     .slice(0, limit);
 }
 
+/** Top street names within a subset of localities (each name counted once per city). */
+export function computeTopStreetNamesForCityCodes(
+  streetsByCity: Map<number, Pick<BuiltStreet, "nameHe">[]>,
+  cityCodes: number[],
+  limit = 10,
+): TopStreetNameByLocality[] {
+  const counts = new Map<string, number>();
+  for (const code of cityCodes) {
+    const streets = streetsByCity.get(code);
+    if (!streets) continue;
+    const seen = new Set<string>();
+    for (const street of streets) {
+      const name = street.nameHe.trim();
+      if (!name || seen.has(name)) continue;
+      seen.add(name);
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .map(([nameHe, localityCount]) => ({ nameHe, localityCount }))
+    .sort((a, b) => b.localityCount - a.localityCount || a.nameHe.localeCompare(b.nameHe, "he"))
+    .slice(0, limit);
+}
+
 export async function loadStreetsByCityFromGenerated(): Promise<Map<number, BuiltStreet[]>> {
   const entries = await readdir(STREETS_DIR);
   const map = new Map<number, BuiltStreet[]>();
@@ -74,7 +98,9 @@ async function main(): Promise<void> {
   for (const row of top.slice(0, 10)) {
     console.log(`    ${row.nameHe}: ${row.localityCount} יישובים`);
   }
-  console.log(`  wrote site/street-name-index.json + site/region-stats.json`);
+  console.log(
+    `  wrote site/street-name-index.json, site/region-stats.json, site/regional-council-stats.json, site/settlement-type-stats.json`,
+  );
   console.log(`  updated ${MANIFEST_PATH}`);
 }
 

@@ -12,12 +12,12 @@ const icons = {
 
 export function renderExploreHub(): string {
   return `<section class="explore-hub" aria-labelledby="explore-heading">
-    <h2 id="explore-heading" class="explore-hub__title">לאן ממשיכים?</h2>
-    <div class="explore-hub__grid">
+    <h2 id="explore-heading" class="explore-hub__title">עיון מהיר</h2>
+    <div class="explore-hub__grid explore-hub__grid--primary">
       <a class="explore-hub__card" href="/catalog.html">
         ${hubIcon(icons.catalog)}
         <h3>יישובים</h3>
-        <p>חיפוש ישוב, מעבר לרשימת הרחובות שלו, ייצוא CSV.</p>
+        <p>חיפוש, סינון לפי מחוז ומעמד, רשימת רחובות ליישוב.</p>
       </a>
       <a class="explore-hub__card" href="/regions.html">
         ${hubIcon(icons.regions)}
@@ -29,16 +29,13 @@ export function renderExploreHub(): string {
         <h3>שמות רחוב</h3>
         <p>כמה יישובים משתמשים באותו שם רשמי ברחבי הארץ.</p>
       </a>
-      <a class="explore-hub__card explore-hub__card--muted" href="/export.html">
-        ${hubIcon(icons.export)}
-        <h3>ייצוא קבצים</h3>
-        <p>CSV או JSON לישובים, מחוז או ישוב בודד — להורדה ל־Excel.</p>
-      </a>
-      <a class="explore-hub__card explore-hub__card--muted" href="/changes.html">
-        ${hubIcon(icons.changes)}
-        <h3>שינויים</h3>
-        <p>מה השתנה בסנכרון האחרון מול data.gov.il.</p>
-      </a>
     </div>
+    <p class="explore-hub__more">
+      עוד דרכים לעיון:
+      <a href="/councils.html">מועצות אזוריות</a>
+      · <a href="/settlement-types.html">סוגי יישוב (הלמ״ס)</a>
+      · <a href="/export.html">ייצוא</a>
+      · <a href="/changes.html">שינויים</a>
+    </p>
   </section>`;
 }

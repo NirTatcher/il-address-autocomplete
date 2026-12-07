@@ -1,6 +1,6 @@
 import { GITHUB_URL, NPM_PACKAGES } from "./links";
 import { CKAN_CATALOG } from "./sources";
-import { DATA_OVERVIEW_PATH, REACT_DEMO_PATH } from "./site-meta";
+import { DATA_OVERVIEW_PATH, DEVELOPERS_PATH, REACT_DEMO_PATH } from "./site-meta";
 
 export type SiteFooterActive = "react" | "vanilla" | undefined;
 
@@ -14,7 +14,9 @@ export function siteFooterDemoClass(active: SiteFooterActive, kind: "react" | "v
 export const SITE_FOOTER = {
   devKicker: "למפתחים",
   devTitle: "השלמה אוטומטית ליישוב ורחוב",
-  devLead: "דוגמאות חיות לשילוב בספרייה — React או JavaScript רגיל.",
+  devLead: "התקנה, API ודוגמאות חיות — React או JavaScript רגיל.",
+  developersHref: DEVELOPERS_PATH,
+  developersLabel: "עמוד למפתחים",
   reactHref: REACT_DEMO_PATH,
   reactLabel: "דמו React",
   vanillaHref: "/vanilla.html",

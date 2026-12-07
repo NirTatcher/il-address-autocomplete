@@ -5,6 +5,8 @@ import { renderDemoNav } from "../shared/demo-nav";
 import { focusDataPageContent } from "../shared/page-focus";
 import { renderSiteFooter } from "../shared/site-footer";
 import { formatNumber } from "../shared/dataset-insights";
+import { catalogCbsFormFilterUrl, catalogFormScopeTitle } from "../shared/catalog-type-filters";
+import { councilPageUrl } from "../shared/council-urls";
 import { cityPageUrl, regionPageUrl, streetPageUrl } from "../shared/data-urls";
 import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
 import { mountTableListControls } from "../shared/paginated-table";
@@ -23,7 +25,21 @@ import {
   mountStreetNameRankings,
   renderStreetRankingsSection,
 } from "../shared/street-rankings";
+import {
+  buildTopStreetNamesFaqAnswer,
+  denseRankForStreetName,
+  denseRankedStreetRows,
+  formatHebrewNameList,
+  formatTopStreetLeadersSentence,
+  tierWorthShowingAsLeader,
+  topTierStreetNames,
+} from "../shared/top-street-names";
 import { absoluteUrl, DATA_OVERVIEW_PATH } from "../shared/site-meta";
+import {
+  buildStreetNamesHubSummary,
+  pageSummaryFaqEntity,
+  renderPageSectionSummary,
+} from "../shared/page-section-summary";
 import "../styles.css";
 
 initAnalytics();
@@ -36,6 +52,8 @@ const cities = getCities();
 const cityByCode = new Map(cities.map((c) => [c.code, c]));
 const topNational = manifest.built.topStreetNamesByLocality ?? [];
 const localitiesWithStreets = Object.keys(manifest.built.streetCountByCity).length;
+const streetHubSummaryInput = buildStreetNamesHubSummary(manifest);
+const streetHubSummaryHtml = renderPageSectionSummary(streetHubSummaryInput);
 
 const app = document.querySelector<HTMLElement>("#app")!;
 
@@ -58,13 +76,27 @@ function localitiesCsv(entry: StreetNameIndexEntry): string {
   return [header, ...lines].join("\n");
 }
 
-function nationalRank(index: StreetNameIndexFile | null, nameHe: string): number | null {
-  if (index) {
-    const idx = index.lookup[nameHe];
-    if (idx !== undefined) return idx + 1;
-  }
-  const idx = topNational.findIndex((r) => r.nameHe === nameHe);
-  return idx >= 0 ? idx + 1 : null;
+function nationalRankLabel(index: StreetNameIndexFile | null, entry: StreetNameIndexEntry): string | null {
+  const rows = index?.entries ?? topNational;
+  const rank = denseRankForStreetName(rows, entry.nameHe);
+  if (rank == null) return null;
+  const tie =
+    denseRankedStreetRows(rows).filter(
+      (r) => r.rank === rank && r.row.localityCount === entry.localityCount,
+    ).length > 1;
+  return tie ? `#${rank}=` : `#${rank}`;
+}
+
+function topRegionsForStreet(regions: [string, number][]): [string, number][] {
+  if (!regions.length) return [];
+  const max = regions[0]![1];
+  return regions.filter(([, count]) => count === max);
+}
+
+function topCouncilsForStreet<T extends { localityCount: number }>(rows: T[]): T[] {
+  if (!rows.length) return [];
+  const max = rows[0]!.localityCount;
+  return rows.filter((r) => r.localityCount === max);
 }
 
 function renderLandingShell(): string {
@@ -76,7 +108,8 @@ function renderLandingShell(): string {
     ])}
     <section class="card card--streets-hub">
       <h1>שם רחוב</h1>
-      <p class="section-lead">כמה יישובים משתמשים באותו שם רחוב רשמי? פירוט לפי מחוז ורשימת יישובים — ללא כפילויות בתוך אותו ישוב.</p>
+      <p class="section-lead">חיפוש שם, דירוג ארצי ופירוט לפי מחוז, מועצה אזורית וצורת יישוב — הסיכום למטה עונה על שאלות נפוצות.</p>
+      ${streetHubSummaryHtml}
       <form class="street-jump" id="street-search-form">
         <p class="street-jump__title">חיפוש שם במאגר</p>
         <div class="street-jump__row">
@@ -104,7 +137,14 @@ function renderLandingShell(): string {
   ${renderSiteFooter()}`;
 }
 
+function refreshStreetHubSummary(index: StreetNameIndexFile): void {
+  const next = renderPageSectionSummary(buildStreetNamesHubSummary(manifest, index.entryCount));
+  const current = app.querySelector("#street-hub-summary");
+  if (current) current.outerHTML = next;
+}
+
 function mountLanding(index: StreetNameIndexFile): void {
+  refreshStreetHubSummary(index);
   const stack = app.querySelector<HTMLElement>(".page-stack");
   const loading = app.querySelector<HTMLElement>("#street-rankings-loading");
   loading?.remove();
@@ -133,13 +173,18 @@ function renderLocalityRows(entry: StreetNameIndexEntry): string {
 
 function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexFile): string {
   const nameSafe = escapeHtml(entry.nameHe);
-  const rank = nationalRank(index, entry.nameHe);
+  const rankLabel = nationalRankLabel(index, entry);
   const sharePct = localitiesWithStreets
     ? ((entry.localityCount / localitiesWithStreets) * 100).toFixed(1)
     : "0";
 
   const sortedRegions = [...entry.regions].sort((a, b) => b[1] - a[1]);
-  const topRegion = sortedRegions[0];
+  const sortedCouncils = [...(entry.councils ?? [])].sort((a, b) => b.localityCount - a.localityCount);
+  const sortedForms = [...(entry.forms ?? [])].sort((a, b) => b.localityCount - a.localityCount);
+  const topRegions = topRegionsForStreet(sortedRegions);
+  const topRegionMax = topRegions[0]?.[1] ?? 0;
+  const topCouncils = topCouncilsForStreet(sortedCouncils);
+  const topCouncilMax = topCouncils[0]?.localityCount ?? 0;
   const regionRows = sortedRegions
     .map(([name, count]) => {
       const pct = entry.localityCount ? Math.round((count / entry.localityCount) * 100) : 0;
@@ -152,13 +197,65 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
     })
     .join("\n");
 
-  const leader = topNational[0];
-  const vsLeader =
-    leader && leader.nameHe !== entry.nameHe
-      ? `המוביל בארץ «${leader.nameHe}» ב־${formatNumber(leader.localityCount)} יישובים.`
-      : entry.nameHe === leader?.nameHe
-        ? "זהו השם הנפוץ ביותר במאגר (לפי מספר יישובים)."
-        : "";
+  const councilRows = sortedCouncils
+    .map((row) => {
+      const pct = entry.localityCount ? Math.round((row.localityCount / entry.localityCount) * 100) : 0;
+      return `<tr>
+        <td><a href="${councilPageUrl(row.councilCode)}">${hebrewLabelHtml(row.councilName)}</a></td>
+        <td>${formatNumber(row.localityCount)}</td>
+        <td>${pct}%</td>
+      </tr>`;
+    })
+    .join("\n");
+
+  const formRows = sortedForms
+    .map((row) => {
+      const pct = entry.localityCount ? Math.round((row.localityCount / entry.localityCount) * 100) : 0;
+      const label = catalogFormScopeTitle(row.formCode);
+      return `<tr>
+        <td><a href="${catalogCbsFormFilterUrl(row.formCode)}">${escapeHtml(label)}</a></td>
+        <td dir="ltr">קוד ${row.formCode}</td>
+        <td>${formatNumber(row.localityCount)}</td>
+        <td>${pct}%</td>
+      </tr>`;
+    })
+    .join("\n");
+
+  const nationalTier = topTierStreetNames(topNational);
+  const inNationalLead = nationalTier.some((t) => t.nameHe === entry.nameHe);
+  let vsLeader = "";
+  if (inNationalLead) {
+    vsLeader =
+      nationalTier.length > 1
+        ? `תיקו למקום הראשון בארץ: ${formatHebrewNameList(nationalTier.map((t) => t.nameHe))} (${formatNumber(nationalTier[0]!.localityCount)} יישובים לכל שם).`
+        : "שם זה במקום הראשון בארץ (לפי מספר יישובים).";
+  } else if (tierWorthShowingAsLeader(nationalTier)) {
+    vsLeader = formatTopStreetLeadersSentence(topNational, { prefix: "בארץ מובילים", context: "במאגר" });
+  }
+
+  const topRegionChip =
+    topRegions.length > 0 && topRegionMax >= 2
+      ? topRegions.length > 1
+        ? `<li><span class="insight-chips__label">תיקו — הכי הרבה יישובים לשם</span> ${topRegions
+            .map(
+              ([name, count]) =>
+                `<a href="${regionPageUrl(displayHebrew(name))}">${hebrewLabelHtml(name)}</a> <span class="insight-chips__meta">(${formatNumber(count)})</span>`,
+            )
+            .join(", ")}</li>`
+        : `<li><span class="insight-chips__label">מחוז בולט לשם זה</span> <a href="${regionPageUrl(displayHebrew(topRegions[0]![0]))}">${hebrewLabelHtml(topRegions[0]![0])}</a> <span class="insight-chips__meta">(${formatNumber(topRegionMax)} יישובים)</span></li>`
+      : "";
+
+  const topCouncilChip =
+    topCouncils.length > 0 && topCouncilMax >= 2
+      ? topCouncils.length > 1
+        ? `<li><span class="insight-chips__label">תיקו — מועצה בולטת</span> ${topCouncils
+            .map(
+              (row) =>
+                `<a href="${councilPageUrl(row.councilCode)}">${hebrewLabelHtml(row.councilName)}</a> <span class="insight-chips__meta">(${formatNumber(row.localityCount)})</span>`,
+            )
+            .join(", ")}</li>`
+        : `<li><span class="insight-chips__label">מועצה בולטת לשם זה</span> <a href="${councilPageUrl(topCouncils[0]!.councilCode)}">${hebrewLabelHtml(topCouncils[0]!.councilName)}</a> <span class="insight-chips__meta">(${formatNumber(topCouncilMax)} יישובים)</span></li>`
+      : "";
 
   return `${renderDemoNav("streets", { compact: true })}
   <article class="page-stack">
@@ -172,17 +269,19 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
       <p class="insight-lead">שם רשמי שמופיע ב־<strong>${formatNumber(entry.localityCount)}</strong> יישובים (פעם אחת לכל יישוב במניין) — כ־${sharePct}% מכל הישובים שיש להם רחובות במאגר.</p>
       <ul class="insight-chips" role="list">
         ${
-          rank
-            ? `<li><span class="insight-chips__label">דירוג ארצי</span> <span class="insight-chips__meta">#${rank}</span></li>`
+          rankLabel
+            ? `<li><span class="insight-chips__label">דירוג ארצי</span> <span class="insight-chips__meta">${rankLabel}</span></li>`
             : ""
         }
         <li><span class="insight-chips__label">יישובים עם השם</span> <a class="insight-chips__meta insight-chips__jump" href="#street-localities">${formatNumber(entry.localityCount)}</a></li>
         <li><span class="insight-chips__label">מחוזות עם השם</span> <span class="insight-chips__meta">${formatNumber(sortedRegions.length)}</span></li>
         ${
-          topRegion
-            ? `<li><span class="insight-chips__label">הכי נפוץ במחוז</span> <a href="${regionPageUrl(displayHebrew(topRegion[0]))}">${hebrewLabelHtml(topRegion[0])}</a> <span class="insight-chips__meta">(${formatNumber(topRegion[1])} יישובים)</span></li>`
+          sortedCouncils.length
+            ? `<li><span class="insight-chips__label">מועצות עם השם</span> <span class="insight-chips__meta">${formatNumber(sortedCouncils.length)}</span></li>`
             : ""
         }
+        ${topRegionChip}
+        ${topCouncilChip}
       </ul>
       ${vsLeader ? `<p class="hint street-context">${vsLeader}</p>` : ""}
     </section>
@@ -197,6 +296,37 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
         </table>
       </div>
     </section>
+
+    ${
+      sortedCouncils.length
+        ? `<section class="card">
+      <h2>התפלגות לפי מועצה אזורית</h2>
+      <p class="section-lead">כמה <em>יישובים</em> תחת אותה מועצה אזורית (שדה Regional_Council ברשימת הישובים) נושאים את השם «${nameSafe}» — לא כל יישוב במועצה, רק אלו שיש להם את השם במאגר.</p>
+      <div class="table-wrap table-wrap--compact">
+        <table class="data-table">
+          <thead><tr><th>מועצה אזורית</th><th>יישובים</th><th>מסך השם בארץ</th></tr></thead>
+          <tbody>${councilRows}</tbody>
+        </table>
+      </div>
+    </section>`
+        : ""
+    }
+
+    ${
+      sortedForms.length
+        ? `<section class="card">
+      <h2>התפלגות לפי צורת יישוב (הלמ״ס)</h2>
+      <p class="section-lead">כמה יישובים מכל <em>צורת יישוב</em> בקובץ הלמ״ס נושאים את השם — ספירה לפי יישוב (לא רחובות כפולים באותו יישוב).</p>
+      <div class="table-wrap table-wrap--compact">
+        <table class="data-table">
+          <thead><tr><th>צורת יישוב</th><th>סמל</th><th>יישובים</th><th>מסך השם בארץ</th></tr></thead>
+          <tbody>${formRows}</tbody>
+        </table>
+      </div>
+      <p class="hint"><a href="/settlement-types.html">סוגי יישוב</a> · מעמד מוניציפלי (עירייה, מו״מ) הוא שדה נפרד בקובץ הלמ״ס.</p>
+    </section>`
+        : ""
+    }
 
     <section class="card" id="street-localities">
       <h2 class="street-localities__title">יישובים עם רחוב בשם ${hebrewLabelHtml(entry.nameHe)}</h2>
@@ -304,10 +434,16 @@ function wireDetail(entry: StreetNameIndexEntry): void {
 
 function landingJsonLd(index: StreetNameIndexFile): object[] {
   const top = index.entries.slice(0, 10);
-  const leader = top[0];
-  const description = leader
-    ? `דירוג שמות רחוב בארץ — «${leader.nameHe}» מוביל ב־${formatNumber(leader.localityCount)} יישובים. טבלה עם חיפוש ועמודי פירוט לכל שם.`
-  : "דירוג שמות רחוב בארץ לפי מספר יישובים, עם חיפוש ופירוט לפי מחוז.";
+  const leadersLine = formatTopStreetLeadersSentence(index.entries, {
+    prefix: "דירוג שמות רחוב",
+    context: "במאגר",
+  });
+  const description = leadersLine
+    ? `${leadersLine} טבלה עם חיפוש ועמודי פירוט לכל שם.`
+    : "דירוג שמות רחוב בארץ לפי מספר יישובים, עם חיפוש ופירוט לפי מחוז.";
+
+  const faqLead = buildTopStreetNamesFaqAnswer(index.entries);
+  const hubQuote = buildStreetNamesHubSummary(manifest, index.entryCount).quote;
 
   return [
     {
@@ -320,45 +456,32 @@ function landingJsonLd(index: StreetNameIndexFile): object[] {
       dateModified: index.generatedAt,
     },
     buildTopStreetNamesJsonLd(index.entries, 10),
-    ...(leader
-      ? [
-          {
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "מהו שם הרחוב הנפוץ ביותר בישראל במאגר?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: `«${leader.nameHe}» מופיע ב־${formatNumber(leader.localityCount)} יישובים (שם רשמי ייחודי, ללא כפילויות באותו יישוב).`,
-                },
-              },
-              {
-                "@type": "Question",
-                name: "מהו שם הרחוב בעשייה המובילה?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text:
-                    top[9] != null
-                      ? `במקום ה־10: «${top[9].nameHe}» ב־${formatNumber(top[9].localityCount)} יישובים.`
-                      : "ראו את הטבלה המלאה בעמוד.",
-                },
-              },
-            ],
-          },
-        ]
-      : []),
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        pageSummaryFaqEntity("איך נמדד «שם רחוב נפוץ» במאגר?", hubQuote),
+        ...(faqLead
+          ? [
+              pageSummaryFaqEntity("מהו שם הרחוב המוביל בדירוג?", faqLead),
+              pageSummaryFaqEntity(
+                "מהו שם הרחוב בעשירייה במקום?",
+                top[9] != null
+                  ? `במקום ה־10: «${top[9].nameHe}» ב־${formatNumber(top[9].localityCount)} יישובים.`
+                  : "ראו את הטבלה המלאה בעמוד.",
+              ),
+            ]
+          : []),
+      ],
+    },
   ];
 }
 
 async function main() {
   if (!streetQuery) {
     app.innerHTML = renderLandingShell();
-    const seoDescription =
-      "דירוג שמות רחוב בארץ — חיפוש, טבלה לפי מספר יישובים, ופירוט לפי מחוז לכל שם.";
     setPageSeo({
       title: `שמות רחוב בישראל — ${SITE_NAME}`,
-      description: seoDescription,
+      description: streetHubSummaryInput.quote,
       canonicalPath: "/street.html",
     });
     try {
@@ -428,7 +551,8 @@ async function main() {
       canonicalPath,
     });
 
-    const rank = nationalRank(index, entry.nameHe);
+    const rankLabel = nationalRankLabel(index, entry);
+    const rankNum = denseRankForStreetName(index.entries, entry.nameHe);
     injectJsonLd([
       {
         "@type": "WebPage",
@@ -449,14 +573,14 @@ async function main() {
               text: `${formatNumber(entry.localityCount)} יישובים במאגר הרשמי משתמשים בשם «${entry.nameHe}».`,
             },
           },
-          ...(rank
+          ...(rankNum != null
             ? [
                 {
                   "@type": "Question",
                   name: `מהו הדירוג הארצי של שם הרחוב ${entry.nameHe}?`,
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: `מקום ${rank} ברשימה לפי מספר יישובים (מבין כל השמות הרשמיים הייחודיים במאגר).`,
+                    text: `מקום ${rankLabel ?? rankNum} ברשימה לפי מספר יישובים (מבין כל השמות הרשמיים הייחודיים במאגר).`,
                   },
                 },
               ]

@@ -1,12 +1,27 @@
 import regionStats from "@il-address/site-data/region-stats.json";
+import { getDataManifest } from "@il-address/core";
+import {
+  buildRegionDetailSummary,
+  buildRegionsListSummary,
+  pageSummaryFaqEntity,
+  renderPageSectionSummary,
+} from "../shared/page-section-summary";
+import { cityStreetBarItems, renderHorizontalBarChart } from "../shared/simple-bar-chart";
 import { initAnalytics } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
 import { formatNumber } from "../shared/dataset-insights";
 import { cityPageUrl } from "../shared/data-urls";
 import { renderBreadcrumb } from "../shared/breadcrumb";
+import { cbsPopulationRollupTooltip } from "../shared/cbs-population-copy";
+import { escapeHtml } from "../shared/hebrew-display";
 import { renderRegionInsightChips } from "../shared/insight-chips";
-import { mountTableListControls } from "../shared/paginated-table";
+import {
+  geoCityTableRowSortAttrs,
+  renderLamasPopulationGapNotice,
+  renderLamasPopulationTableCell,
+} from "../shared/city-lamas-population";
+import { mountGeoTableSortControl, mountTableListControls } from "../shared/paginated-table";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN } from "../shared/page-seo";
 import { absoluteUrl, DATA_OVERVIEW_PATH } from "../shared/site-meta";
 import { focusDataPageContent } from "../shared/page-focus";
@@ -15,6 +30,7 @@ import {
   hebrewLabelHtml,
   regionQueryMatches,
 } from "../shared/hebrew-display";
+import { summarizeRegionMunicipalBreakdown } from "../shared/region-municipal-breakdown";
 import "../styles.css";
 
 initAnalytics();
@@ -25,6 +41,7 @@ type RegionEntry = RegionStatsFile["regions"][number];
 const params = new URLSearchParams(location.search);
 const regionQuery = params.get("region")?.trim() ?? "";
 
+const manifest = getDataManifest();
 const app = document.querySelector<HTMLElement>("#app")!;
 
 function regionUrl(name: string): string {
@@ -33,24 +50,33 @@ function regionUrl(name: string): string {
 
 function renderRegionList(regions: RegionEntry[]): string {
   const rows = regions
-    .map(
-      (r) => `<tr>
+    .map((r) => {
+      const pop =
+        r.cbsPopulationSum > 0
+          ? `<span title="${escapeHtml(cbsPopulationRollupTooltip())}">${formatNumber(r.cbsPopulationSum)}</span>`
+          : "—";
+      return `<tr>
         <td><a href="${regionUrl(r.regionName)}">${hebrewLabelHtml(r.regionName)}</a></td>
         <td dir="ltr">${r.regionCode}</td>
         <td>${formatNumber(r.cityCount)}</td>
         <td>${formatNumber(r.citiesWithStreets)}</td>
         <td>${formatNumber(r.streetCount)}</td>
-      </tr>`,
-    )
+        <td>${pop}</td>
+      </tr>`;
+    })
     .join("\n");
 
+  const summary = renderPageSectionSummary(
+    buildRegionsListSummary(manifest.built.generatedAtDate),
+  );
   return `${renderBreadcrumb([
     { href: DATA_OVERVIEW_PATH, label: "מאגר" },
     { label: "מחוזות" },
   ])}
   <section class="card">
     <h1>מחוזות בישראל במאגר</h1>
-    <p class="section-lead">סיכום לפי שדה המחוז ברשימת הישובים (data.gov.il). לחצו למחוז לפירוט יישובים ותקצירים.</p>
+  <p class="section-lead">לחצו על מחוז לפירוט יישובים. הסיכום למטה מתאר את כל המחוזות יחד.</p>
+    ${summary}
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -60,12 +86,13 @@ function renderRegionList(regions: RegionEntry[]): string {
             <th>יישובים</th>
             <th>עם רחובות</th>
             <th>רחובות</th>
+            <th>אוכלוסייה משוערת (הלמ״ס)</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
-    <p class="hint">או <a href="/catalog.html">חיפוש ישוב</a> בכל הארץ · <a href="/street.html">שמות רחוב</a></p>
+    <p class="hint">או <a href="/catalog.html">חיפוש ישוב</a> · <a href="/councils.html">מועצות אזוריות</a> · <a href="/street.html">שמות רחוב</a></p>
   </section>`;
 }
 
@@ -73,16 +100,34 @@ function renderRegionDetail(region: RegionEntry): string {
   const cityRows = [...region.cities]
     .sort((a, b) => b.streetCount - a.streetCount || a.nameHe.localeCompare(b.nameHe, "he"))
     .map(
-      (c) => `<tr>
+      (c) => `<tr ${geoCityTableRowSortAttrs(c.code, c.nameHe, c.streetCount)}>
         <td><a href="/city.html?code=${c.code}">${hebrewLabelHtml(c.nameHe)}</a></td>
         <td dir="ltr">${c.code}</td>
         <td>${formatNumber(c.streetCount)}</td>
+        <td>${renderLamasPopulationTableCell(c.code)}</td>
         <td><a class="btn btn--small" href="${cityPageUrl(c.code, { focusStreets: true })}">רחובות</a></td>
       </tr>`,
     )
     .join("\n");
 
-  const chips = renderRegionInsightChips(region.regionName, region.cities, region.topStreetNames);
+  const municipalBreakdown = summarizeRegionMunicipalBreakdown(region.cities.map((c) => c.code));
+  const chips = renderRegionInsightChips({
+    regionName: region.regionName,
+    cities: region.cities,
+    topStreetNames: region.topStreetNames,
+    municipalBreakdown,
+    cbsPopulationSum: region.cbsPopulationSum,
+    cbsPopulationCityCount: region.cbsPopulationCityCount,
+    cityCount: region.cityCount,
+  });
+  const summary = renderPageSectionSummary(
+    buildRegionDetailSummary(region, manifest.built.generatedAtDate, municipalBreakdown),
+  );
+  const topCitiesChart = renderHorizontalBarChart(cityStreetBarItems(region.cities, 10), {
+    id: "region-top-cities-chart",
+    title: "יישובים עם הכי הרבה רחובות במחוז",
+    hint: "מספר רחובות רשומים במאגר ליישוב · לחצו לעמוד היישוב",
+  });
 
   return `${renderBreadcrumb([
     { href: DATA_OVERVIEW_PATH, label: "מאגר" },
@@ -91,21 +136,32 @@ function renderRegionDetail(region: RegionEntry): string {
   ])}
   <section class="card">
     <h1>מחוז ${hebrewLabelHtml(region.regionName)}</h1>
-    <p class="insight-lead">${formatNumber(region.cityCount)} יישובים · ${formatNumber(region.citiesWithStreets)} עם רחובות · ${formatNumber(region.streetCount)} רחובות במאגר.</p>
+    ${summary}
+    ${renderLamasPopulationGapNotice(region.cities)}
+    ${topCitiesChart}
     ${chips}
   </section>
   <section class="card">
     <h2>יישובים במחוז</h2>
-    <div class="table-toolbar">
+    <div class="table-toolbar table-toolbar--wrap">
       <label class="field field--grow">
         <span class="label">חיפוש בטבלה</span>
         <input type="search" id="region-cities-search" class="input" placeholder="שם ישוב או קוד…" autocomplete="off" />
+      </label>
+      <label class="field field--inline">
+        <span class="label">מיון</span>
+        <select id="region-cities-sort" class="input">
+          <option value="streets-desc" selected>רחובות (גבוה → נמוך)</option>
+          <option value="population-desc">תושבים (גבוה → נמוך)</option>
+          <option value="population-asc">תושבים (נמוך → גבוה)</option>
+          <option value="name">שם ישוב</option>
+        </select>
       </label>
     </div>
     <p class="hint" id="region-cities-status"></p>
     <div class="table-wrap">
       <table class="data-table" id="region-cities-table">
-        <thead><tr><th>ישוב</th><th>קוד</th><th>רחובות</th><th></th></tr></thead>
+        <thead><tr><th>ישוב</th><th>קוד</th><th>רחובות</th><th>תושבים (הלמ״ס)</th><th></th></tr></thead>
         <tbody>${cityRows}</tbody>
       </table>
     </div>
@@ -129,13 +185,16 @@ ${renderSiteFooter()}`;
 if (selected) {
   const regionLabel = displayHebrew(selected.regionName);
   const canonicalPath = `/regions.html?region=${encodeURIComponent(regionLabel)}`;
+  const detailSummary = buildRegionDetailSummary(
+    selected,
+    manifest.built.generatedAtDate,
+    summarizeRegionMunicipalBreakdown(selected.cities.map((c) => c.code)),
+  );
   const topCity = [...selected.cities].sort((a, b) => b.streetCount - a.streetCount)[0];
   const topCityAnswer = topCity
     ? `${displayHebrew(topCity.nameHe)} (קוד ${topCity.code}) — ${formatNumber(topCity.streetCount)} רחובות רשומים במאגר, לפי הסנכרון האחרון מול data.gov.il.`
     : `אין נתון יישוב מוביל במחוז ${regionLabel} במאגר הנוכחי.`;
-  const description = topCity
-    ? `מחוז ${regionLabel}: ${formatNumber(selected.cityCount)} יישובים, ${formatNumber(selected.streetCount)} רחובות. היישוב עם הכי הרבה רחובות: ${displayHebrew(topCity.nameHe)} (${formatNumber(topCity.streetCount)}).`
-    : `מחוז ${regionLabel}: ${formatNumber(selected.cityCount)} יישובים, ${formatNumber(selected.streetCount)} רחובות במאגר מ-data.gov.il.`;
+  const description = detailSummary.quote;
 
   setPageSeo({
     title: `מחוז ${regionLabel} — יישובים ורחובות | ${SITE_NAME}`,
@@ -180,8 +239,9 @@ if (selected) {
   const next = app.querySelector<HTMLButtonElement>("#region-cities-next");
   const status = app.querySelector<HTMLElement>("#region-cities-status");
   const citySearch = app.querySelector<HTMLInputElement>("#region-cities-search");
+  const citySort = app.querySelector<HTMLSelectElement>("#region-cities-sort");
   if (cityTable && prev && next) {
-    mountTableListControls({
+    const { refreshRowList } = mountTableListControls({
       table: cityTable,
       pageSize: 40,
       searchInput: citySearch ?? undefined,
@@ -189,11 +249,14 @@ if (selected) {
       nextBtn: next,
       statusEl: status ?? undefined,
     });
+    if (citySort) {
+      mountGeoTableSortControl(cityTable, citySort, refreshRowList);
+    }
   }
   focusDataPageContent(app);
 } else {
-  const description =
-    "סיכום מחוזות, ערים ורחובות במאגר לפי נתוני data.gov.il.";
+  const listSummary = buildRegionsListSummary(manifest.built.generatedAtDate);
+  const description = listSummary.quote;
   setPageSeo({
     title: `מחוזות בישראל — ${SITE_NAME}`,
     description,
@@ -207,6 +270,12 @@ if (selected) {
       url: absoluteUrl("/regions.html"),
       inLanguage: "he",
       isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_ORIGIN },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        pageSummaryFaqEntity("כמה מחוזות, יישובים ורחובות במאגר?", listSummary.quote),
+      ],
     },
     {
       "@type": "ItemList",

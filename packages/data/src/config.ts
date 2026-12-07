@@ -17,6 +17,15 @@ export const RESOURCES = {
   },
 } as const;
 
+/** Site-only: CBS settlement type / municipal status (not part of npm data sync). */
+export const CBS_LOCALITIES_RESOURCE = {
+  id: "d47a54ff-87f0-44b3-b33a-f284c0c38e5a",
+  name: "cbs-localities-2023",
+  packageTitle: "יישובים בישראל - קובצי יישובים",
+  /** Current data.gov.il UI (org lamas); `/he/dataset/localities-in-israel` returns 404. */
+  datasetPageUrl: "https://data.gov.il/he/datasets/lamas/localities-in-israel",
+} as const;
+
 /** CKAN datastore_search hard-caps around 32k; keep at the cap to minimize pages. */
 export const FETCH_BATCH_SIZE = 32_000;
 

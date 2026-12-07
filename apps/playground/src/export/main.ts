@@ -3,10 +3,14 @@ import { initAnalytics } from "../shared/analytics";
 import { renderBreadcrumb } from "../shared/breadcrumb";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
-import { formatNumber } from "../shared/dataset-insights";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN } from "../shared/page-seo";
 import { absoluteUrl, DATA_OVERVIEW_PATH } from "../shared/site-meta";
 import { mountExportPanel } from "../data/data-tools";
+import {
+  buildExportPageSummary,
+  pageSummaryFaqEntity,
+  renderPageSectionSummary,
+} from "../shared/page-section-summary";
 import "../styles.css";
 
 initAnalytics();
@@ -25,6 +29,9 @@ const exportRegionOptions = [...regionCityCounts.entries()]
   )
   .join("\n");
 
+const exportSummary = buildExportPageSummary(cities.length, manifest);
+const exportSummaryHtml = renderPageSectionSummary(exportSummary);
+
 const app = document.querySelector<HTMLElement>("#app")!;
 app.innerHTML = `${renderDemoNav("export")}
 <article class="page-stack">
@@ -34,10 +41,8 @@ app.innerHTML = `${renderDemoNav("export")}
   ])}
   <section class="card export-panel">
     <h1>ייצוא נתונים</h1>
-    <p class="section-lead">
-      הורדת קבצים מהמאגר המסונכרן מ־data.gov.il (עדכון ${manifest.built.generatedAtDate}).
-      לעיון בדפדפן בלי הורדה — <a href="/catalog.html">יישובים</a>, <a href="/regions.html">מחוזות</a>, <a href="/street.html">שם רחוב</a>.
-    </p>
+    <p class="section-lead">הורדת קבצים מהמאגר; הסיכום למטה מתאר מה זמין לייצוא.</p>
+    ${exportSummaryHtml}
     <div class="help-box">
       <h2 class="help-box__title">מה מתאים לי?</h2>
       <ul class="help-box__list">
@@ -95,17 +100,30 @@ const exportApi = mountExportPanel(app.querySelector(".export-panel")!, {
 
 setPageSeo({
   title: `ייצוא נתונים — ${SITE_NAME}`,
-  description: `ייצוא ${formatNumber(cities.length)} יישובים ו-${formatNumber(manifest.built.uniqueStreetCount)} רחובות מהמאגר (CSV, JSON).`,
+  description: exportSummary.quote,
   canonicalPath: "/export.html",
 });
 
-injectJsonLd({
-  "@type": "WebPage",
-  name: "ייצוא מהמאגר",
-  url: absoluteUrl("/export.html"),
-  inLanguage: "he",
-  isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_ORIGIN },
-});
+injectJsonLd([
+  {
+    "@type": "WebPage",
+    name: "ייצוא מהמאגר",
+    description: exportSummary.quote,
+    url: absoluteUrl("/export.html"),
+    inLanguage: "he",
+    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_ORIGIN },
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: [
+      pageSummaryFaqEntity("מה ניתן לייצא מהמאגר?", exportSummary.quote),
+      pageSummaryFaqEntity(
+        "באילו פורמטים?",
+        "CSV (Excel), JSON מלא עם קודי מחוז וישוב, או טקסט — שורה לכל רשומה.",
+      ),
+    ],
+  },
+]);
 
 const deepCode = Number(new URLSearchParams(location.search).get("city"));
 if (!Number.isNaN(deepCode) && deepCode > 0) {

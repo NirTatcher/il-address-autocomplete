@@ -10,6 +10,9 @@ export const DATA_OVERVIEW_PATH = "/";
 /** React autocomplete demo. */
 export const REACT_DEMO_PATH = "/react.html";
 
+/** Developers landing (npm / API / demos). */
+export const DEVELOPERS_PATH = "/developers.html";
+
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
   const normalized = path.startsWith("/") ? path : `/${path}`;

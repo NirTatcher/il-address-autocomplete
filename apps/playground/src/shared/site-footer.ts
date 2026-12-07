@@ -11,6 +11,7 @@ export function renderSiteFooter(active?: SiteFooterActive): string {
       <p id="site-footer-dev-title" class="site-footer__title">${F.devTitle}</p>
       <p class="site-footer__lead">${F.devLead}</p>
       <div class="site-footer__demo-actions">
+        <a class="site-footer__demo-btn site-footer__demo-btn--ghost" href="${F.developersHref}">${F.developersLabel}</a>
         <a class="${siteFooterDemoClass(active, "react")}" href="${F.reactHref}">${F.reactLabel}</a>
         <a class="${siteFooterDemoClass(active, "vanilla")}" href="${F.vanillaHref}">${F.vanillaLabel}</a>
       </div>
