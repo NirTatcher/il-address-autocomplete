@@ -17,6 +17,11 @@ describe("integration", () => {
     expect(results.some((city) => city.code === 5000)).toBe(true);
   });
 
+  it("does not return street-only codes in package city search", () => {
+    const results = searchCities("חוות יתיר", { limit: 12 });
+    expect(results.some((city) => city.code === 1329)).toBe(false);
+  });
+
   it("respects search limit", () => {
     const results = searchCities("י", { limit: 3 });
     expect(results).toHaveLength(3);

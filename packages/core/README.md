@@ -81,7 +81,7 @@ See the [full working demo](https://il-address.netlify.app/vanilla.html) with ke
 | `searchCities(query, options?)` | Search cities by Hebrew or English prefix |
 | `searchStreets(cityCode, query, options?)` | Search streets in a city |
 | `loadStreets(cityCode)` | Load all streets for a city (async, cached) |
-| `getCities()` | Get all cities |
+| `getCities()` | Official יישובים from data.gov.il (street-only codes excluded) |
 | `getCityByCode(code)` | Get a single city |
 | `getDataManifest()` | Gov source dates, build time, record counts |
 
@@ -102,8 +102,8 @@ import { getDataManifest } from "@il-address/core";
 const manifest = getDataManifest();
 manifest.sources.cities.lastModified;  // gov.il cities file date
 manifest.sources.streets.lastModified; // gov.il streets file date
-manifest.built.generatedAt;            // when we last wrote a content change
-manifest.built.generatedAtDate;        // DD-MM-YYYY — last gov.il data change (README badge)
+manifest.built.generatedAt;            // max CKAN lastModified when content last changed
+manifest.built.generatedAtDate;        // DD-MM-YYYY — same (README badge)
 ```
 
 ## Data

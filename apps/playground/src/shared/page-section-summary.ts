@@ -19,7 +19,11 @@ import {
   UI_SETTLEMENTS_REGISTRY,
 } from "./data-source-copy";
 import { catalogCouncilUrl, cityCouncilMeta, councilPageUrl } from "./council-urls";
-import { formatNumber } from "./dataset-insights";
+import { formatNumber, officialDistrictCount } from "./dataset-insights";
+import {
+  officialSettlementCount,
+  orphanStreetCitiesFromManifest,
+} from "./orphan-street-cities";
 import { displayHebrew, hebrewLabelHtml } from "./hebrew-display";
 import type { CitySettlementTypeMeta } from "./settlement-type-urls";
 import { settlementTypesSubDistrictUrl, subDistrictNameHe } from "./subdistrict-urls";
@@ -121,24 +125,34 @@ export function pageSummaryFaqEntity(question: string, answer: string): object {
 }
 
 export function buildCatalogHubSummary(
-  cities: City[],
+  officialCities: City[],
+  siteCatalogCities: City[],
   manifest: DataManifest,
 ): PageSectionSummaryInput {
-  const stats = summarizeCityList(cities, manifest.built.streetCountByCity);
+  const stats = summarizeCityList(officialCities, manifest.built.streetCountByCity);
+  const orphans = orphanStreetCitiesFromManifest(manifest);
+  const official = officialSettlementCount(manifest);
   const date = manifest.built.generatedAtDate;
-  const quote = `בישראל (רשימת הישובים הרשמית ב-data.gov.il) יש ${formatNumber(stats.localityCount)} יישובים במאגר; ל־${formatNumber(stats.withStreets)} מהם יש רשימת רחובות — ${formatNumber(stats.streetCount)} רחובות בסך הכל. נכון ל־${date}.`;
-  const districtCount = new Set(cities.map((c) => c.regionCode)).size;
+  const siteExtra =
+    orphans.length > 0
+      ? ` · בקטלוג האתר ${formatNumber(siteCatalogCities.length)} שורות (כולל ${formatNumber(orphans.length)} קודים מקובץ הרחובות בלבד)`
+      : "";
+  const quote = `בישראל ברשימת הישובים הרשמית (data.gov.il) יש ${formatNumber(stats.localityCount)} יישובים; ל־${formatNumber(stats.withStreets)} מהם יש רשימת רחובות במאגר — ${formatNumber(stats.streetCount)} רחובות בסך הכל${siteExtra}. נכון ל־${date}.`;
+  const facts: PageSummaryFact[] = [
+    { term: "יישובים (רשימה רשמית)", value: formatNumber(official) },
+    ...(orphans.length > 0
+      ? [{ term: "שורות בקטלוג האתר", value: formatNumber(siteCatalogCities.length) }]
+      : []),
+    { term: "עם רחובות", value: formatNumber(stats.withStreets) },
+    { term: "רחובות (סכום ליישובים)", value: formatNumber(stats.streetCount) },
+    { term: "מחוזות", value: formatNumber(officialDistrictCount()) },
+    { term: "תאריך סנכרון", value: date },
+  ];
   return {
     id: "catalog-hub-summary",
     title: "סיכום — יישובים בישראל",
     quote,
-    facts: [
-      { term: "יישובים ברשימה", value: formatNumber(stats.localityCount) },
-      { term: "עם רחובות", value: formatNumber(stats.withStreets) },
-      { term: "רחובות (סכום ליישובים)", value: formatNumber(stats.streetCount) },
-      { term: "מחוזות", value: formatNumber(districtCount) },
-      { term: "תאריך סנכרון", value: date },
-    ],
+    facts,
     hint:
       'סינון לפי מחוז או מועצה אזורית מרשימת הישובים · סוג יישוב מ<a href="/settlement-types.html">הלמ״ס</a> · <a href="/">סקירת מאגר</a>',
   };
@@ -437,7 +451,9 @@ export function buildCityPageSummary(
   streetCount: number,
   cbs: CitySettlementTypeMeta | undefined,
   cbsYearFallback: number | null,
+  options?: { orphanFromSettlementsList?: boolean },
 ): PageSectionSummaryInput {
+  const orphan = options?.orphanFromSettlementsList === true;
   const name = displayHebrew(city.nameHe);
   const region = displayHebrew(city.regionName);
   const regionHref = `/regions.html?region=${encodeURIComponent(region)}`;
@@ -447,25 +463,38 @@ export function buildCityPageSummary(
       ? displayHebrew(council.councilName)
       : null;
 
-  let quote = `${name} — יישוב במחוז ${region} (קוד ${city.code})`;
-  if (councilLabel) {
-    quote += `, חבר במועצה האזורית ${councilLabel}`;
-  } else if (
-    cbs?.municipalBucket === "עירייה" ||
-    cbs?.municipalBucket === "מועצה מקומית"
-  ) {
-    quote += ` (${cbs.municipalBucket} — לא תחת מועצה אזורית ברשימת הישובים)`;
+  let quote: string;
+  if (orphan) {
+    quote = `${name} — קוד יישוב ${city.code} בקובץ הרחובות של הרשות. במאגר מופיעים ${formatNumber(streetCount)} רחובות. אין שורה מתאימה ב${UI_SETTLEMENTS_REGISTRY} (מחוז, מועצה ואוכלוסייה לא זמינים).`;
+  } else {
+    quote = `${name} — יישוב במחוז ${region} (קוד ${city.code})`;
+    if (councilLabel) {
+      quote += `, חבר במועצה האזורית ${councilLabel}`;
+    } else if (
+      cbs?.municipalBucket === "עירייה" ||
+      cbs?.municipalBucket === "מועצה מקומית"
+    ) {
+      quote += ` (${cbs.municipalBucket} — לא תחת מועצה אזורית ברשימת הישובים)`;
+    }
+    quote += `. במאגר מופיעים ${formatNumber(streetCount)} רחובות מ${UI_SETTLEMENTS_REGISTRY}.`;
   }
-  quote += `. במאגר מופיעים ${formatNumber(streetCount)} רחובות מ${UI_SETTLEMENTS_REGISTRY}.`;
 
   const facts: PageSummaryFact[] = [
     { term: "רחובות במאגר", value: formatNumber(streetCount) },
-    {
-      term: "מחוז",
-      value: `<a href="${regionHref}" title="${CITY_MAHUZ_TOOLTIP}">${hebrewLabelHtml(region)}</a>`,
-    },
     { term: "קוד יישוב", value: String(city.code) },
   ];
+
+  if (orphan) {
+    facts.push({
+      term: "רשימת יישובים",
+      value: `לא ברשימה הרשמית — קוד קיים בקובץ הרחובות בלבד`,
+    });
+  } else {
+    facts.push({
+      term: "מחוז",
+      value: `<a href="${regionHref}" title="${CITY_MAHUZ_TOOLTIP}">${hebrewLabelHtml(region)}</a>`,
+    });
+  }
 
   if (council?.councilCode && council.councilCode > 0 && council.councilName) {
     facts.push({

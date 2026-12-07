@@ -1,5 +1,11 @@
-import type { City, DataManifest } from "@il-address/core";
+import type { City, DataManifest, OrphanStreetCity } from "@il-address/core";
+import regionStats from "@il-address/site-data/region-stats.json";
 import { buildTopCitiesByStreets } from "./top-cities";
+
+/** Same count as `/regions.html` — official מחוזות from רשימת הישובים (not orphan street-only codes). */
+export function officialDistrictCount(): number {
+  return regionStats.regions.length;
+}
 
 export interface RegionStreetStat {
   regionCode: number;
@@ -10,6 +16,7 @@ export interface RegionStreetStat {
 
 export interface DatasetInsights {
   cityCount: number;
+  officialCityCount: number;
   uniqueStreetCount: number;
   districtCount: number;
   citiesWithStreetFiles: number;
@@ -23,6 +30,7 @@ export interface DatasetInsights {
   singleStreetLocalities: number;
   generatedAtDate: string;
   topStreetNamesByLocality: { nameHe: string; localityCount: number }[];
+  orphanStreetCities: OrphanStreetCity[];
 }
 
 const ANCHOR_CITIES: { code: number; label: string }[] = [
@@ -54,6 +62,7 @@ export function computeDatasetInsights(
   for (const city of cities) {
     const count = streetCountByCity[String(city.code)] ?? 0;
     if (count === 0) continue;
+    if (city.regionCode <= 0 || !city.regionName.trim()) continue;
     const existing = regionMap.get(city.regionName) ?? {
       regionCode: city.regionCode,
       regionName: city.regionName,
@@ -67,7 +76,7 @@ export function computeDatasetInsights(
 
   const regionsByStreets = [...regionMap.values()].sort((a, b) => b.streetCount - a.streetCount);
   const topRegions = regionsByStreets.slice(0, 6);
-  const districtCount = new Set(cities.map((c) => c.regionCode)).size;
+  const districtCount = officialDistrictCount();
 
   const anchors = ANCHOR_CITIES.map((anchor) => ({
     ...anchor,
@@ -81,6 +90,7 @@ export function computeDatasetInsights(
 
   return {
     cityCount: manifest.built.cityCount,
+    officialCityCount: manifest.built.cityCount,
     uniqueStreetCount: manifest.built.uniqueStreetCount,
     citiesWithStreetFiles,
     citiesWithoutStreets,
@@ -100,6 +110,7 @@ export function computeDatasetInsights(
     singleStreetLocalities,
     generatedAtDate: manifest.built.generatedAtDate,
     topStreetNamesByLocality: manifest.built.topStreetNamesByLocality ?? [],
+    orphanStreetCities: manifest.built.orphanStreetCityCodes ?? [],
   };
 }
 

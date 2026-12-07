@@ -7,7 +7,11 @@ import { renderCityLocalityLayersHtml } from "../shared/locality-layers";
 import settlementStats from "@il-address/site-data/settlement-type-stats.json";
 import { buildCityPageSummary, pageSummaryFaqEntity, renderPageSectionSummary } from "../shared/page-section-summary";
 import { citySettlementTypeMeta } from "../shared/settlement-type-urls";
-import { getCities, getDataManifest, loadStreets, type Street } from "@il-address/core";
+import {
+  getDataManifest,
+  loadStreets,
+  type Street,
+} from "@il-address/core";
 import { parseChangelog } from "../shared/changelog";
 import { findLatestCityChangelogHit } from "../shared/changelog-city";
 import { initAnalytics, trackCityStreetsFile } from "../shared/analytics";
@@ -22,7 +26,9 @@ import { mountTableListControls } from "../shared/paginated-table";
 import { focusDataPageContent } from "../shared/page-focus";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN } from "../shared/page-seo";
 import { streetPageUrl } from "../shared/data-urls";
-import { newStreetCodesInCity, renderNewBadge } from "../shared/sync-delta";
+import { renderStreetNewBadge } from "../shared/catalog-change-badges";
+import { isOrphanSettlementCode } from "../shared/orphan-street-cities";
+import { getSiteCityByCode } from "../shared/site-cities";
 import { absoluteUrl, DATA_OVERVIEW_PATH } from "../shared/site-meta";
 import { displayHebrew, escapeHtml, hebrewLabelHtml } from "../shared/hebrew-display";
 
@@ -33,9 +39,8 @@ import "../styles.css";
 initAnalytics();
 
 const code = Number(new URLSearchParams(location.search).get("code") ?? "0");
-const cities = getCities();
-const city = cities.find((c) => c.code === code);
 const manifest = getDataManifest();
+const city = getSiteCityByCode(code, manifest);
 
 const app = document.querySelector<HTMLElement>("#app")!;
 
@@ -100,11 +105,11 @@ function renderStreetAliasesCell(aliases: string[]): string {
   </details>`;
 }
 
-function renderStreetsTable(streets: Street[], newStreetCodes: Set<number>): string {
+function renderStreetsTable(streets: Street[], cityCode: number): string {
   const sorted = [...streets].sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"));
   const rows = sorted
     .map((s) => {
-      const newMark = newStreetCodes.has(s.code) ? ` ${renderNewBadge()}` : "";
+      const newMark = renderStreetNewBadge(cityCode, s.code);
       const aliases = renderStreetAliasesCell(s.aliases);
       return `<tr>
         <td class="data-table__hebrew"><a href="${streetPageUrl(s.nameHe)}" title="שם הרחוב בכל הארץ">${hebrewLabelHtml(s.nameHe)}</a>${newMark}</td>
@@ -152,8 +157,9 @@ async function main() {
   const latestChangelogDate = changelogEntries[0]?.date;
   const lastChangelogHit = findLatestCityChangelogHit(city.code, changelogEntries);
 
-  const cbsMeta = citySettlementTypeMeta(city.code);
-  const councilMeta = cityCouncilMeta(city.code);
+  const orphan = isOrphanSettlementCode(city.code, manifest);
+  const cbsMeta = orphan ? undefined : citySettlementTypeMeta(city.code);
+  const councilMeta = orphan ? undefined : cityCouncilMeta(city.code);
 
   const peerStreetScopes: {
     leaders: { nameHe: string; localityCount: number }[];
@@ -176,6 +182,7 @@ async function main() {
     streetCount,
     cbsMeta,
     settlementStats.source.cbsYear,
+    { orphanFromSettlementsList: orphan },
   );
 
   const chips = renderCityInsightChips({
@@ -194,10 +201,13 @@ async function main() {
     councilCode: councilMeta?.councilCode,
     councilName: councilMeta?.councilName,
     peerStreetScopes,
+    orphanFromSettlementsList: orphan,
   });
 
   const canonicalPath = `/city.html?code=${city.code}`;
-  const localityLayers = renderCityLocalityLayersHtml(city.code, city.regionName, city.regionCode);
+  const localityLayers = orphan
+    ? ""
+    : renderCityLocalityLayersHtml(city.code, city.regionName, city.regionCode);
 
   const description = cityPageSummary.quote;
 
@@ -236,7 +246,7 @@ async function main() {
     </section>
   <section class="card" id="city-streets">
     <h2>רחובות ב${city.nameHe}</h2>
-    ${streets.length > 0 ? renderStreetsTable(streets, newStreetCodesInCity(city.code)) : "<p>אין רחובות במאגר ליישוב זה.</p>"}
+    ${streets.length > 0 ? renderStreetsTable(streets, city.code) : "<p>אין רחובות במאגר ליישוב זה.</p>"}
   </section>
   </article>
   ${renderSiteFooter()}`;

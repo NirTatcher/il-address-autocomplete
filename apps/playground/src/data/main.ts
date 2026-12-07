@@ -1,6 +1,8 @@
 import changelogRaw from "@il-address/site-data/CHANGELOG.md?raw";
 import { getCities, getDataManifest } from "@il-address/core";
 import { parseChangelog } from "../shared/changelog";
+import { initSyncGrowthPanels } from "../shared/sync-growth-interactive";
+import { parseSyncDemoParam } from "../shared/sync-chart-demo";
 import { renderSyncDatasetTimeline } from "../shared/sync-timeline-chart";
 import { initAnalytics, trackCatalogSearch } from "../shared/analytics";
 import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
@@ -17,6 +19,7 @@ import { regionStreetBarItems, renderHorizontalBarChart } from "../shared/simple
 import { cityPageUrl, streetPageUrl } from "../shared/data-urls";
 import { renderExploreHub } from "../shared/explore-hub";
 import { renderHomeHero } from "../shared/home-hero";
+import { scrollToLocationHash } from "../shared/page-focus";
 import { injectJsonLd, plainTextForJsonLd, setPageSeo } from "../shared/page-seo";
 import "../styles.css";
 
@@ -49,9 +52,10 @@ function renderRegionTable(insights: ReturnType<typeof computeDatasetInsights>):
 const manifest = getDataManifest();
 const cities = getCities();
 const insights = computeDatasetInsights(cities, manifest);
-const geoAnswers = buildGeoAnswers(insights);
+const geoAnswers = buildGeoAnswers(insights, manifest);
 const changelogEntries = parseChangelog(changelogRaw);
 const latest = changelogEntries[0];
+const syncDemoCount = parseSyncDemoParam(params.get("syncDemo"));
 
 const app = document.querySelector<HTMLElement>("#app")!;
 app.innerHTML = `
@@ -103,6 +107,7 @@ app.innerHTML = `
     ${renderSyncDatasetTimeline(changelogEntries, {
       id: "overview-sync-history",
       title: "סנכרונים — מגמה ופרוט",
+      demoPointCount: syncDemoCount || undefined,
     })}
     <div class="btn-row">
       <a class="btn btn--primary" href="/changes.html${latest ? `#sync-${latest.date.replaceAll("/", "-")}` : ""}">כל יומן השינויים</a>
@@ -188,3 +193,14 @@ document.getElementById("home-search-form")?.addEventListener("submit", () => {
   const q = document.querySelector<HTMLInputElement>("#home-search-input")?.value.trim() ?? "";
   trackCatalogSearch("home", q);
 });
+
+initSyncGrowthPanels();
+
+const hashId = location.hash.replace(/^#/, "");
+if (hashId && hashId !== "browse" && hashId !== "export") {
+  scrollToLocationHash({ behavior: "smooth" });
+} else if (syncDemoCount) {
+  requestAnimationFrame(() => {
+    document.getElementById("overview-sync-history")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}

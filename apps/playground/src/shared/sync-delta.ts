@@ -57,10 +57,29 @@ function changelogOptionsFromDelta(archived: SyncDeltaLatest): ChangelogRenderOp
   };
 }
 
-export function changelogStreetsOptionsForDate(entryDate: string): ChangelogRenderOptions | undefined {
-  const archived =
+export function syncDeltaForDate(entryDate: string): SyncDeltaLatest | undefined {
+  return (
     (syncDeltasByDate[entryDate] as SyncDeltaLatest | undefined) ??
-    (entryDate === delta.syncDate ? delta : undefined);
+    (entryDate === delta.syncDate ? delta : undefined)
+  );
+}
+
+export function streetNameChangeTotalsForDate(
+  entryDate: string,
+): { added: number; removed: number } | undefined {
+  const archived = syncDeltaForDate(entryDate);
+  if (!archived) return undefined;
+  const added = Object.values(archived.streetsAddedByCity).reduce((n, list) => n + list.length, 0);
+  const removed = Object.values(archived.streetsRemovedByCity ?? {}).reduce(
+    (n, list) => n + list.length,
+    0,
+  );
+  if (added === 0 && removed === 0) return undefined;
+  return { added, removed };
+}
+
+export function changelogStreetsOptionsForDate(entryDate: string): ChangelogRenderOptions | undefined {
+  const archived = syncDeltaForDate(entryDate);
   if (!archived) return undefined;
   return changelogOptionsFromDelta(archived);
 }

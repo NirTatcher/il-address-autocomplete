@@ -11,6 +11,18 @@ export function isDataDetailPage(): boolean {
   return false;
 }
 
+/** Jump to `#id` after client-rendered HTML (native hash scroll runs too early). */
+export function scrollToLocationHash(options?: { behavior?: ScrollBehavior }): void {
+  const id = location.hash.replace(/^#/, "");
+  if (!id) return;
+  requestAnimationFrame(() => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: options?.behavior ?? "instant",
+      block: "start",
+    });
+  });
+}
+
 export function focusDataPageContent(root: ParentNode = document): void {
   if (!isDataDetailPage()) return;
   if (location.hash) return;

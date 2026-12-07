@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import type { DataManifest } from "../src/types.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DATA_ROOT = path.resolve(__dirname, "..");
@@ -49,4 +50,21 @@ export async function writeJsonFile(filePath: string, data: unknown): Promise<vo
 
 export function sha256(value: string): string {
   return createHash("sha256").update(value).digest("hex");
+}
+
+/** Latest CKAN `lastModified` across cities + streets (when gov content we shipped changed). */
+export function maxGovSourceLastModified(sources: DataManifest["sources"]): string {
+  const cities = Date.parse(sources.cities.lastModified);
+  const streets = Date.parse(sources.streets.lastModified);
+  const maxMs = Math.max(
+    Number.isFinite(cities) ? cities : 0,
+    Number.isFinite(streets) ? streets : 0,
+  );
+  return new Date(maxMs).toISOString();
+}
+
+/** DD-MM-YYYY from an ISO timestamp (manifest `generatedAtDate` / sync archive keys). */
+export function formatGovSyncDate(isoTimestamp: string): string {
+  const [year, month, day] = isoTimestamp.slice(0, 10).split("-");
+  return `${day}-${month}-${year}`;
 }

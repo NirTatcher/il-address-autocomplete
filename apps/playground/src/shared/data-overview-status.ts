@@ -7,6 +7,7 @@ import {
 } from "./data-source-copy";
 import { formatBuildDate, formatGovDate } from "./dates";
 import { formatNumber } from "./dataset-insights";
+import { renderOrphanStreetCitiesHint } from "./orphan-street-cities";
 
 export function renderOverviewCurrentStatusHtml(
   manifest: DataManifest,
@@ -38,7 +39,8 @@ export function renderOverviewCurrentStatusHtml(
       ישובים ${formatGovDate(manifest.sources.cities.lastModified)},
       רחובות ${formatGovDate(manifest.sources.streets.lastModified)}.
     </p>
-    <p class="meta__built">נבנה: ${formatBuildDate(manifest.built.generatedAt)}</p>
+    <p class="meta__built">עודכן במאגר: ${formatGovDate(manifest.built.generatedAt)}</p>
+    ${renderOrphanStreetCitiesHint(manifest)}
 
     <h3 class="overview-status__subtitle" id="stats-site-heading">העשרת אתר (${UI_LAMAS})</h3>
     <dl class="stats-grid" aria-labelledby="stats-site-heading">

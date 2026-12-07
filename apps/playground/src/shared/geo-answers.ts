@@ -8,6 +8,8 @@ import {
 } from "./data-source-copy";
 import type { DatasetInsights } from "./dataset-insights";
 import { formatNumber } from "./dataset-insights";
+import { buildStreetsCoverageFaqAnswer } from "./orphan-street-cities";
+import type { DataManifest } from "@il-address/core";
 import { councilPageUrl } from "./council-urls";
 import { DEVELOPERS_PATH } from "./site-meta";
 import { buildTopStreetNamesFaqAnswer } from "./top-street-names";
@@ -16,9 +18,14 @@ import { renderStreetRankTable } from "./street-rank-table";
 export interface GeoAnswer {
   question: string;
   answer: string;
+  /** Anchor on data overview FAQ, e.g. geo-q-streets-coverage */
+  id?: string;
 }
 
-export function buildGeoAnswers(insights: DatasetInsights): GeoAnswer[] {
+export function buildGeoAnswers(
+  insights: DatasetInsights,
+  manifest: DataManifest,
+): GeoAnswer[] {
   const topCity = insights.topCity;
   const topRegion = insights.topRegions[0];
   const telAviv = insights.anchors.find((a) => a.code === 5000);
@@ -28,7 +35,7 @@ export function buildGeoAnswers(insights: DatasetInsights): GeoAnswer[] {
   const answers: GeoAnswer[] = [
     {
       question: "כמה ישובים יש בישראל ברשימה הרשמית?",
-      answer: `נכון ל־${date} יש ${formatNumber(insights.cityCount)} יישובים ברשימת הישובים של רשות האוכלוסין וההגירה ב־data.gov.il — אחרי ניקוי ומיון לשימוש במאגר באתר. לרשימה מלאה: <a href="/catalog.html">כל היישובים</a>.`,
+      answer: `נכון ל־${date} יש ${formatNumber(insights.officialCityCount)} יישובים ברשימת הישובים של רשות האוכלוסין וההגירה ב־data.gov.il — אחרי ניקוי ומיון. <a href="/catalog.html">קטלוג יישובים</a>.`,
     },
     {
       question: "כמה רחובות יש בישראל במאגר (שמות ייחודיים)?",
@@ -45,8 +52,14 @@ export function buildGeoAnswers(insights: DatasetInsights): GeoAnswer[] {
         : "אין נתונים זמינים.",
     },
     {
+      id: "geo-q-streets-coverage",
       question: "לכמה ישובים יש רשימת רחובות רשמית בנתון?",
-      answer: `ל־${formatNumber(insights.citiesWithStreetFiles)} יישובים יש רחובות במאגר. ל־${formatNumber(insights.citiesWithoutStreets)} יישובים נוספים יש רישום ברשימת הישובים, אבל בלי רחובות במקור כרגע. בממוצע כ־${formatNumber(insights.avgStreetsPerCityWithFiles)} רחובות ליישוב שיש לו רחובות.`,
+      answer: buildStreetsCoverageFaqAnswer(
+        insights.officialCityCount,
+        insights.citiesWithStreetFiles,
+        insights.citiesWithoutStreets,
+        manifest,
+      ),
     },
   ];
 
@@ -137,7 +150,7 @@ export function renderTopStreetNamesTable(
 export function renderGeoAnswersHtml(answers: GeoAnswer[]): string {
   return answers
     .map(
-      (item) => `<article class="geo-answer">
+      (item) => `<article class="geo-answer"${item.id ? ` id="${item.id}"` : ""}>
     <h3>${item.question}</h3>
     <p>${item.answer}</p>
   </article>`,

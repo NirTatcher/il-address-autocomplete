@@ -1,4 +1,10 @@
-import { getCityByCode, getCities, getCityCount, getDataManifest, searchCities } from "./cities.js";
+import {
+  getCityByCode,
+  getCities,
+  getCityCount,
+  getDataManifest,
+  searchCities,
+} from "./cities.js";
 import { fixGovHebrewParens, normalizeHebrew, getSearchKeys } from "./normalize.js";
 import { searchItems, DEFAULT_MIN_QUERY_LENGTH, DEFAULT_SEARCH_LIMIT } from "./search.js";
 import { clearStreetCache, getStreetCount, hasStreets, loadStreets } from "./streets.js";
@@ -7,6 +13,7 @@ export type {
   AddressSelection,
   City,
   DataManifest,
+  OrphanStreetCity,
   SearchOptions,
   Street,
 } from "./types.js";
