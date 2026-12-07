@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T02:24:20.036Z",
+  "generatedAt": "2026-12-06T13:35:57.154Z",
   "regions": [
     {
       "regionCode": 24,
@@ -2403,7 +2403,7 @@
       "regionName": "חדרה",
       "cityCount": 68,
       "citiesWithStreets": 68,
-      "streetCount": 4481,
+      "streetCount": 4480,
       "cbsPopulationSum": 514623,
       "cbsPopulationCityCount": 68,
       "topStreetNames": [
@@ -2457,7 +2457,7 @@
         {
           "code": 2710,
           "nameHe": "אום אל-פחם",
-          "streetCount": 475
+          "streetCount": 474
         },
         {
           "code": 7800,
@@ -6678,9 +6678,9 @@
     {
       "regionCode": 73,
       "regionName": "טול כרם",
-      "cityCount": 25,
-      "citiesWithStreets": 25,
-      "streetCount": 908,
+      "cityCount": 26,
+      "citiesWithStreets": 26,
+      "streetCount": 909,
       "cbsPopulationSum": 100254,
       "cbsPopulationCityCount": 20,
       "topStreetNames": [
@@ -6820,6 +6820,11 @@
           "code": 3712,
           "nameHe": "ענב",
           "streetCount": 2
+        },
+        {
+          "code": 3931,
+          "nameHe": "אסנת",
+          "streetCount": 1
         },
         {
           "code": 3642,
@@ -7104,9 +7109,9 @@
     {
       "regionCode": 76,
       "regionName": "בית לחם",
-      "cityCount": 20,
-      "citiesWithStreets": 20,
-      "streetCount": 604,
+      "cityCount": 22,
+      "citiesWithStreets": 22,
+      "streetCount": 606,
       "cbsPopulationSum": 143735,
       "cbsPopulationCityCount": 15,
       "topStreetNames": [
@@ -7238,8 +7243,18 @@
           "streetCount": 1
         },
         {
+          "code": 3933,
+          "nameHe": "משואות הר",
+          "streetCount": 1
+        },
+        {
           "code": 3865,
           "nameHe": "משמר יהודה",
+          "streetCount": 1
+        },
+        {
+          "code": 3932,
+          "nameHe": "עדולם",
           "streetCount": 1
         },
         {
@@ -7548,9 +7563,9 @@
     {
       "regionCode": 71,
       "regionName": "ג'נין",
-      "cityCount": 14,
-      "citiesWithStreets": 14,
-      "streetCount": 130,
+      "cityCount": 20,
+      "citiesWithStreets": 20,
+      "streetCount": 136,
       "cbsPopulationSum": 4318,
       "cbsPopulationCityCount": 5,
       "topStreetNames": [
@@ -7622,6 +7637,26 @@
           "streetCount": 9
         },
         {
+          "code": 3926,
+          "nameHe": "אבנר",
+          "streetCount": 1
+        },
+        {
+          "code": 3927,
+          "nameHe": "אחינועם",
+          "streetCount": 1
+        },
+        {
+          "code": 3925,
+          "nameHe": "בשם",
+          "streetCount": 1
+        },
+        {
+          "code": 3930,
+          "nameHe": "גבע שומרון",
+          "streetCount": 1
+        },
+        {
           "code": 3758,
           "nameHe": "גנים",
           "streetCount": 1
@@ -7632,8 +7667,18 @@
           "streetCount": 1
         },
         {
+          "code": 3928,
+          "nameHe": "טובים",
+          "streetCount": 1
+        },
+        {
           "code": 3873,
           "nameHe": "טל מנשה",
+          "streetCount": 1
+        },
+        {
+          "code": 3929,
+          "nameHe": "יהודית",
           "streetCount": 1
         },
         {
@@ -7671,9 +7716,9 @@
     {
       "regionCode": 75,
       "regionName": "ירדן (יריחו)",
-      "cityCount": 38,
-      "citiesWithStreets": 38,
-      "streetCount": 105,
+      "cityCount": 39,
+      "citiesWithStreets": 39,
+      "streetCount": 106,
       "cbsPopulationSum": 14487,
       "cbsPopulationCityCount": 29,
       "topStreetNames": [
@@ -7757,6 +7802,11 @@
         {
           "code": 3598,
           "nameHe": "ארגמן",
+          "streetCount": 1
+        },
+        {
+          "code": 3934,
+          "nameHe": "ארמונות",
           "streetCount": 1
         },
         {

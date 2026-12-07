@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T02:24:20.036Z",
+  "generatedAt": "2026-12-06T13:35:57.154Z",
   "source": {
     "resourceId": "d47a54ff-87f0-44b3-b33a-f284c0c38e5a",
     "packageTitle": "יישובים בישראל - קובצי יישובים",
@@ -9,9 +9,9 @@
     "note": "מעמד מוניציפלי, צורת יישוב, אוכלוסייה ארעית ומיקום משוער מקובץ היישובים של הלמ״ס — לא כלול ברשימת הישובים של רשות האוכלוסין בחבילת npm. מונה רק יישובים שמופיעים גם ב־@il-address/data."
   },
   "match": {
-    "packageCityCount": 1317,
+    "packageCityCount": 1327,
     "matchedCount": 1264,
-    "missingCbsCount": 53
+    "missingCbsCount": 63
   },
   "municipalBuckets": [
     {
@@ -111,7 +111,7 @@
     {
       "bucket": "עירייה",
       "count": 82,
-      "streetCount": 39249,
+      "streetCount": 39248,
       "topStreetNames": [
         {
           "nameHe": "הגפן",
@@ -257,7 +257,7 @@
       "subDistrictName": "חדרה",
       "districtNameCbs": "חיפה",
       "cityCount": 69,
-      "streetCount": 4482,
+      "streetCount": 4481,
       "populationSum": 514829
     },
     {
@@ -1440,7 +1440,7 @@
       "labelHe": "עיר בדואית (5,000+)",
       "shortLabelHe": "עיר (ערבית/בדואית)",
       "countInPackage": 3,
-      "streetCount": 1610,
+      "streetCount": 1609,
       "topStreetNames": [
         {
           "nameHe": "אבו חניפה",

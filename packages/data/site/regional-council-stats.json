@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T02:24:20.036Z",
+  "generatedAt": "2026-12-06T13:35:57.154Z",
   "summary": {
     "unaffiliatedCount": 233,
     "regionalCouncilCount": 54,
@@ -449,8 +449,8 @@
       "councilName": "שומרון",
       "regionName": "ג'נין",
       "cityCount": 48,
-      "citiesWithStreets": 42,
-      "streetCount": 442,
+      "citiesWithStreets": 48,
+      "streetCount": 448,
       "cbsPopulationSum": 46698,
       "cbsPopulationCityCount": 25,
       "topStreetNames": [
@@ -629,6 +629,18 @@
           "regionName": "טול כרם"
         },
         {
+          "code": 3926,
+          "nameHe": "אבנר",
+          "streetCount": 1,
+          "regionName": "ג'נין"
+        },
+        {
+          "code": 3927,
+          "nameHe": "אחינועם",
+          "streetCount": 1,
+          "regionName": "ג'נין"
+        },
+        {
           "code": 3762,
           "nameHe": "איתמר",
           "streetCount": 1,
@@ -639,6 +651,18 @@
           "nameHe": "אסיף",
           "streetCount": 1,
           "regionName": "שכם"
+        },
+        {
+          "code": 3931,
+          "nameHe": "אסנת",
+          "streetCount": 1,
+          "regionName": "טול כרם"
+        },
+        {
+          "code": 3925,
+          "nameHe": "בשם",
+          "streetCount": 1,
+          "regionName": "ג'נין"
         },
         {
           "code": 3758,
@@ -659,8 +683,20 @@
           "regionName": "טול כרם"
         },
         {
+          "code": 3928,
+          "nameHe": "טובים",
+          "streetCount": 1,
+          "regionName": "ג'נין"
+        },
+        {
           "code": 3873,
           "nameHe": "טל מנשה",
+          "streetCount": 1,
+          "regionName": "ג'נין"
+        },
+        {
+          "code": 3929,
+          "nameHe": "יהודית",
           "streetCount": 1,
           "regionName": "ג'נין"
         },
@@ -747,42 +783,6 @@
           "nameHe": "שירה",
           "streetCount": 1,
           "regionName": "טול כרם"
-        },
-        {
-          "code": 3926,
-          "nameHe": "אבנר",
-          "streetCount": 0,
-          "regionName": "ג'נין"
-        },
-        {
-          "code": 3927,
-          "nameHe": "אחינועם",
-          "streetCount": 0,
-          "regionName": "ג'נין"
-        },
-        {
-          "code": 3931,
-          "nameHe": "אסנת",
-          "streetCount": 0,
-          "regionName": "טול כרם"
-        },
-        {
-          "code": 3925,
-          "nameHe": "בשם",
-          "streetCount": 0,
-          "regionName": "ג'נין"
-        },
-        {
-          "code": 3928,
-          "nameHe": "טובים",
-          "streetCount": 0,
-          "regionName": "ג'נין"
-        },
-        {
-          "code": 3929,
-          "nameHe": "יהודית",
-          "streetCount": 0,
-          "regionName": "ג'נין"
         }
       ]
     },
@@ -791,8 +791,8 @@
       "councilName": "מטה בנימין",
       "regionName": "ראמאללה",
       "cityCount": 44,
-      "citiesWithStreets": 43,
-      "streetCount": 913,
+      "citiesWithStreets": 44,
+      "streetCount": 914,
       "cbsPopulationSum": 79069,
       "cbsPopulationCityCount": 29,
       "topStreetNames": [
@@ -1025,6 +1025,12 @@
           "regionName": "ראמאללה"
         },
         {
+          "code": 3934,
+          "nameHe": "ארמונות",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
           "code": 3862,
           "nameHe": "גבעות הרואה",
           "streetCount": 1,
@@ -1095,12 +1101,6 @@
           "nameHe": "שבות רחל",
           "streetCount": 1,
           "regionName": "ראמאללה"
-        },
-        {
-          "code": 3934,
-          "nameHe": "ארמונות",
-          "streetCount": 0,
-          "regionName": "ירדן (יריחו)"
         }
       ]
     },
@@ -4283,8 +4283,8 @@
       "councilName": "גוש עציון",
       "regionName": "בית לחם",
       "cityCount": 24,
-      "citiesWithStreets": 21,
-      "streetCount": 202,
+      "citiesWithStreets": 24,
+      "streetCount": 205,
       "cbsPopulationSum": 27839,
       "cbsPopulationCityCount": 14,
       "topStreetNames": [
@@ -4421,14 +4421,32 @@
           "regionName": "בית לחם"
         },
         {
+          "code": 3930,
+          "nameHe": "גבע שומרון",
+          "streetCount": 1,
+          "regionName": "ג'נין"
+        },
+        {
           "code": 3783,
           "nameHe": "גבעות",
           "streetCount": 1,
           "regionName": "בית לחם"
         },
         {
+          "code": 3933,
+          "nameHe": "משואות הר",
+          "streetCount": 1,
+          "regionName": "בית לחם"
+        },
+        {
           "code": 3865,
           "nameHe": "משמר יהודה",
+          "streetCount": 1,
+          "regionName": "בית לחם"
+        },
+        {
+          "code": 3932,
+          "nameHe": "עדולם",
           "streetCount": 1,
           "regionName": "בית לחם"
         },
@@ -4454,24 +4472,6 @@
           "code": 3563,
           "nameHe": "תקוע",
           "streetCount": 1,
-          "regionName": "בית לחם"
-        },
-        {
-          "code": 3930,
-          "nameHe": "גבע שומרון",
-          "streetCount": 0,
-          "regionName": "ג'נין"
-        },
-        {
-          "code": 3933,
-          "nameHe": "משואות הר",
-          "streetCount": 0,
-          "regionName": "בית לחם"
-        },
-        {
-          "code": 3932,
-          "nameHe": "עדולם",
-          "streetCount": 0,
           "regionName": "בית לחם"
         }
       ]
