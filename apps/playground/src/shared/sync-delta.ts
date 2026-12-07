@@ -1,4 +1,5 @@
 import syncDelta from "@il-address/site-data/sync-delta-latest.json";
+import { syncDeltasByDate } from "@il-address/site-data/sync-deltas-index";
 import type { ChangelogRenderOptions } from "./changelog-render";
 
 export type SyncStreetDelta = {
@@ -49,10 +50,17 @@ export function renderNewBadge(title = "נוסף בסנכרון האחרון"): 
   return `<span class="badge-new" title="${title}">חדש</span>`;
 }
 
-export function changelogStreetsOptionsForDate(entryDate: string): ChangelogRenderOptions | undefined {
-  if (entryDate !== delta.syncDate) return undefined;
+function changelogOptionsFromDelta(archived: SyncDeltaLatest): ChangelogRenderOptions {
   return {
-    streetsAddedByCity: delta.streetsAddedByCity,
-    streetsRemovedByCity: delta.streetsRemovedByCity ?? {},
+    streetsAddedByCity: archived.streetsAddedByCity,
+    streetsRemovedByCity: archived.streetsRemovedByCity ?? {},
   };
+}
+
+export function changelogStreetsOptionsForDate(entryDate: string): ChangelogRenderOptions | undefined {
+  const archived =
+    (syncDeltasByDate[entryDate] as SyncDeltaLatest | undefined) ??
+    (entryDate === delta.syncDate ? delta : undefined);
+  if (!archived) return undefined;
+  return changelogOptionsFromDelta(archived);
 }

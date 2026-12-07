@@ -37,7 +37,7 @@ Fetches use paginated `datastore_search` (32k page size — CKAN’s cap) with `
 | `generated/street-loader.js` | Lazy loader map (`cityCode → import(...)`) |
 | `manifest.json` | CKAN `lastModified`, record counts, build timestamp |
 
-**Not on npm** — committed under `site/` for the [playground](https://il-address.netlify.app) only: `CHANGELOG.md`, `region-stats.json`, `regional-council-stats.json`, `settlement-type-stats.json`, `street-name-index.json`, `sync-delta-latest.json`. CBS (הלמ״ס): daily `check:cbs` in GitHub Actions refreshes these when CKAN changes; locally `pnpm fetch:cbs` then `pnpm stats:streets`. See [`site/README.md`](./site/README.md).
+**Not on npm** — committed under `site/` for the [playground](https://il-address.netlify.app) only: `CHANGELOG.md`, `region-stats.json`, `regional-council-stats.json`, `settlement-type-stats.json`, `street-name-index.json`, `sync-delta-latest.json`, `sync-deltas/*.json`. CBS (הלמ״ס): daily `check:cbs` in GitHub Actions refreshes these when CKAN changes; locally `pnpm fetch:cbs` then `pnpm stats:streets`. See [`site/README.md`](./site/README.md).
 
 ## Data shapes
 

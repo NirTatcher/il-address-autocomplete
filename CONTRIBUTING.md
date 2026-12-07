@@ -70,7 +70,7 @@ Page views use the real URL (pathname, query, hash), not under `event/`.
 
 **SEO:** `setPageSeo` sets description, Open Graph, and Twitter cards. FAQ JSON-LD uses plain text (`plainTextForJsonLd`); visible FAQ HTML may still include links. React/Vanilla demos use `noindex, follow`.
 
-**Site artifacts (not npm):** after data changes, full `data:build` writes `packages/data/site/` — changelog, region/street explore stats, sync street deltas. Playground imports them via `@il-address/site-data/...`.
+**Site artifacts (not npm):** after data changes, full `data:build` writes `packages/data/site/` — changelog, region/street explore stats, `sync-delta-latest.json` plus `sync-deltas/{date}.json` per content sync. Backfill history: `pnpm --filter @il-address/data backfill:sync-deltas`. Playground imports via `@il-address/site-data/...`.
 
 ### Validation
 

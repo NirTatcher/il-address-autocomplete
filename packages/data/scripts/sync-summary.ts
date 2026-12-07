@@ -185,108 +185,32 @@ export function buildSyncChangeBullets(input: SyncSummaryInput): string {
     );
   }
 
-  lines.push(
-    ...buildRegionSummaryMarkdown(
-      countChanges,
-      gainedStreets,
-      citiesAdded,
-      byCode,
-      nextStreetCountByCity,
-    ),
-  );
+  lines.push(...buildNewCitiesByRegionMarkdown(citiesAdded, byCode));
 
   return lines.join("\n");
 }
 
-function buildRegionSummaryMarkdown(
-  countChanges: { code: number; before: number; after: number }[],
-  gainedStreets: number[],
+/** Region grouping for new cities only — regional/top street rollups live in playground sync-stats UI. */
+function buildNewCitiesByRegionMarkdown(
   citiesAdded: number[],
   byCode: Map<number, BuiltCity>,
-  streetCountByCity: Record<string, number>,
 ): string[] {
-  const deltas: { code: number; delta: number }[] = [];
+  if (citiesAdded.length === 0) return [];
 
-  for (const row of countChanges) {
-    deltas.push({ code: row.code, delta: row.after - row.before });
+  const out: string[] = ["", "### ערים חדשות לפי מחוז"];
+  const addedByRegion = new Map<string, string[]>();
+  for (const code of citiesAdded) {
+    const city = byCode.get(code);
+    const region = city?.regionName ?? "לא ידוע";
+    const name = city?.nameHe ?? String(code);
+    const list = addedByRegion.get(region) ?? [];
+    list.push(name);
+    addedByRegion.set(region, list);
   }
-  for (const code of gainedStreets) {
-    deltas.push({ code, delta: streetCountByCity[String(code)] ?? 0 });
-  }
-
-  if (deltas.length === 0 && citiesAdded.length === 0) return [];
-
-  const regionMap = new Map<
-    string,
-    { streetDelta: number; cities: Set<number> }
-  >();
-
-  for (const { code, delta } of deltas) {
-    if (delta <= 0) continue;
-    const region = byCode.get(code)?.regionName ?? "לא ידוע";
-    const bucket = regionMap.get(region) ?? {
-      streetDelta: 0,
-      cities: new Set<number>(),
-    };
-    bucket.streetDelta += delta;
-    bucket.cities.add(code);
-    regionMap.set(region, bucket);
-  }
-
-  const regions = [...regionMap.entries()]
-    .map(([regionName, value]) => ({
-      regionName,
-      streetDelta: value.streetDelta,
-      cityCount: value.cities.size,
-    }))
-    .sort((a, b) => b.streetDelta - a.streetDelta);
-
-  const topCities = deltas
-    .filter((row) => row.delta > 0)
-    .map((row) => ({
-      code: row.code,
-      delta: row.delta,
-      nameHe: byCode.get(row.code)?.nameHe ?? String(row.code),
-      regionName: byCode.get(row.code)?.regionName ?? "לא ידוע",
-    }))
-    .sort((a, b) => b.delta - a.delta);
-
-  const out: string[] = [];
-
-  if (regions.length > 0) {
-    out.push("", "### ריכוז לפי מחוז");
-    for (const region of regions.slice(0, 12)) {
-      out.push(
-        `- מחוז ${region.regionName}: +${region.streetDelta} רחובות · ${region.cityCount} יישובים`,
-      );
-    }
-  }
-
-  if (topCities.length > 0) {
-    out.push("", "### יישובים עם הכי הרבה רחובות חדשים");
-    for (const city of topCities.slice(0, 12)) {
-      out.push(
-        `- ${city.nameHe} (מחוז ${city.regionName}): +${city.delta} רחובות`,
-      );
-    }
-  }
-
-  if (citiesAdded.length > 0) {
-    out.push("", "### ערים חדשות לפי מחוז");
-    const addedByRegion = new Map<string, string[]>();
-    for (const code of citiesAdded) {
-      const city = byCode.get(code);
-      const region = city?.regionName ?? "לא ידוע";
-      const name = city?.nameHe ?? String(code);
-      const list = addedByRegion.get(region) ?? [];
-      list.push(name);
-      addedByRegion.set(region, list);
-    }
-    for (const [region, names] of [...addedByRegion.entries()].sort((a, b) =>
-      a[0].localeCompare(b[0], "he"),
-    )) {
-      out.push(`- מחוז ${region}: ${names.join(", ")}`);
-    }
+  for (const [region, names] of [...addedByRegion.entries()].sort((a, b) =>
+    a[0].localeCompare(b[0], "he"),
+  )) {
+    out.push(`- מחוז ${region}: ${names.join(", ")}`);
   }
 
   return out;
