@@ -8,6 +8,14 @@ describe("fixGovHebrewParens", () => {
     expect(fixGovHebrewParens("תל אביב (יפו)")).toBe("תל אביב (יפו)");
     expect(fixGovHebrewParens("ירדן )יריחו(")).toBe("ירדן (יריחו)");
   });
+
+  it("keeps adjacent logical parentheticals separate", () => {
+    expect(fixGovHebrewParens("סואעד (כמאנה) (שבט)")).toBe("סואעד (כמאנה) (שבט)");
+  });
+
+  it("repairs names merged by the old whitespace-only ) ( rule", () => {
+    expect(fixGovHebrewParens("סואעד (כמאנה( )שבט)")).toBe("סואעד (כמאנה) (שבט)");
+  });
 });
 
 describe("normalizeHebrew", () => {

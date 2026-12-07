@@ -9,7 +9,11 @@ const FINAL_LETTER_MAP: Record<string, string> = {
 
 /** Gov street rows often store RTL parentheticals as )text( — normalize to logical (text). */
 export function fixGovHebrewParens(value: string): string {
-  return value.replace(/\)([^()]*)\(/g, "($1)");
+  // Undo mistaken merge when two logical clauses were ") (" → "( )" (e.g. סואעד (כמאנה) (שבט)).
+  const repaired = value.replace(/\(([^()]+)\( \)([^()]+)\)/g, "($1) ($2)");
+  return repaired.replace(/\)([^()]*)\(/g, (match, inner: string) =>
+    /\S/.test(inner) ? `(${inner})` : match,
+  );
 }
 
 export function normalizeHebrew(value: string): string {
