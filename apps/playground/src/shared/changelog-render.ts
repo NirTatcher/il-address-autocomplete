@@ -197,8 +197,14 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
   let gainedRows: string[] | null = null;
   let addedChips: string[] | null = null;
 
-  type Section = "summary" | "count" | "added" | "gained" | "other";
+  type Section = "summary" | "count" | "added" | "gained" | "other" | "skip";
   let section: Section = "summary";
+
+  const isRedundantStatsSection = (title: string): boolean =>
+    title.includes("ריכוז לפי מחוז") ||
+    title.includes("יישובים עם הכי הרבה רחובות חדשים") ||
+    title.includes("Regional rollup") ||
+    title.includes("Top localities");
 
   const closeList = () => {
     if (inList) {
@@ -255,6 +261,10 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
     if (trimmed.startsWith("### ")) {
       startSection();
       const title = trimmed.slice(4);
+      if (isRedundantStatsSection(title)) {
+        section = "skip";
+        continue;
+      }
       const countMatch = title.match(/^(.+?) \((\d+)\)$/);
       const heading = countMatch
         ? `${escapeHtml(displayHebrew(countMatch[1]!))} <span class="changelog-section__count">${countMatch[2]}</span>`
@@ -283,6 +293,8 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
       parts.push(`<h3 class="changelog-section__title">${heading}</h3>`);
       continue;
     }
+
+    if (section === "skip") continue;
 
     if (trimmed.startsWith("- ")) {
       const bullet = trimmed.slice(2);

@@ -355,7 +355,12 @@ async function main(): Promise<void> {
       const cityCode = Number(key);
       const before = previousBuilt.streetCountByCity[key] ?? 0;
       const after = streetCountByCity[key] ?? 0;
-      if (after > before) changedCodes.add(cityCode);
+      if (after !== before) changedCodes.add(cityCode);
+    }
+    for (const key of Object.keys(previousBuilt.streetCountByCity)) {
+      if (streetCountByCity[key] === undefined) {
+        changedCodes.add(Number(key));
+      }
     }
     for (const cityCode of changedCodes) {
       try {

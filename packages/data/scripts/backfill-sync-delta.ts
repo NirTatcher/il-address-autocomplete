@@ -1,6 +1,6 @@
 /**
- * One-off: rebuild sync-delta-latest.json by diffing street files at two git refs
- * (default: v1.0.3 → current working tree).
+ * Debug helper: rebuild sync-delta-latest.json between two git refs (default: v1.0.3 → HEAD).
+ * For full changelog history use `pnpm backfill:sync-deltas` instead.
  */
 import { execSync } from "node:child_process";
 import path from "node:path";
