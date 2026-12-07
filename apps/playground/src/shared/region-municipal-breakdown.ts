@@ -6,8 +6,6 @@ import {
 import { formatNumber } from "./dataset-insights";
 import { displayHebrew } from "./hebrew-display";
 import { citySettlementTypeMeta } from "./settlement-type-urls";
-import { UI_LAMAS } from "./data-source-copy";
-
 const BUCKET_ORDER = [
   "עירייה",
   "מועצה מקומית",
@@ -81,7 +79,7 @@ export function formatRegionMunicipalBreakdownSentence(
   if (breakdown.matchedCount === 0 || !breakdown.buckets.length) return "";
 
   const parts = breakdown.buckets.map((b) => bucketPhrase(b.bucket, b.count));
-  let text = `לפי מעמד מוניציפלי (${UI_LAMAS}) במחוז ${regionNameHe}: ${parts.join(", ")}`;
+  let text = `לפי סיווג הלמ״ס במחוז ${regionNameHe}: ${parts.join(", ")}`;
   if (breakdown.distinctRegionalCouncils > 0) {
     text += ` · ${formatNumber(breakdown.distinctRegionalCouncils)} מועצות אזוריות שונות ברשימת הישובים עם יישובים במחוז`;
   }
@@ -116,7 +114,7 @@ export function pushRegionMunicipalInsightChips(
 
   if (breakdown.distinctRegionalCouncils > 0) {
     items.push(
-      `<li><span class="insight-chips__label">מועצות ברשימה</span> <span class="insight-chips__meta" title="שדה Regional_Council — מספר מועצות אזוריות שונות עם יישוב במחוז">${formatNumber(breakdown.distinctRegionalCouncils)}</span> <span class="hint insight-chips__source"><a href="/councils.html">רשימת מועצות</a></span></li>`,
+      `<li><span class="insight-chips__label">מועצות ברשימה</span> <span class="insight-chips__meta" title="מספר מועצות אזוריות שונות עם יישוב במחוז — לפי רשימת הישובים">${formatNumber(breakdown.distinctRegionalCouncils)}</span> <span class="hint insight-chips__source"><a href="/councils.html">רשימת מועצות</a></span></li>`,
     );
   }
 }

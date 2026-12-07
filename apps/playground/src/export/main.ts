@@ -41,14 +41,14 @@ app.innerHTML = `${renderDemoNav("export")}
   ])}
   <section class="card export-panel">
     <h1>ייצוא נתונים</h1>
-    <p class="section-lead">הורדת קבצים מהמאגר; הסיכום למטה מתאר מה זמין לייצוא.</p>
+    <p class="section-lead">הורדת רשימת יישובים ורחובות בישראל מהמאגר המסונכרן — לפי האפשרויות למטה.</p>
     ${exportSummaryHtml}
     <div class="help-box">
-      <h2 class="help-box__title">מה מתאים לי?</h2>
+      <h2 class="help-box__title">איזה קובץ להוריד?</h2>
       <ul class="help-box__list">
-        <li><strong>כל הישובים</strong> — קובץ קל: שם, קוד ישוב ומחוז. מתאים לרשימות ישובים בלבד.</li>
-        <li><strong>ישובים ורחובות</strong> — שורה לכל רחוב בכל הארץ (או מחוז שנבחר). קובץ גדול; ל־Excel/BI.</li>
-        <li><strong>רחובות בישוב אחד</strong> — כמו הטבלה בעמוד היישוב, עם כינויים, בפורמט שתבחרו.</li>
+        <li><strong>רשימת יישובים בישראל</strong> — שם, קוד ישוב ומחוז. קובץ קל ל-Excel ורשימות.</li>
+        <li><strong>יישובים ורחובות</strong> — שורה לכל רחוב (כל הארץ או מחוז אחד). מתאים ל-BI ולמיפוי.</li>
+        <li><strong>רחובות בישוב אחד</strong> — כמו בעמוד היישוב, כולל כינויים.</li>
       </ul>
       <p class="hint">CSV ו־JSON כוללים <strong>קוד מחוז</strong>. פורמט טקסט — שורות פשוטות ללא כותרות עמודות מלאות.</p>
     </div>
@@ -116,10 +116,10 @@ injectJsonLd([
   {
     "@type": "FAQPage",
     mainEntity: [
-      pageSummaryFaqEntity("מה ניתן לייצא מהמאגר?", exportSummary.quote),
+      pageSummaryFaqEntity("איך מורידים רשימת יישובים ורחובות בישראל?", exportSummary.quote),
       pageSummaryFaqEntity(
-        "באילו פורמטים?",
-        "CSV (Excel), JSON מלא עם קודי מחוז וישוב, או טקסט — שורה לכל רשומה.",
+        "באילו פורמטים אפשר לייצא?",
+        "CSV ל-Excel, JSON עם קודי מחוז וישוב, או קובץ טקסט — שורה לכל רשומה.",
       ),
     ],
   },

@@ -242,13 +242,13 @@ export function renderCatalogFilterSummaryHtml(ctx: CatalogSummaryContext): stri
     facts.push({ term: "מקור סוג", value: lamasLocalitiesSourceLine() });
   }
   if (ctx.councilFilter > 0) {
-    facts.push({ term: "מקור מועצה", value: "שדה Regional_Council ב־data.gov.il" });
+    facts.push({ term: "מקור מועצה", value: "שיוך למועצה אזורית ב־data.gov.il" });
   }
   const populationHint = catalogScopePopulationHint(ctx);
   const chips = renderCatalogScopeInsightChips(ctx);
   const gaps = renderLamasPopulationGapNotice(ctx.cities);
   const hintBase =
-    'ניסוח זה מתאר את המאגר באתר זה בלבד · <a href="/settlement-types.html">סוגי יישוב</a> · <a href="/">שכבות מידע</a>';
+    '<a href="/settlement-types.html">סוגי יישוב</a> · <a href="/">מקורות ושכבות</a> · <a href="/export.html">ייצוא</a>';
   const hint = populationHint ? `${populationHint} · ${hintBase}` : hintBase;
 
   return `${renderPageSectionSummary({

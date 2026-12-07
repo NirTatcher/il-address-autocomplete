@@ -1,4 +1,5 @@
 import syncDelta from "@il-address/site-data/sync-delta-latest.json";
+import type { ChangelogRenderOptions } from "./changelog-render";
 
 export type SyncStreetDelta = {
   code: number;
@@ -9,6 +10,7 @@ export type SyncDeltaLatest = {
   syncDate: string;
   citiesAdded: number[];
   streetsAddedByCity: Record<string, SyncStreetDelta[]>;
+  streetsRemovedByCity?: Record<string, SyncStreetDelta[]>;
 };
 
 const delta = syncDelta as SyncDeltaLatest;
@@ -31,6 +33,10 @@ export function streetsAddedInCity(cityCode: number): SyncStreetDelta[] {
   return delta.streetsAddedByCity[String(cityCode)] ?? [];
 }
 
+export function streetsRemovedInCity(cityCode: number): SyncStreetDelta[] {
+  return delta.streetsRemovedByCity?.[String(cityCode)] ?? [];
+}
+
 export function newStreetCodesInCity(cityCode: number): Set<number> {
   return new Set(streetsAddedInCity(cityCode).map((s) => s.code));
 }
@@ -43,9 +49,10 @@ export function renderNewBadge(title = "נוסף בסנכרון האחרון"): 
   return `<span class="badge-new" title="${title}">חדש</span>`;
 }
 
-export function changelogStreetsOptionsForDate(entryDate: string):
-  | { streetsAddedByCity: SyncDeltaLatest["streetsAddedByCity"] }
-  | undefined {
+export function changelogStreetsOptionsForDate(entryDate: string): ChangelogRenderOptions | undefined {
   if (entryDate !== delta.syncDate) return undefined;
-  return { streetsAddedByCity: delta.streetsAddedByCity };
+  return {
+    streetsAddedByCity: delta.streetsAddedByCity,
+    streetsRemovedByCity: delta.streetsRemovedByCity ?? {},
+  };
 }

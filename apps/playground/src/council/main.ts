@@ -80,7 +80,7 @@ function renderCouncilList(file: CouncilStatsFile): string {
   ])}
   <section class="card">
     <h1>מועצות אזוריות במאגר</h1>
-    <p class="section-lead">שיוך לפי שדה המועצה האזורית ברשימת הישובים (data.gov.il). לסוג יישוב (עירייה, קיבוץ): <a href="/settlement-types.html">סוגי יישוב</a>.</p>
+    <p class="section-lead">שיוך יישובים למועצה אזורית לפי רשימת הישובים ב-data.gov.il. לעירייה, קיבוץ ומושב: <a href="/settlement-types.html">סוגי יישוב</a>.</p>
     ${listSummary}
     <div class="table-wrap">
       <table class="data-table">
@@ -160,9 +160,9 @@ function renderCouncilDetail(council: CouncilWithStreetLeaders): string {
       <label class="field field--inline">
         <span class="label">מיון</span>
         <select id="council-cities-sort" class="input">
-          <option value="streets-desc" selected>רחובות (גבוה → נמוך)</option>
-          <option value="population-desc">תושבים (גבוה → נמוך)</option>
-          <option value="population-asc">תושבים (נמוך → גבוה)</option>
+          <option value="streets-desc" selected>רחובות (גבוה ← נמוך)</option>
+          <option value="population-desc">תושבים (גבוה ← נמוך)</option>
+          <option value="population-asc">תושבים (נמוך ← גבוה)</option>
           <option value="name">שם ישוב</option>
         </select>
       </label>
@@ -273,7 +273,7 @@ if (selected) {
     },
     {
       "@type": "FAQPage",
-      mainEntity: [pageSummaryFaqEntity("כמה מועצות אזוריות ויישובים במאגר?", listBuilt.quote)],
+      mainEntity: [pageSummaryFaqEntity("כמה מועצות אזוריות יש וכמה יישובים תחת מועצה?", listBuilt.quote)],
     },
   ]);
 }

@@ -33,17 +33,13 @@ This fetches from CKAN into `packages/data/raw/` and rebuilds `packages/data/gen
 
 ### Automated sync
 
-- **`data-sync-poll`** — daily (~04:17 UTC): calls `pnpm --filter @il-address/data check:ckan` (CKAN vs `manifest.json`). Runs full fetch/build/PR only when gov.il `last_modified` or record counts differ.
-- **`data-sync`** — Sunday + Wednesday (~03:17 UTC) backup; scheduled runs skip the heavy download when already in sync.
+- **`data-sync`** (two jobs, daily ~04:17 UTC):
+  - **Gov cities/streets** — `check:ckan` vs `manifest.json`; fetch + build when stale; PR when `generated/` content changes.
+  - **CBS / הלמ״ס** — `check:cbs` vs `site/settlement-type-stats.json`; `fetch:cbs` + `stats:streets` when stale; PR for `packages/data/site/*` only.
 
-Both workflows:
+Review and merge PRs — nothing is auto-published to npm.
 
-1. Fetches fresh data from data.gov.il
-2. Rebuilds generated JSON
-3. Runs validation and tests
-4. Opens a PR **only if city/street JSON changed** (not for `lastModified` / `generatedAt`-only updates)
-
-Review and merge the PR — nothing is auto-published to npm.
+Manual refresh: `pnpm data:sync` (gov) or `pnpm --filter @il-address/data fetch:cbs` then `stats:streets` (הלמ״ס site stats).
 
 ### Demo deploy (Netlify)
 
@@ -68,8 +64,11 @@ Custom **events** (path prefix `event/`, `event: true` in GoatCounter):
 | Street | `event/street/jump-search` | Street hub jump-to-name search |
 | Changelog | `event/changes/copy/{YYYY-MM-DD}` | Copy full markdown entry |
 | Demo | `event/demo/{react\|vanilla}/address/{cityCode}/{streetCode}` | Picked city + street in demo |
+| Catalog search | `event/catalog/search/{home\|catalog}/…` | Home hero submit or catalog search (≥2 chars, once per distinct query) |
 
 Page views use the real URL (pathname, query, hash), not under `event/`.
+
+**SEO:** `setPageSeo` sets description, Open Graph, and Twitter cards. FAQ JSON-LD uses plain text (`plainTextForJsonLd`); visible FAQ HTML may still include links. React/Vanilla demos use `noindex, follow`.
 
 **Site artifacts (not npm):** after data changes, full `data:build` writes `packages/data/site/` — changelog, region/street explore stats, sync street deltas. Playground imports them via `@il-address/site-data/...`.
 

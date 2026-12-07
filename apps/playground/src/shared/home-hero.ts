@@ -3,11 +3,12 @@ import { CKAN_CATALOG } from "./sources";
 
 export function renderHomeHero(): string {
   return `<header class="hero home-hero">
-    <p class="eyebrow">מאגר פתוח + ספריית קוד</p>
+    <p class="eyebrow">מאגר רשמי לעיון וייצוא</p>
     <h1>מחוזות, ערים ורחובות בישראל</h1>
     <p class="subtitle">
-      נתונים רשמיים מ־<a href="${CKAN_CATALOG}" target="_blank" rel="noreferrer">data.gov.il</a>,
-      מסונכרנים אוטומטית — לעיון, לייצוא ולהטמעה ב־<code dir="ltr">@il-address/core</code>.
+      נתונים מ־<a href="${CKAN_CATALOG}" target="_blank" rel="noreferrer">data.gov.il</a>,
+      מסונכרנים אוטומטית — לחיפוש יישוב, לרשימות רחובות ולייצוא.
+      <a class="home-hero__dev-link" href="${DEVELOPERS_PATH}">בונים טופס? ספרייה למפתחים</a>
     </p>
   </header>
   <section class="home-hero__actions card" aria-labelledby="home-actions-heading">
@@ -27,15 +28,15 @@ export function renderHomeHero(): string {
       </div>
     </form>
     <div class="home-hero__ctas">
-      <a class="home-hero__cta home-hero__cta--dev" href="${DEVELOPERS_PATH}">
-        <span class="home-hero__cta-kicker">למפתחים</span>
-        <span class="home-hero__cta-title">התקנה ודמו</span>
-        <span class="home-hero__cta-hint">npm · React · Vanilla</span>
+      <a class="home-hero__cta" href="/catalog.html">
+        <span class="home-hero__cta-kicker">עיון</span>
+        <span class="home-hero__cta-title">כל היישובים</span>
+        <span class="home-hero__cta-hint">סינון לפי מחוז וסוג</span>
       </a>
       <a class="home-hero__cta" href="${REACT_DEMO_PATH}">
-        <span class="home-hero__cta-kicker">דמו חי</span>
+        <span class="home-hero__cta-kicker">דמו</span>
         <span class="home-hero__cta-title">השלמה לכתובת</span>
-        <span class="home-hero__cta-hint">נסו מקלדת ועברית</span>
+        <span class="home-hero__cta-hint">מקלדת ועברית</span>
       </a>
     </div>
   </section>`;

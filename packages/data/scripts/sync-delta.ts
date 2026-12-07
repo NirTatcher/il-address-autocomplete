@@ -13,6 +13,8 @@ export type SyncDeltaLatest = {
   citiesAdded: number[];
   /** Keys are city codes; streets added vs previous built snapshot. */
   streetsAddedByCity: Record<string, SyncStreetDelta[]>;
+  /** Keys are city codes; streets removed vs previous built snapshot. */
+  streetsRemovedByCity: Record<string, SyncStreetDelta[]>;
 };
 
 function streetKeys(streets: BuiltStreet[]): Set<number> {
@@ -23,6 +25,14 @@ function diffAddedStreets(previous: BuiltStreet[], next: BuiltStreet[]): SyncStr
   const prev = streetKeys(previous);
   return next
     .filter((s) => !prev.has(s.code))
+    .map((s) => ({ code: s.code, nameHe: s.nameHe }))
+    .sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"));
+}
+
+function diffRemovedStreets(previous: BuiltStreet[], next: BuiltStreet[]): SyncStreetDelta[] {
+  const nextKeys = streetKeys(next);
+  return previous
+    .filter((s) => !nextKeys.has(s.code))
     .map((s) => ({ code: s.code, nameHe: s.nameHe }))
     .sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"));
 }
@@ -43,6 +53,7 @@ export async function computeSyncDeltaLatest(
   citiesAdded: number[],
 ): Promise<SyncDeltaLatest> {
   const streetsAddedByCity: Record<string, SyncStreetDelta[]> = {};
+  const streetsRemovedByCity: Record<string, SyncStreetDelta[]> = {};
 
   const prevCityCodes = new Set(Object.keys(previous?.streetCountByCity ?? {}).map(Number));
   const nextCityCodes = new Set(Object.keys(nextStreetCountByCity).map(Number));
@@ -51,20 +62,21 @@ export async function computeSyncDeltaLatest(
   for (const cityCode of candidateCodes) {
     const before = previous?.streetCountByCity[String(cityCode)] ?? 0;
     const after = nextStreetCountByCity[String(cityCode)] ?? 0;
-    if (after <= before) continue;
+    if (after === before) continue;
 
     const prevStreets = await loadCityStreets(cityCode);
     const nextStreets = await loadCityStreets(cityCode);
-    // After a full write, next is on disk — build calls this *before* overwrite when integrating;
-    // backfill script passes next from raw build map instead.
     const added = diffAddedStreets(prevStreets, nextStreets);
+    const removed = diffRemovedStreets(prevStreets, nextStreets);
     if (added.length > 0) streetsAddedByCity[String(cityCode)] = added;
+    if (removed.length > 0) streetsRemovedByCity[String(cityCode)] = removed;
   }
 
   return {
     syncDate,
     citiesAdded: [...citiesAdded].sort((a, b) => a - b),
     streetsAddedByCity,
+    streetsRemovedByCity,
   };
 }
 
@@ -76,21 +88,31 @@ export function computeSyncDeltaFromMaps(
   citiesAdded: number[],
 ): SyncDeltaLatest {
   const streetsAddedByCity: Record<string, SyncStreetDelta[]> = {};
+  const streetsRemovedByCity: Record<string, SyncStreetDelta[]> = {};
 
-  for (const [cityCode, nextStreets] of nextStreetsByCity) {
-    const before = previous?.streetCountByCity[String(cityCode)] ?? 0;
-    const after = nextStreets.length;
-    if (after <= before) continue;
+  const cityCodes = new Set<number>([
+    ...previousStreetsByCity.keys(),
+    ...nextStreetsByCity.keys(),
+  ]);
 
+  for (const cityCode of cityCodes) {
     const prevStreets = previousStreetsByCity.get(cityCode) ?? [];
+    const nextStreets = nextStreetsByCity.get(cityCode) ?? [];
+    const before = previous?.streetCountByCity[String(cityCode)] ?? prevStreets.length;
+    const after = nextStreets.length;
+    if (after === before && prevStreets.length === nextStreets.length) continue;
+
     const added = diffAddedStreets(prevStreets, nextStreets);
+    const removed = diffRemovedStreets(prevStreets, nextStreets);
     if (added.length > 0) streetsAddedByCity[String(cityCode)] = added;
+    if (removed.length > 0) streetsRemovedByCity[String(cityCode)] = removed;
   }
 
   return {
     syncDate,
     citiesAdded: [...citiesAdded].sort((a, b) => a - b),
     streetsAddedByCity,
+    streetsRemovedByCity,
   };
 }
 

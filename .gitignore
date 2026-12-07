@@ -9,6 +9,7 @@ packages/data/raw/streets.json
 packages/data/raw/cbs-localities.json
 packages/data/raw/*.meta.json
 packages/data/sync-summary.md
+packages/data/cbs-sync-summary.md
 packages/data/generated/street-loader.ts
 .env
 .env.*

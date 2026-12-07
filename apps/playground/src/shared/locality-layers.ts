@@ -126,8 +126,8 @@ export function renderDataLayersComparisonHtml(manifest: DataManifest): string {
   return `<section class="card" aria-labelledby="layers-heading">
     <h2 id="layers-heading">מקורות ושכבות מידע</h2>
     <p class="section-lead">
-      רשימת הישובים שמזינה את הרחובות ב־npm <strong>אינה</strong> כוללת סוג יישוב (עירייה / קיבוץ).
-      באתר מוסיפים שדות מקורות נוספים — בלי לשנות את החבילה. פירוט מצב נוכחי למעלה ב«מצב נוכחי».
+      רשימת הישובים הרשמית שמזינה את רשימות הרחובות <strong>אינה</strong> כוללת סוג יישוב (עירייה / קיבוץ).
+      באתר מוסיפים נתוני הלמ״ס לעיון — בנפרד מסנכרון הרחובות. פירוט תאריכים ב«מצב נוכחי».
     </p>
     <div class="table-wrap">
       <table class="data-table data-table--layers">
@@ -141,28 +141,28 @@ export function renderDataLayersComparisonHtml(manifest: DataManifest): string {
         </thead>
         <tbody>
           <tr>
-            <td><strong>החבילה — ישובים</strong><br><span class="hint">@il-address/data</span></td>
+            <td><strong>יישובים</strong><br><span class="hint">מסונכרן למאגר</span></td>
             <td><a href="${ckanSearchUrl(manifest.sources.cities.resourceId)}" target="_blank" rel="noreferrer">ישובים (data.gov.il)</a></td>
-            <td>סמל יישוב, שם, מחוז, ${UI_POPULATION_AUTHORITY_BUREAU}</td>
-            <td>עירייה / מו״מ / קיבוץ · רחובות</td>
+            <td>קוד ושם יישוב, מחוז, ${UI_POPULATION_AUTHORITY_BUREAU}, מועצה אזורית</td>
+            <td>סוג יישוב (עירייה / קיבוץ) · רשימת רחובות</td>
           </tr>
           <tr>
-            <td><strong>החבילה — רחובות</strong><br><span class="hint">@il-address/data</span></td>
+            <td><strong>רחובות</strong><br><span class="hint">מסונכרן למאגר</span></td>
             <td><a href="${ckanSearchUrl(manifest.sources.streets.resourceId)}" target="_blank" rel="noreferrer">רחובות וכינויים</a></td>
-            <td>רשימת רחובות רשמית לפי יישוב (כולל כינויים)</td>
+            <td>שמות רשמיים וכינויים לפי יישוב</td>
             <td>סוג יישוב · אוכלוסייה</td>
           </tr>
           <tr>
             <td><strong>מועצה אזורית</strong><br><span class="hint">${UI_SETTLEMENTS_REGISTRY}</span></td>
-            <td><code dir="ltr">Regional_Council_*</code> <span class="hint">(בטבלת ישובים)</span></td>
-            <td>שיוך למועצה אזורית או קוד 0 · <a href="/councils.html">${formatNumber(summary.regionalCouncilCount)} מועצות</a></td>
-            <td>סוג רשות (עירייה לעומת קיבוץ)</td>
+            <td>שיוך ברשימת הישובים</td>
+            <td>איזו מועצה אזורית (או ללא שיוך) · <a href="/councils.html">${formatNumber(summary.regionalCouncilCount)} מועצות</a></td>
+            <td>אינו מחליף סיווג עירייה / קיבוץ</td>
           </tr>
           <tr>
-            <td><strong>סוגי יישוב (${UI_LAMAS})</strong><br><span class="hint">אתר בלבד</span></td>
+            <td><strong>סוגי יישוב (${UI_LAMAS})</strong><br><span class="hint">העשרת אתר</span></td>
             <td><a href="${CBS_LOCALITIES_DATASET_URL}" rel="noopener" target="_blank">${UI_LAMAS_LOCALITIES_FILE} ${source.cbsYear ?? ""}</a></td>
-            <td>מעמד מוניציפלי · צורת יישוב · אומדן אוכלוסייה (ארעי) · נפה · גובה · מיקום משוער · <a href="/settlement-types.html">פירוט</a></td>
-            <td>לא geocode לרחוב · לוח זמנים נפרד מסנכרון הרחובות</td>
+            <td>סוג רשות מקומית · צורת יישוב · אומדן תושבים · נפה · גובה · מיקום משוער · <a href="/settlement-types.html">פירוט</a></td>
+            <td>לא כתובת מדויקת לרחוב · מתעדכן בנפרד מהרחובות</td>
           </tr>
         </tbody>
       </table>
@@ -200,10 +200,10 @@ export function renderDataLayersComparisonHtml(manifest: DataManifest): string {
     </div>
     ${
       c
-        ? `<p class="hint">בדיקה ${UI_SETTLEMENTS_REGISTRY} ↔ ${UI_LAMAS}: ${formatNumber(c.aligned)} תואמים; ${formatNumber(c.mismatchGovRcButCbsStandalone + c.mismatchGovNoneButCbsUnderRc)} חריגים (שדות ממקורות שונים).</p>`
+        ? `<p class="hint">השוואה רשימת יישובים ↔ הלמ״ס: ${formatNumber(c.aligned)} תואמים; ${formatNumber(c.mismatchGovRcButCbsStandalone + c.mismatchGovNoneButCbsUnderRc)} חריגים בין המקורות.</p>`
         : ""
     }
-    <p class="hint">${formatNumber(match.matchedCount)} מתוך ${formatNumber(match.packageCityCount)} יישובים במאגר עם שורה ב${UI_LAMAS_LOCALITIES_FILE}.</p>
+    <p class="hint">${formatNumber(match.matchedCount)} מתוך ${formatNumber(match.packageCityCount)} יישובים במאגר עם שורה ב־${UI_LAMAS_LOCALITIES_FILE}.</p>
   </section>`;
 }
 
@@ -244,11 +244,11 @@ export function renderCityLocalityLayersHtml(
           ? ` <span class="locality-layers__badge locality-layers__badge--warn">שונה מהמועצה ברשימת הישובים</span>`
           : "";
       items.push(
-        `<li><span class="locality-layers__key">מעמד מוניציפלי</span> ${renderCbsMunicipalStatusHtml(cbs)}${mismatchNote}</li>`,
+        `<li><span class="locality-layers__key">סוג רשות מקומית</span> ${renderCbsMunicipalStatusHtml(cbs)}${mismatchNote}</li>`,
       );
     } else if (alignedRc) {
       items.push(
-        `<li><span class="locality-layers__key">מעמד מוניציפלי</span> <span class="hint">${cbs.municipalBucket} — אותה מועצה כמו למעלה</span></li>`,
+        `<li><span class="locality-layers__key">סוג רשות מקומית</span> <span class="hint">${cbs.municipalBucket} — אותה מועצה כמו למעלה</span></li>`,
       );
     }
 
@@ -261,7 +261,7 @@ export function renderCityLocalityLayersHtml(
 
   const cbsFoot = alignedRc
     ? `<p class="hint locality-layers__foot"><a href="/settlement-types.html">סיווג הלמ״ס</a> — צורה, מעמד, אוכלוסייה ומיקום מקובץ היישובים; שיוך למועצה תואם לרשימת הישובים.</p>`
-    : `<p class="hint locality-layers__foot"><a href="/settlement-types.html">מה זה אומר?</a> — מעמד, צורה, אוכלוסייה ומיקום מקובץ היישובים; עלול להיות שונה משדה המועצה האזורית.</p>`;
+    : `<p class="hint locality-layers__foot"><a href="/settlement-types.html">מה זה אומר?</a> — סיווג, צורה, אוכלוסייה ומיקום מקובץ היישובים; עלול להיות שונה משיוך המועצה ברשימת הישובים.</p>`;
 
   return `<div class="locality-layers">
   <p class="insight-lead">קוד ישוב <span dir="ltr">${cityCode}</span> · מחוז <a href="${regionLink}">${hebrewLabelHtml(regionName)}</a> <span class="hint">(קוד ${regionCode})</span></p>
@@ -271,7 +271,7 @@ export function renderCityLocalityLayersHtml(
       <ul class="locality-layers__list">
         <li><span class="locality-layers__key">מועצה אזורית</span> ${govCouncil}</li>
       </ul>
-      <p class="hint locality-layers__foot">אין בשדות אלה עירייה, מועצה מקומית או קיבוץ.</p>
+      <p class="hint locality-layers__foot">ברשימה זו אין עירייה, מועצה מקומית או קיבוץ — רק מועצה אזורית.</p>
     </div>
     <div class="locality-layers__panel locality-layers__panel--cbs">
       <h3 class="locality-layers__title">קובץ יישובים <span class="hint">(הלמ״ס · העשרת אתר)</span></h3>

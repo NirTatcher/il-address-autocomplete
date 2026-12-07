@@ -29,6 +29,7 @@ import {
   summarizeCouncilRegions,
 } from "./council-regions";
 import { cityLamasPopulation } from "./city-lamas-population";
+import { plainTextForJsonLd } from "./page-seo";
 import { formatTopStreetLeadersSentence } from "./top-street-names";
 import {
   formatRegionMunicipalBreakdownSentence,
@@ -115,7 +116,7 @@ export function pageSummaryFaqEntity(question: string, answer: string): object {
   return {
     "@type": "Question",
     name: question,
-    acceptedAnswer: { "@type": "Answer", text: answer },
+    acceptedAnswer: { "@type": "Answer", text: plainTextForJsonLd(answer) },
   };
 }
 
@@ -125,21 +126,21 @@ export function buildCatalogHubSummary(
 ): PageSectionSummaryInput {
   const stats = summarizeCityList(cities, manifest.built.streetCountByCity);
   const date = manifest.built.generatedAtDate;
-  const quote = `רשימת היישובים במאגר זה: ${formatNumber(stats.localityCount)} יישובים מ־data.gov.il; ${formatNumber(stats.withStreets)} עם רחובות (${formatNumber(stats.streetCount)} רחובות בסך הכל). נכון ל־${date}.`;
+  const quote = `בישראל (רשימת הישובים הרשמית ב-data.gov.il) יש ${formatNumber(stats.localityCount)} יישובים במאגר; ל־${formatNumber(stats.withStreets)} מהם יש רשימת רחובות — ${formatNumber(stats.streetCount)} רחובות בסך הכל. נכון ל־${date}.`;
   const districtCount = new Set(cities.map((c) => c.regionCode)).size;
   return {
     id: "catalog-hub-summary",
-    title: "סיכום — כל היישובים",
+    title: "סיכום — יישובים בישראל",
     quote,
     facts: [
       { term: "יישובים ברשימה", value: formatNumber(stats.localityCount) },
       { term: "עם רחובות", value: formatNumber(stats.withStreets) },
       { term: "רחובות (סכום ליישובים)", value: formatNumber(stats.streetCount) },
-      { term: "מחוזות (שדה מחוז)", value: formatNumber(districtCount) },
+      { term: "מחוזות", value: formatNumber(districtCount) },
       { term: "תאריך סנכרון", value: date },
     ],
     hint:
-      'סינון: מחוז = רשימת הישובים · מועצה אזורית = שדה <code dir="ltr">Regional_Council</code> · סוג = <a href="/settlement-types.html">קובץ יישובים (הלמ״ס)</a> · <a href="/">סקירת מאגר</a>',
+      'סינון לפי מחוז או מועצה אזורית מרשימת הישובים · סוג יישוב מ<a href="/settlement-types.html">הלמ״ס</a> · <a href="/">סקירת מאגר</a>',
   };
 }
 
@@ -161,7 +162,7 @@ export function buildRegionsListSummary(generatedAtDate: string): PageSectionSum
     cbsPopSum += r.cbsPopulationSum ?? 0;
     cbsPopCities += r.cbsPopulationCityCount ?? 0;
   }
-  let quote = `במאגר מופיעים ${formatNumber(regions.length)} מחוזות (${UI_SETTLEMENTS_REGISTRY}): ${formatNumber(cityCount)} יישובים, ${formatNumber(withStreets)} עם רחובות, ${formatNumber(streetCount)} רחובות בסך הכל.`;
+  let quote = `יש ${formatNumber(regions.length)} מחוזות ב${UI_SETTLEMENTS_REGISTRY}: ${formatNumber(cityCount)} יישובים, ${formatNumber(withStreets)} עם רחובות במאגר, ${formatNumber(streetCount)} רחובות בסך הכל.`;
   const popLine = formatCbsPopulationRollupSummarySentence(
     cbsPopSum,
     cbsPopCities,
@@ -256,7 +257,7 @@ export function buildRegionDetailSummary(
     if (municipalBreakdown.distinctRegionalCouncils > 0) {
       facts.push({
         term: "מועצות אזוריות (רשימה)",
-        value: `${formatNumber(municipalBreakdown.distinctRegionalCouncils)} <span class="hint">· שדה Regional_Council</span>`,
+        value: `${formatNumber(municipalBreakdown.distinctRegionalCouncils)} <span class="hint">· לפי רשימת הישובים</span>`,
       });
     }
   }
@@ -279,10 +280,10 @@ export function buildSettlementTypesPageSummary(): PageSectionSummaryInput {
   const subDistricts = settlementStats.subDistricts as { subDistrictCode: number }[] | undefined;
   const nafaCount = subDistricts?.length ?? 0;
   const year = source.cbsYear ?? "שנת הקובץ";
-  const quote = `סיווג יישובים לפי קובץ היישובים של הלמ״ס (${year}), ממוזג לסמל יישוב עם רשימת הישובים באתר: ${formatNumber(highlights.citiesMunicipal)} עיריות, ${formatNumber(highlights.localCouncilsMunicipal)} מועצות מקומיות, ${formatNumber(highlights.kibbutzForm)} קיבוצים (צורה 330), ${formatNumber(highlights.moshavForm)} מושבים (310). ${formatNumber(match.matchedCount)} מתוך ${formatNumber(match.packageCityCount)} יישובים עם התאמה בקובץ${nafaCount > 0 ? ` · ${formatNumber(nafaCount)} נפות במיפוי` : ""}.`;
+  const quote = `לפי הלמ״ס (${year}), ממוזג לסמל יישוב: ${formatNumber(highlights.citiesMunicipal)} עיריות, ${formatNumber(highlights.localCouncilsMunicipal)} מועצות מקומיות, ${formatNumber(highlights.kibbutzForm)} קיבוצים ו־${formatNumber(highlights.moshavForm)} מושבים. ${formatNumber(match.matchedCount)} מתוך ${formatNumber(match.packageCityCount)} יישובים במאגר עם התאמה בקובץ${nafaCount > 0 ? ` · ${formatNumber(nafaCount)} נפות` : ""}.`;
   return {
     id: "settlement-types-summary",
-    title: "סיכום — סוגי יישוב",
+    title: "סיכום — עיריות, קיבוצים ומושבים",
     quote,
     facts: [
       { term: "עיריות", value: formatNumber(highlights.citiesMunicipal) },
@@ -305,7 +306,7 @@ export function buildCouncilsListSummary(): PageSectionSummaryInput {
     cbsPopSum += c.cbsPopulationSum ?? 0;
     cbsPopCities += c.cbsPopulationCityCount ?? 0;
   }
-  let quote = `לפי שדה המועצה האזורית ברשימת הישובים: ${formatNumber(summary.regionalCouncilCount)} מועצות אזוריות, ${formatNumber(summary.settlementsUnderCouncils)} יישובים תחת מועצה, ו־${formatNumber(summary.unaffiliatedCount)} יישובים עם קוד מועצה 0 (לרבות עיריות ומו״מ — לא אומר «ללא רשות»).`;
+  let quote = `לפי שיוך למועצה אזורית ברשימת הישובים: ${formatNumber(summary.regionalCouncilCount)} מועצות, ${formatNumber(summary.settlementsUnderCouncils)} יישובים תחת מועצה, ו־${formatNumber(summary.unaffiliatedCount)} יישובים ללא מועצה ברשימה (לרבות עיריות ומועצות מקומיות).`;
   const popLine = formatCbsPopulationRollupSummarySentence(
     cbsPopSum,
     cbsPopCities,
@@ -354,7 +355,7 @@ export function buildCouncilDetailSummary(
     prefix: "שמות רחוב בולטים במועצה",
     context: `במועצה ${label}`,
   });
-  let quote = `מועצה אזורית ${label} (קוד ${council.councilCode}): ${formatNumber(council.cityCount)} יישובים במאגר, ${formatNumber(council.citiesWithStreets)} עם רחובות, ${formatNumber(council.streetCount)} רחובות — לפי שדה Regional_Council ברשימת הישובים.`;
+  let quote = `מועצה אזורית ${label} (קוד ${council.councilCode}): ${formatNumber(council.cityCount)} יישובים במאגר, ${formatNumber(council.citiesWithStreets)} עם רחובות, ${formatNumber(council.streetCount)} רחובות — לפי רשימת הישובים ב-data.gov.il.`;
   const popLine = formatCbsPopulationRollupSummarySentence(
     c.cbsPopulationSum ?? 0,
     c.cbsPopulationCityCount ?? 0,
@@ -404,7 +405,7 @@ export function buildStreetNamesHubSummary(
     prefix: "מובילים בדירוג",
     context: "במאגר",
   });
-  let quote = `דירוג שמות רחוב רשמיים (nameHe) לפי מספר יישובים — כל יישוב נספר פעם אחת לכל שם. ${formatNumber(citiesWithStreets)} יישובים עם רחובות, ${formatNumber(manifest.built.uniqueStreetCount)} שמות רחוב ייחודיים`;
+  let quote = `דירוג שמות רחוב בישראל לפי מספר יישובים — כל יישוב נספר פעם אחת לכל שם רשמי. ${formatNumber(citiesWithStreets)} יישובים עם רחובות, ${formatNumber(manifest.built.uniqueStreetCount)} שמות ייחודיים`;
   if (indexEntryCount != null) {
     quote += `, ${formatNumber(indexEntryCount)} שמות בדירוג הארצי`;
   }
@@ -414,7 +415,7 @@ export function buildStreetNamesHubSummary(
 
   return {
     id: "street-hub-summary",
-    title: "סיכום — שמות רחוב",
+    title: "סיכום — שמות רחוב בישראל",
     quote,
     facts: [
       { term: "יישובים עם רחובות", value: formatNumber(citiesWithStreets) },
@@ -469,7 +470,7 @@ export function buildCityPageSummary(
   if (council?.councilCode && council.councilCode > 0 && council.councilName) {
     facts.push({
       term: "מועצה אזורית",
-      value: `<a href="${councilPageUrl(council.councilCode)}" title="שדה Regional_Council ברשימת הישובים">${hebrewLabelHtml(council.councilName)}</a> <span class="hint" dir="ltr">(${council.councilCode})</span> · <a href="${catalogCouncilUrl(council.councilCode)}">קטלוג</a>`,
+      value: `<a href="${councilPageUrl(council.councilCode)}" title="שיוך למועצה אזורית ברשימת הישובים">${hebrewLabelHtml(council.councilName)}</a> <span class="hint">קוד ${council.councilCode}</span> · <a href="${catalogCouncilUrl(council.councilCode)}">קטלוג</a>`,
     });
   }
 
@@ -496,7 +497,7 @@ export function buildCityPageSummary(
   }
 
   const hintParts = [
-    `מחוז ומועצה אזורית הם שדות נפרדים ב${UI_SETTLEMENTS_REGISTRY} — יישוב יכול להיות במחוז חיפה ועדיין תחת מועצה אזורית במרחב אחר.`,
+    `מחוז ומועצה אזורית הם שני שיוכים נפרדים ברשימת הישובים — יישוב יכול להיות במחוז חיפה ועדיין תחת מועצה אזורית אחרת.`,
   ];
   if (cbs?.population != null && cbs.population > 0) {
     hintParts.push(cbsPopulationCityPageHint());
@@ -513,10 +514,10 @@ export function buildCityPageSummary(
 
 export function buildExportPageSummary(cityCount: number, manifest: DataManifest): PageSectionSummaryInput {
   const citiesWithStreets = Object.keys(manifest.built.streetCountByCity).length;
-  const quote = `ייצוא מהמאגר באתר: ${formatNumber(cityCount)} יישובים (${formatNumber(citiesWithStreets)} עם קובץ רחובות), ${formatNumber(manifest.built.uniqueStreetCount)} רחובות ייחודיים — בפורמט CSV, JSON או טקסט. מקור: data.gov.il · נכון ל־${manifest.built.generatedAtDate}.`;
+  const quote = `ניתן להוריד ${formatNumber(cityCount)} יישובים (${formatNumber(citiesWithStreets)} עם רחובות) ו־${formatNumber(manifest.built.uniqueStreetCount)} שמות רחוב ייחודיים — CSV, JSON או טקסט. המקור הוא data.gov.il · נכון ל־${manifest.built.generatedAtDate}.`;
   return {
     id: "export-summary",
-    title: "סיכום — ייצוא",
+    title: "סיכום — הורדת נתונים",
     quote,
     facts: [
       { term: "יישובים", value: formatNumber(cityCount) },

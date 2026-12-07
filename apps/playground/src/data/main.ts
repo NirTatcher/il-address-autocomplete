@@ -2,7 +2,7 @@ import changelogRaw from "@il-address/site-data/CHANGELOG.md?raw";
 import { getCities, getDataManifest } from "@il-address/core";
 import { parseChangelog } from "../shared/changelog";
 import { renderSyncDatasetTimeline } from "../shared/sync-timeline-chart";
-import { initAnalytics } from "../shared/analytics";
+import { initAnalytics, trackCatalogSearch } from "../shared/analytics";
 import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
@@ -17,7 +17,7 @@ import { regionStreetBarItems, renderHorizontalBarChart } from "../shared/simple
 import { cityPageUrl, streetPageUrl } from "../shared/data-urls";
 import { renderExploreHub } from "../shared/explore-hub";
 import { renderHomeHero } from "../shared/home-hero";
-import { setPageSeo, injectJsonLd } from "../shared/page-seo";
+import { injectJsonLd, plainTextForJsonLd, setPageSeo } from "../shared/page-seo";
 import "../styles.css";
 
 initAnalytics();
@@ -91,7 +91,8 @@ app.innerHTML = `
   ${renderDataLayersComparisonHtml(manifest)}
 
   <section class="card card--geo" aria-labelledby="geo-heading">
-    <h2 id="geo-heading">מספרים שכדאי לדעת</h2>
+    <h2 id="geo-heading">שאלות נפוצות</h2>
+    <p class="section-lead">יישובים, רחובות ומחוזות בישראל — לפי המאגר המסונכרן מ־data.gov.il, נכון ל־${manifest.built.generatedAtDate}.</p>
     <div class="geo-answers">${renderGeoAnswersHtml(geoAnswers)}</div>
   </section>
 
@@ -100,9 +101,8 @@ app.innerHTML = `
       ? `<section class="card card--highlight" aria-labelledby="sync-history-heading">
     <h2 id="sync-history-heading">עדכוני מאגר לאורך זמן</h2>
     ${renderSyncDatasetTimeline(changelogEntries, {
-      id: "overview-sync-timeline",
-      title: "מגמת רחובות ייחודיים ושינויים בסנכרון",
-      hint: "לחצו על נקודה לפרטי סנכרון · הפירוט המלא ביומן השינויים",
+      id: "overview-sync-history",
+      title: "סנכרונים — מגמה ופרוט",
     })}
     <div class="btn-row">
       <a class="btn btn--primary" href="/changes.html${latest ? `#sync-${latest.date.replaceAll("/", "-")}` : ""}">כל יומן השינויים</a>
@@ -116,9 +116,9 @@ app.innerHTML = `
 `;
 
 setPageSeo({
-  title: `מחוזות, ערים ורחובות בישראל — ${SITE_NAME}`,
+  title: SITE_NAME,
   description:
-    "מאגר יישובים ורחובות מסונכרן מ-data.gov.il לציבור, עם @il-address/core להטמעה בטפסים — חיפוש יישוב, מחוזות ושמות רחוב.",
+    "כמה יישובים ורחובות בישראל, רשימות לפי מחוז ועיר, וייצוא — מאגר מסונכרן מ-data.gov.il. חיפוש יישוב, שמות רחוב ומועצות אזוריות.",
   canonicalPath: "/",
 });
 
@@ -160,7 +160,7 @@ const jsonLd = {
       mainEntity: geoAnswers.map((item) => ({
         "@type": "Question",
         name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
+        acceptedAnswer: { "@type": "Answer", text: plainTextForJsonLd(item.answer) },
       })),
     },
     ...(insights.topStreetNamesByLocality.length > 0
@@ -183,3 +183,8 @@ const jsonLd = {
 };
 
 injectJsonLd(jsonLd);
+
+document.getElementById("home-search-form")?.addEventListener("submit", () => {
+  const q = document.querySelector<HTMLInputElement>("#home-search-input")?.value.trim() ?? "";
+  trackCatalogSearch("home", q);
+});

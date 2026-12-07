@@ -151,9 +151,9 @@ function renderRegionDetail(region: RegionEntry): string {
       <label class="field field--inline">
         <span class="label">מיון</span>
         <select id="region-cities-sort" class="input">
-          <option value="streets-desc" selected>רחובות (גבוה → נמוך)</option>
-          <option value="population-desc">תושבים (גבוה → נמוך)</option>
-          <option value="population-asc">תושבים (נמוך → גבוה)</option>
+          <option value="streets-desc" selected>רחובות (גבוה ← נמוך)</option>
+          <option value="population-desc">תושבים (גבוה ← נמוך)</option>
+          <option value="population-asc">תושבים (נמוך ← גבוה)</option>
           <option value="name">שם ישוב</option>
         </select>
       </label>
@@ -274,7 +274,7 @@ if (selected) {
     {
       "@type": "FAQPage",
       mainEntity: [
-        pageSummaryFaqEntity("כמה מחוזות, יישובים ורחובות במאגר?", listSummary.quote),
+        pageSummaryFaqEntity("כמה מחוזות בישראל וכמה יישובים בכל מחוז?", listSummary.quote),
       ],
     },
     {

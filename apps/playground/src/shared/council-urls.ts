@@ -18,3 +18,8 @@ export function councilPageUrl(councilCode: number): string {
 export function catalogCouncilUrl(councilCode: number): string {
   return `/catalog.html?council=${councilCode}`;
 }
+
+/** Catalog select and similar UI — name plus Hebrew «קוד N», not «(N)». */
+export function formatRegionalCouncilLabel(nameHe: string, councilCode: number): string {
+  return `${nameHe} · קוד ${councilCode}`;
+}

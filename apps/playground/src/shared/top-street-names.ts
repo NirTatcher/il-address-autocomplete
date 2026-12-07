@@ -49,6 +49,22 @@ export function streetNameCountTiers(rows: StreetNameByLocality[]): StreetNameBy
   return tiers;
 }
 
+function streetNameLink(nameHe: string): string {
+  return `<a href="${streetPageUrl(nameHe)}">«${escapeHtml(nameHe)}»</a>`;
+}
+
+/** Hebrew list: א, ב ו-ג (each name links to the street hub). */
+export function formatLinkedHebrewNameList(names: string[], max = 5): string {
+  const slice = names.slice(0, max);
+  if (slice.length === 0) return "";
+  if (slice.length === 1) return streetNameLink(slice[0]!);
+  if (slice.length === 2) return `${streetNameLink(slice[0]!)} ו־${streetNameLink(slice[1]!)}`;
+  const head = slice.slice(0, -1).map((n) => streetNameLink(n)).join(", ");
+  const last = slice[slice.length - 1]!;
+  const suffix = names.length > max ? ` ועוד ${formatNumber(names.length - max)}` : "";
+  return `${head} ו־${streetNameLink(last)}${suffix}`;
+}
+
 /** Hebrew list: א, ב ו-ג */
 export function formatHebrewNameList(names: string[], max = 5): string {
   const slice = names.slice(0, max);
@@ -97,14 +113,17 @@ export function formatTopStreetNamesList(
   .join("; ");
 }
 
-/** Short copy for on-page FAQ (table below holds the ranked list). */
+/** Short copy for home FAQ (ranked table may render below on other pages). */
 export function buildTopStreetNamesFaqAnswer(rows: StreetNameByLocality[]): string {
   if (!rows.length) return "";
-  const leaders = formatTopStreetLeadersSentence(rows, {
-    prefix: "לפי מספר יישובים (nameHe אחד לכל יישוב)",
-    context: "במאגר",
-  });
-  return `${leaders} פירוט לפי שם — בעמוד «שמות רחוב»; לפי מחוז — בעמודי המחוזות.`.trim();
+  const tier = topTierStreetNames(rows);
+  if (!tier.length || !tierWorthShowingAsLeader(tier)) return "";
+  const count = tier[0]!.localityCount;
+  const leaders =
+    tier.length === 1
+      ? `לפי מספר יישובים עם אותו שם רשמי: ${streetNameLink(tier[0]!.nameHe)} — ${formatNumber(count)} יישובים בישראל.`
+      : `לפי מספר יישובים עם אותו שם רשמי (תיקו): ${formatLinkedHebrewNameList(tier.map((t) => t.nameHe))} — ${formatNumber(count)} יישובים כל אחד בישראל.`;
+  return `${leaders} פירוט לפי שם — ב<a href="/street.html">שמות רחוב</a>; לפי מחוז — ב<a href="/regions.html">עמודי המחוזות</a>.`;
 }
 
 function escapeHtml(value: string): string {

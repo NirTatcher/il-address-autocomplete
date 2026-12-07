@@ -1,11 +1,8 @@
-import { getDataManifest } from "@il-address/core";
 import { useAddressAutocomplete } from "@il-address/react";
 import type { City, Street } from "@il-address/core";
-import { DemoNav } from "./DemoNav";
-import { SiteFooter } from "./SiteFooter";
-import { DemoLinks } from "./DemoLinks";
+import { SiteChromeFooter, SiteChromeNav } from "./SiteChrome";
 import { trackDemoAddressComplete } from "./shared/analytics";
-import { formatBuildDate, formatGovDate } from "./shared/dates";
+import { DEVELOPERS_PATH } from "./shared/site-meta";
 
 function SuggestionList<T extends City | Street>({
   items,
@@ -47,8 +44,8 @@ function SuggestionList<T extends City | Street>({
 }
 
 export function App() {
-  const manifest = getDataManifest();
   const address = useAddressAutocomplete({
+    searchOptions: { limit: 8 },
     onAddressChange: ({ city, street }) => {
       if (city && street) {
         trackDemoAddressComplete("react", city.code, street.code);
@@ -57,79 +54,63 @@ export function App() {
   });
 
   return (
-    <main className="page">
-      <DemoNav active="react" />
+    <main className="page page--wide">
+      <SiteChromeNav active="react" />
 
-      <header className="hero">
-        <p className="eyebrow">@il-address/react</p>
-        <h1>כתובת בישראל — React</h1>
+      <header className="hero hero--compact">
+        <p className="eyebrow">דמו · @il-address/react</p>
+        <h1>השלמה ליישוב ורחוב</h1>
         <p className="subtitle">
-          Headless hooks with keyboard navigation. Data from{" "}
-          <a href="https://data.gov.il" target="_blank" rel="noreferrer">
-            data.gov.il
-          </a>
-          .
+          רכיבי headless עם מקלדת ועברית — כמו בטופס אמיתי.
+          <a href={DEVELOPERS_PATH}> חזרה לעמוד למפתחים</a>
         </p>
-        <DemoLinks npmPackage="react" />
       </header>
 
-      <section className="card">
-        <label className="field">
-          <span className="label">עיר</span>
-          <input className="input" {...address.city.inputProps} placeholder="הקלד שם עיר" />
-          <SuggestionList
-            items={address.city.cities}
-            highlightedIndex={address.city.highlightedIndex}
-            getItemProps={address.city.getItemProps}
-            listboxProps={address.city.listboxProps}
-            isOpen={address.city.isOpen}
-            emptyMessage="לא נמצאו ערים"
-          />
-        </label>
+      <article className="page-stack">
+        <section className="card">
+          <label className="field">
+            <span className="label">יישוב</span>
+            <input className="input" {...address.city.inputProps} placeholder="הקלד שם יישוב" />
+            <SuggestionList
+              items={address.city.cities}
+              highlightedIndex={address.city.highlightedIndex}
+              getItemProps={address.city.getItemProps}
+              listboxProps={address.city.listboxProps}
+              isOpen={address.city.isOpen}
+              emptyMessage="לא נמצאו יישובים"
+            />
+          </label>
 
-        <label className="field">
-          <span className="label">רחוב</span>
-          <input className="input" {...address.street.inputProps} />
-          <SuggestionList
-            items={address.street.streets}
-            highlightedIndex={address.street.highlightedIndex}
-            getItemProps={address.street.getItemProps}
-            listboxProps={address.street.listboxProps}
-            isOpen={address.street.isOpen && !address.street.isDisabled}
-            emptyMessage={address.street.loading ? "טוען…" : "לא נמצאו רחובות"}
-          />
-        </label>
+          <label className="field">
+            <span className="label">רחוב</span>
+            <input className="input" {...address.street.inputProps} />
+            <SuggestionList
+              items={address.street.streets}
+              highlightedIndex={address.street.highlightedIndex}
+              getItemProps={address.street.getItemProps}
+              listboxProps={address.street.listboxProps}
+              isOpen={address.street.isOpen && !address.street.isDisabled}
+              emptyMessage={address.street.loading ? "טוען…" : "לא נמצאו רחובות"}
+            />
+          </label>
 
-        <div className="selection">
-          <h2>בחירה נוכחית</h2>
-          <pre>{JSON.stringify(
-            {
-              city: address.selectedCity,
-              street: address.selectedStreet,
-            },
-            null,
-            2,
-          )}</pre>
-        </div>
-      </section>
+          <div className="selection">
+            <h2>בחירה נוכחית</h2>
+            <pre>
+              {JSON.stringify(
+                {
+                  city: address.selectedCity,
+                  street: address.selectedStreet,
+                },
+                null,
+                2,
+              )}
+            </pre>
+          </div>
+        </section>
+      </article>
 
-      <footer className="meta">
-        <p className="meta__counts">
-          <span>{manifest.built.cityCount.toLocaleString("he-IL")} ערים</span>
-          <span>{manifest.built.uniqueStreetCount.toLocaleString("he-IL")} רחובות</span>
-        </p>
-        <p className="meta__built">נבנה: {formatBuildDate(manifest.built.generatedAt)}</p>
-        <p className="meta__freshness">
-          עודכן לאחרונה ב-{" "}
-          <a href="https://data.gov.il" target="_blank" rel="noreferrer">
-            data.gov.il
-          </a>
-          : ערים {formatGovDate(manifest.sources.cities.lastModified)}, רחובות{" "}
-          {formatGovDate(manifest.sources.streets.lastModified)}
-        </p>
-      </footer>
-
-      <SiteFooter active="react" />
+      <SiteChromeFooter active="react" />
     </main>
   );
 }

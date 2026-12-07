@@ -77,6 +77,7 @@ export interface SettlementTypeStatsFile {
     datasetPageUrl: string;
     cbsYear: number | null;
     lastModified: string | null;
+    recordCount: number;
     note: string;
   };
   match: {
@@ -338,6 +339,7 @@ export async function buildSettlementTypeStats(
       datasetPageUrl: CBS_LOCALITIES_RESOURCE.datasetPageUrl,
       cbsYear: cbsMeta.cbsYear ?? cbsRows[0]?.["שנה"] ?? null,
       lastModified: cbsMeta.lastModified,
+      recordCount: cbsRows.length,
       note:
         "מעמד מוניציפלי, צורת יישוב, אוכלוסייה ארעית ומיקום משוער מקובץ היישובים של הלמ״ס — לא כלול ברשימת הישובים של רשות האוכלוסין בחבילת npm. מונה רק יישובים שמופיעים גם ב־@il-address/data.",
     },

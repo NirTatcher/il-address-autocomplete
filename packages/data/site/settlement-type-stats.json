@@ -6,6 +6,7 @@
     "datasetPageUrl": "https://data.gov.il/he/datasets/lamas/localities-in-israel",
     "cbsYear": 2023,
     "lastModified": "2025-04-08T07:41:39.665786",
+    "recordCount": 1484,
     "note": "מעמד מוניציפלי, צורת יישוב, אוכלוסייה ארעית ומיקום משוער מקובץ היישובים של הלמ״ס — לא כלול ברשימת הישובים של רשות האוכלוסין בחבילת npm. מונה רק יישובים שמופיעים גם ב־@il-address/data."
   },
   "match": {

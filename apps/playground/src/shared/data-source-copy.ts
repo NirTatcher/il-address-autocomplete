@@ -1,6 +1,6 @@
 /**
  * Hebrew labels for data layers in the playground UI.
- * Internal code may still use CBS/PIBA; user-visible copy should use these.
+ * Prefer these over CKAN field names (region_*, Regional_Council_*, nameHe) in user-facing copy.
  */
 
 /** Publishes the settlements (and street) registry on data.gov.il */

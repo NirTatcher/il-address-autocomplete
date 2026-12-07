@@ -23,9 +23,9 @@ export function renderOverviewCurrentStatusHtml(
 
   return `<section class="card card--stats" aria-labelledby="stats-heading">
     <h2 id="stats-heading">מצב נוכחי</h2>
-    <p class="section-lead">שני מסלולים: מאגר שמסתנכרן ל־npm (יישובים ורחובות), והעשרת אתר מקובץ הלמ״ס — בלי אותו לוח זמנים.</p>
+    <p class="section-lead">שני מסלולים: יישובים ורחובות מ־data.gov.il (מסונכרנים אוטומטית), והעשרת האתר מקובץ הלמ״ס — לא תמיד באותו תאריך.</p>
 
-    <h3 class="overview-status__subtitle" id="stats-package-heading">מאגר npm — יישובים ורחובות</h3>
+    <h3 class="overview-status__subtitle" id="stats-package-heading">יישובים ורחובות (data.gov.il)</h3>
     <dl class="stats-grid" aria-labelledby="stats-package-heading">
       <div><dt>יישובים</dt><dd>${manifest.built.cityCount.toLocaleString("he-IL")}</dd></div>
       <div><dt>מחוזות</dt><dd>${districtCount.toLocaleString("he-IL")}</dd></div>
@@ -48,9 +48,9 @@ export function renderOverviewCurrentStatusHtml(
       <div><dt>עודכן במקור</dt><dd class="overview-status__date">${cbsUpdated}</dd></div>
     </dl>
     <p class="hint">
-      לא חלק מ־<code dir="ltr">@il-address/data</code> · מיזוג לפי סמל יישוב ·
+      לא חלק מרשימת הרחובות הרשמית · ממוזג לפי קוד יישוב ·
       <a href="/settlement-types.html">סוגי יישוב ונפות</a>
-      ${match.missingCbsCount > 0 ? ` · ${formatNumber(match.missingCbsCount)} יישובים במאגר ללא שורה ב${UI_LAMAS_LOCALITIES_FILE}` : ""}.
+      ${match.missingCbsCount > 0 ? ` · ${formatNumber(match.missingCbsCount)} יישובים במאגר בלי התאמה ב־${UI_LAMAS_LOCALITIES_FILE}` : ""}.
       ${siteStatsBuilt ? ` סטטיסטיקות אתר נבנו: ${siteStatsBuilt}.` : ""}
     </p>
   </section>`;

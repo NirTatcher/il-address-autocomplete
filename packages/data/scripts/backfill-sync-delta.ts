@@ -51,7 +51,12 @@ async function main(): Promise<void> {
     const cityCode = Number(key);
     const before = prevCounts[key] ?? 0;
     const after = manifest.built.streetCountByCity[key] ?? 0;
-    if (after > before) changedCodes.add(cityCode);
+    if (after !== before) changedCodes.add(cityCode);
+  }
+  for (const key of Object.keys(prevCounts)) {
+    if (manifest.built.streetCountByCity[key] === undefined) {
+      changedCodes.add(Number(key));
+    }
   }
 
   for (const cityCode of changedCodes) {
@@ -74,9 +79,13 @@ async function main(): Promise<void> {
 
   await writeSyncDeltaLatest(delta);
 
-  const cityCount = Object.keys(delta.streetsAddedByCity).length;
-  const streetCount = Object.values(delta.streetsAddedByCity).reduce((n, list) => n + list.length, 0);
-  console.log(`Wrote sync-delta-latest.json (${syncDate}): ${delta.citiesAdded.length} new cities, ${cityCount} cities with street adds, ${streetCount} streets total.`);
+  const addCities = Object.keys(delta.streetsAddedByCity).length;
+  const addStreets = Object.values(delta.streetsAddedByCity).reduce((n, list) => n + list.length, 0);
+  const removeCities = Object.keys(delta.streetsRemovedByCity).length;
+  const removeStreets = Object.values(delta.streetsRemovedByCity).reduce((n, list) => n + list.length, 0);
+  console.log(
+    `Wrote sync-delta-latest.json (${syncDate}): ${delta.citiesAdded.length} new cities, +${addStreets} streets in ${addCities} cities, −${removeStreets} streets in ${removeCities} cities.`,
+  );
 }
 
 main().catch((error: unknown) => {

@@ -2,6 +2,7 @@ import changelogRaw from "@il-address/site-data/CHANGELOG.md?raw";
 import councilStats from "@il-address/site-data/regional-council-stats.json";
 import regionStats from "@il-address/site-data/region-stats.json";
 import { topTierStreetNames } from "../shared/top-street-names";
+import { renderHorizontalBarChart, type BarChartItem } from "../shared/simple-bar-chart";
 import { renderCityLocalityLayersHtml } from "../shared/locality-layers";
 import settlementStats from "@il-address/site-data/settlement-type-stats.json";
 import { buildCityPageSummary, pageSummaryFaqEntity, renderPageSectionSummary } from "../shared/page-section-summary";
@@ -23,7 +24,10 @@ import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN } from "../shared/page
 import { streetPageUrl } from "../shared/data-urls";
 import { newStreetCodesInCity, renderNewBadge } from "../shared/sync-delta";
 import { absoluteUrl, DATA_OVERVIEW_PATH } from "../shared/site-meta";
-import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
+import { displayHebrew, escapeHtml, hebrewLabelHtml } from "../shared/hebrew-display";
+
+/** Visible alias chips before «+N» expander on the city streets table. */
+const STREET_ALIAS_PREVIEW_COUNT = 3;
 import "../styles.css";
 
 initAnalytics();
@@ -70,22 +74,42 @@ function streetsCsv(streets: Street[]): string {
   return [header, ...lines].join("\n");
 }
 
+function aliasChip(label: string): string {
+  return `<span class="chip chip--alias">${escapeHtml(label)}</span>`;
+}
+
+function renderStreetAliasesCell(aliases: string[]): string {
+  if (aliases.length === 0) return "—";
+  const allChips = aliases.map(aliasChip).join("");
+  if (aliases.length <= STREET_ALIAS_PREVIEW_COUNT) {
+    return `<div class="street-aliases street-aliases--static"><div class="street-aliases__chips">${allChips}</div></div>`;
+  }
+  const hidden = aliases.length - STREET_ALIAS_PREVIEW_COUNT;
+  const previewChips = aliases.slice(0, STREET_ALIAS_PREVIEW_COUNT).map(aliasChip).join("");
+  return `<details class="street-aliases">
+    <summary class="street-aliases__summary">
+      <span class="street-aliases__closed">
+        <span class="street-aliases__chips">${previewChips}<span class="chip chip--alias-more">+${hidden}</span></span>
+      </span>
+      <span class="street-aliases__open-label">סגור</span>
+    </summary>
+    <div class="street-aliases__panel">
+      <p class="street-aliases__panel-title">${aliases.length} כינויים רשומים</p>
+      <div class="street-aliases__chips">${allChips}</div>
+    </div>
+  </details>`;
+}
+
 function renderStreetsTable(streets: Street[], newStreetCodes: Set<number>): string {
   const sorted = [...streets].sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"));
   const rows = sorted
     .map((s) => {
       const newMark = newStreetCodes.has(s.code) ? ` ${renderNewBadge()}` : "";
-      const aliases =
-        s.aliases.length > 0
-          ? `${s.aliases
-              .slice(0, 3)
-              .map((a) => `<span class="chip chip--alias">${a}</span>`)
-              .join(" ")}${s.aliases.length > 3 ? ` <span class="hint">+${s.aliases.length - 3}</span>` : ""}`
-          : "—";
+      const aliases = renderStreetAliasesCell(s.aliases);
       return `<tr>
         <td class="data-table__hebrew"><a href="${streetPageUrl(s.nameHe)}" title="שם הרחוב בכל הארץ">${hebrewLabelHtml(s.nameHe)}</a>${newMark}</td>
         <td class="data-table__code-col" dir="ltr">${s.code}</td>
-        <td>${aliases}</td>
+        <td class="data-table__aliases-col">${aliases}</td>
       </tr>`;
     })
     .join("\n");
@@ -177,6 +201,20 @@ async function main() {
 
   const description = cityPageSummary.quote;
 
+  const aliasChartItems: BarChartItem[] = streets
+    .filter((s) => s.aliases.length > 0)
+    .sort((a, b) => b.aliases.length - a.aliases.length || a.nameHe.localeCompare(b.nameHe, "he"))
+    .slice(0, 8)
+    .map((s) => ({ label: s.nameHe, value: s.aliases.length }));
+  const aliasChart =
+    aliasChartItems.length >= 2
+      ? renderHorizontalBarChart(aliasChartItems, {
+          id: "city-alias-chart",
+          title: "רחובות עם הכי הרבה כינויים",
+          hint: "מספר כינויים רשמיים נוספים על השם הראשי",
+        })
+      : "";
+
   app.innerHTML = `${renderDemoNav("catalog", { compact: true })}
   <article class="page-stack">
     ${renderBreadcrumb([
@@ -188,6 +226,7 @@ async function main() {
       <h1>${hebrewLabelHtml(city.nameHe)}</h1>
       ${renderPageSectionSummary(cityPageSummary)}
       ${chips}
+      ${aliasChart}
       ${localityLayers}
       <div class="action-bar">
         ${streets.length > 0 ? `<button type="button" class="btn btn--primary" id="city-streets-download">הורד רשימת רחובות (CSV)</button>

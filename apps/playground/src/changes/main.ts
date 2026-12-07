@@ -95,11 +95,11 @@ const changelogJsonLd = {
       dateModified: manifest.built.generatedAt,
       isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_ORIGIN },
       description:
-        "יומן סנכרון אוטומטי לשינויי תוכן בערים ורחובות מול data.gov.il עבור @il-address/data.",
+        "יומן סנכרון אוטומטי לשינויי תוכן ביישובים ורחובות מול data.gov.il.",
     },
     {
       "@type": "ItemList",
-      name: "יומן סנכרון @il-address/data",
+      name: "יומן סנכרוני המאגר",
       itemListOrder: "https://schema.org/ItemListOrderDescending",
       numberOfItems: entries.length,
       itemListElement: entries.map((entry, index) => ({

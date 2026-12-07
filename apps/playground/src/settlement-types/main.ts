@@ -74,7 +74,7 @@ const municipalChartHtml = renderHorizontalBarChart(
   })),
   {
     id: "settlement-municipal-chart",
-    title: "יישובים לפי מעמד מוניציפלי (הלמ״ס)",
+    title: "יישובים לפי סוג רשות מקומית (הלמ״ס)",
     hint: "אורך הפס = יחס לקבוצה הגדולה · לחצו לרשימה מסוננת בקטלוג",
   },
 );
@@ -197,7 +197,7 @@ app.innerHTML = `${renderDemoNav("settlement-types")}
       ? ""
       : `<section class="card">
     <h1>סוגי יישוב במאגר</h1>
-    <p class="section-lead">מעמד מוניציפלי, צורת יישוב ונפה מקובץ הלמ״ס, ממוזג לסמל יישוב — רק באתר זה. הטבלאות למטה מפרטות; הסיכום עונה על שאלות נפוצות.</p>
+    <p class="section-lead">סוג רשות מקומית, צורת יישוב ונפה מקובץ הלמ״ס — ממוזג לפי קוד יישוב, רק לעיון באתר. הסיכום למעלה עונה על שאלות נפוצות; הטבלאות למטה מפרטות.</p>
     ${summaryHtml}
     ${municipalChartHtml}
     <p class="hint"><a href="${CBS_LOCALITIES_DATASET_URL}" rel="noopener">מקור: קובץ יישובים ${source.cbsYear ?? ""}</a> · ${source.note}</p>
@@ -247,7 +247,7 @@ app.innerHTML = `${renderDemoNav("settlement-types")}
       : ""
   }
   <section class="card">
-    <h2>מעמד מוניציפלי (${UI_LAMAS_LOCALITIES_FILE})</h2>
+    <h2>סוג רשות מקומית (${UI_LAMAS_LOCALITIES_FILE})</h2>
     <p class="section-lead">«עירייה» ו«מועצה מקומית» הן רשות עצמאית. «יישוב חבר במועצה אזורית» — היישוב עצמו, לא שם המועצה.</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -300,10 +300,10 @@ injectJsonLd([
   {
     "@type": "FAQPage",
     mainEntity: [
-      pageSummaryFaqEntity("כמה עיריות, מועצות מקומיות, קיבוצים ומושבים במאגר?", pageSummary.quote),
+      pageSummaryFaqEntity("כמה עיריות, מועצות מקומיות, קיבוצים ומושבים בישראל?", pageSummary.quote),
       pageSummaryFaqEntity(
-        "מה ההבדל בין מעמד מוניציפלי לצורת יישוב?",
-        "מעמד מוניציפלי (עירייה, מועצה מקומית, שיוך למועצה אזורית) שונה מצורת יישוב שוטפת (גודל עיר, קיבוץ 330, מושב 310). שדה Regional_Council ברשימת הישובים הוא רק מועצה אזורית מ-data.gov.il.",
+        "מה ההבדל בין עירייה, מועצה מקומית וצורת יישוב (קיבוץ/מושב)?",
+        "סוג הרשות המקומית (עירייה, מועצה מקומית, חבר במועצה אזורית) שונה מצורת היישוב (עיר גדולה, קיבוץ, מושב). השיוך למועצה ב-data.gov.il הוא רק מועצה אזורית — לא תחליף לסיווג הלמ״ס.",
       ),
       ...(nafaRow
         ? [

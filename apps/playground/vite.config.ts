@@ -57,7 +57,8 @@ ${paths
 export default defineConfig({
   plugins: [react(), sitemapLastmodPlugin()],
   server: {
-    port: 5173,
+    port: 5176,
+    strictPort: true,
     fs: {
       allow: [path.resolve(__dirname, "../..")],
     },

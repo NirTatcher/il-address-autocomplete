@@ -1,6 +1,10 @@
 import councilStats from "@il-address/site-data/regional-council-stats.json";
 import { getCities, getDataManifest, searchCities } from "@il-address/core";
-import { cityCouncilMeta, councilPageUrl } from "../shared/council-urls";
+import {
+  cityCouncilMeta,
+  councilPageUrl,
+  formatRegionalCouncilLabel,
+} from "../shared/council-urls";
 import {
   CATALOG_TYPE_FILTERS,
   catalogFormScopeTitle,
@@ -27,7 +31,7 @@ import {
   pageSummaryFaqEntity,
   renderPageSectionSummary,
 } from "../shared/page-section-summary";
-import { initAnalytics } from "../shared/analytics";
+import { initAnalytics, trackCatalogSearch } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
 import { formatNumber } from "../shared/dataset-insights";
@@ -43,6 +47,7 @@ import {
   renderLamasPopulationTableCell,
 } from "../shared/city-lamas-population";
 import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
+import { cityStreetBarItems, renderHorizontalBarChart } from "../shared/simple-bar-chart";
 import { absoluteUrl } from "../shared/site-meta";
 import { injectJsonLd, setPageSeo, SITE_NAME, SITE_ORIGIN as SEO_SITE_ORIGIN } from "../shared/page-seo";
 import "../styles.css";
@@ -202,16 +207,34 @@ function summaryContextForList(list: ReturnType<typeof filteredCities>) {
 
 const catalogHubSummaryHtml = renderPageSectionSummary(buildCatalogHubSummary(cities, manifest));
 
+function catalogScopeBarChart(list: ReturnType<typeof filteredCities>, scoped: boolean): string {
+  const rows = list
+    .map((c) => ({
+      nameHe: c.nameHe,
+      code: c.code,
+      streetCount: counts[String(c.code)] ?? 0,
+    }))
+    .filter((c) => c.streetCount > 0);
+  if (rows.length < 2) return "";
+  const title = scoped ? "יישובים עם הכי הרבה רחובות ברשימה" : "מובילי רחובות במאגר";
+  return renderHorizontalBarChart(cityStreetBarItems(rows, 8), {
+    id: scoped ? "catalog-scope-chart" : "catalog-hub-chart",
+    title,
+    hint: "מספר רחובות רשומים במאגר · לחצו לעמוד היישוב",
+  });
+}
+
 function refreshCatalogSummary(list: ReturnType<typeof filteredCities>) {
   const host = app.querySelector<HTMLElement>("#catalog-summary-slot");
   if (!host) return;
   const ctx = summaryContextForList(list);
+  const chart = catalogScopeBarChart(list, hasCatalogScopeFilter(ctx));
   if (hasCatalogScopeFilter(ctx)) {
     host.hidden = false;
-    host.innerHTML = renderCatalogFilterSummaryHtml(ctx);
+    host.innerHTML = `${renderCatalogFilterSummaryHtml(ctx)}${chart}`;
   } else {
     host.hidden = false;
-    host.innerHTML = catalogHubSummaryHtml;
+    host.innerHTML = `${catalogHubSummaryHtml}${chart}`;
   }
 }
 
@@ -220,7 +243,7 @@ function mount() {
     .sort((a, b) => a.councilName.localeCompare(b.councilName, "he"))
     .map(
       (c) =>
-        `<option value="${c.councilCode}"${councilFilter === c.councilCode ? " selected" : ""}>${displayHebrew(c.councilName)} (${c.councilCode})</option>`,
+        `<option value="${c.councilCode}"${councilFilter === c.councilCode ? " selected" : ""}>${formatRegionalCouncilLabel(displayHebrew(c.councilName), c.councilCode)}</option>`,
     )
     .join("\n");
   const selectedCouncil = councilStats.councils.find((c) => c.councilCode === councilFilter);
@@ -287,9 +310,9 @@ function mount() {
           <span class="label">מיון</span>
           <select id="catalog-sort" class="input" title="מיון הטבלה בלבד — לא מסנן את הרשימה">
             <option value="name"${sort === "name" ? " selected" : ""}>שם ישוב</option>
-            <option value="type"${sort === "type" ? " selected" : ""}>סוג → שם</option>
-            <option value="streets"${sort === "streets" ? " selected" : ""}>רחובות (גבוה → נמוך)</option>
-            <option value="population"${sort === "population" ? " selected" : ""}>תושבים (גבוה → נמוך)</option>
+            <option value="type"${sort === "type" ? " selected" : ""}>סוג · שם</option>
+            <option value="streets"${sort === "streets" ? " selected" : ""}>רחובות (גבוה ← נמוך)</option>
+            <option value="population"${sort === "population" ? " selected" : ""}>תושבים (גבוה ← נמוך)</option>
           </select>
         </label>
       </div>
@@ -311,12 +334,23 @@ function mount() {
   ${renderSiteFooter()}`;
 
   let searchTimer = 0;
+  const trackedSearchQueries = new Set<string>();
   app.querySelector<HTMLInputElement>("#catalog-search")!.addEventListener("input", (e) => {
     searchQuery = (e.target as HTMLInputElement).value;
     page = 1;
     window.clearTimeout(searchTimer);
-    searchTimer = window.setTimeout(updateList, 220);
+    searchTimer = window.setTimeout(() => {
+      updateList();
+      const q = searchQuery.trim();
+      if (q.length >= 2 && !trackedSearchQueries.has(q)) {
+        trackedSearchQueries.add(q);
+        trackCatalogSearch("catalog", q);
+      }
+    }, 220);
   });
+  if (searchQuery.trim().length >= 2) {
+    trackedSearchQueries.add(searchQuery.trim());
+  }
   app.querySelector<HTMLSelectElement>("#catalog-type")!.addEventListener("change", (e) => {
     typeFilter = parseCatalogTypeFilter((e.target as HTMLSelectElement).value);
     if (typeFilter) formFilter = 0;
@@ -401,7 +435,7 @@ setPageSeo({
 const summaryLd =
   catalogSummaryJsonLd(initialSummaryCtx) ?? {
     "@type": "FAQPage",
-    mainEntity: [pageSummaryFaqEntity("כמה יישובים ורחובות במאגר?", hubSummary.quote)],
+    mainEntity: [pageSummaryFaqEntity("כמה יישובים יש בישראל במאגר וכמה רחובות?", hubSummary.quote)],
   };
 injectJsonLd([
   {

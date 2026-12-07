@@ -258,7 +258,7 @@ export function renderCityInsightChips(options: {
 
   if (options.councilCode != null && options.councilCode > 0 && options.councilName) {
     items.push(
-      `<li><span class="insight-chips__label">מועצה אזורית</span> <a href="${councilPageUrl(options.councilCode)}" title="שדה Regional_Council ברשימת הישובים">${hebrewLabelHtml(displayHebrew(options.councilName))}</a> <span class="insight-chips__meta" dir="ltr">${options.councilCode}</span></li>`,
+      `<li><span class="insight-chips__label">מועצה אזורית</span> <a href="${councilPageUrl(options.councilCode)}" title="שיוך למועצה אזורית ברשימת הישובים">${hebrewLabelHtml(displayHebrew(options.councilName))}</a> <span class="insight-chips__meta">קוד ${options.councilCode}</span></li>`,
     );
   }
 

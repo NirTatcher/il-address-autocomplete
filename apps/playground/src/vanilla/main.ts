@@ -1,15 +1,7 @@
-import {
-  getDataManifest,
-  searchCities,
-  searchStreets,
-  type City,
-  type Street,
-} from "@il-address/core";
+import { searchCities, searchStreets, type City, type Street } from "@il-address/core";
 import { initAnalytics, trackDemoAddressComplete } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
-import { formatBuildDate, formatGovDate } from "../shared/dates";
-import { renderDemoLinks } from "../shared/links";
 import "../styles.css";
 
 const SEARCH_LIMIT = 8;
@@ -62,26 +54,6 @@ function renderSuggestions<T extends City | Street>(
   });
 }
 
-function renderFooter(): void {
-  const manifest = getDataManifest();
-  const footer = document.getElementById("meta");
-  if (!footer) return;
-
-  footer.innerHTML = `
-    <p class="meta__counts">
-      <span>${manifest.built.cityCount.toLocaleString("he-IL")} ערים</span>
-      <span>${manifest.built.uniqueStreetCount.toLocaleString("he-IL")} רחובות</span>
-    </p>
-    <p class="meta__built">נבנה: ${formatBuildDate(manifest.built.generatedAt)}</p>
-    <p class="meta__freshness">
-      עודכן לאחרונה ב-
-      <a href="https://data.gov.il" target="_blank" rel="noreferrer">data.gov.il</a>:
-      ערים ${formatGovDate(manifest.sources.cities.lastModified)},
-      רחובות ${formatGovDate(manifest.sources.streets.lastModified)}
-    </p>
-  `;
-}
-
 function renderSelection(city: City | null, street: Street | null): void {
   const pre = document.getElementById("selection");
   if (!pre) return;
@@ -94,9 +66,6 @@ function main(): void {
 
   const footerHost = document.getElementById("site-footer");
   if (footerHost) footerHost.innerHTML = renderSiteFooter("vanilla");
-
-  const linksHost = document.getElementById("demo-links");
-  if (linksHost) linksHost.innerHTML = renderDemoLinks("core");
 
   const cityInput = document.getElementById("city-input") as HTMLInputElement;
   const cityList = document.getElementById("city-suggestions") as HTMLUListElement;
@@ -268,7 +237,6 @@ function main(): void {
     }
   });
 
-  renderFooter();
   renderSelection(null, null);
 }
 

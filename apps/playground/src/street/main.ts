@@ -301,7 +301,7 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
       sortedCouncils.length
         ? `<section class="card">
       <h2>התפלגות לפי מועצה אזורית</h2>
-      <p class="section-lead">כמה <em>יישובים</em> תחת אותה מועצה אזורית (שדה Regional_Council ברשימת הישובים) נושאים את השם «${nameSafe}» — לא כל יישוב במועצה, רק אלו שיש להם את השם במאגר.</p>
+      <p class="section-lead">כמה <em>יישובים</em> תחת אותה מועצה אזורית נושאים את השם «${nameSafe}» — לפי רשימת הישובים, לא כל יישוב במועצה אלא רק אלו שיש להם את השם במאגר.</p>
       <div class="table-wrap table-wrap--compact">
         <table class="data-table">
           <thead><tr><th>מועצה אזורית</th><th>יישובים</th><th>מסך השם בארץ</th></tr></thead>
@@ -323,7 +323,7 @@ function renderStreetDetail(entry: StreetNameIndexEntry, index: StreetNameIndexF
           <tbody>${formRows}</tbody>
         </table>
       </div>
-      <p class="hint"><a href="/settlement-types.html">סוגי יישוב</a> · מעמד מוניציפלי (עירייה, מו״מ) הוא שדה נפרד בקובץ הלמ״ס.</p>
+      <p class="hint"><a href="/settlement-types.html">סוגי יישוב</a> · עירייה ומועצה מקומית מסווגים בנפרד בקובץ הלמ״ס.</p>
     </section>`
         : ""
     }
@@ -433,7 +433,6 @@ function wireDetail(entry: StreetNameIndexEntry): void {
 }
 
 function landingJsonLd(index: StreetNameIndexFile): object[] {
-  const top = index.entries.slice(0, 10);
   const leadersLine = formatTopStreetLeadersSentence(index.entries, {
     prefix: "דירוג שמות רחוב",
     context: "במאגר",
@@ -459,18 +458,11 @@ function landingJsonLd(index: StreetNameIndexFile): object[] {
     {
       "@type": "FAQPage",
       mainEntity: [
-        pageSummaryFaqEntity("איך נמדד «שם רחוב נפוץ» במאגר?", hubQuote),
-        ...(faqLead
-          ? [
-              pageSummaryFaqEntity("מהו שם הרחוב המוביל בדירוג?", faqLead),
-              pageSummaryFaqEntity(
-                "מהו שם הרחוב בעשירייה במקום?",
-                top[9] != null
-                  ? `במקום ה־10: «${top[9].nameHe}» ב־${formatNumber(top[9].localityCount)} יישובים.`
-                  : "ראו את הטבלה המלאה בעמוד.",
-              ),
-            ]
-          : []),
+        pageSummaryFaqEntity("מה שם הרחוב הכי נפוץ בישראל?", faqLead ?? hubQuote),
+        pageSummaryFaqEntity(
+          "איך נספר «שם רחוב נפוץ»?",
+          "לפי מספר יישובים שבהם מופיע לפחות רחוב אחד עם אותו שם רשמי — כל יישוב נספר פעם אחת לכל שם.",
+        ),
       ],
     },
   ];
