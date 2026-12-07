@@ -2,50 +2,62 @@
 <html lang="he" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="robots" content="noindex, follow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="דמו Vanilla JS להשלמה ליישוב ורחוב בישראל — @il-address/core עם נתונים מ-data.gov.il."
+    />
     <title>הדגמת Vanilla JS — מחוזות ערים ורחובות בישראל</title>
+    <link rel="canonical" href="https://il-address.netlify.app/vanilla.html" />
+    <meta property="og:title" content="הדגמת Vanilla JS — IL Address" />
+    <meta
+      property="og:description"
+      content="חיווט ידני לשדות טופס עם searchCities ו-searchStreets."
+    />
+    <meta property="og:url" content="https://il-address.netlify.app/vanilla.html" />
   </head>
   <body>
-    <main class="page">
+    <main class="page page--wide">
       <div id="demo-nav"></div>
 
-      <header class="hero">
-        <p class="eyebrow">@il-address/core</p>
-        <h1>כתובת בישראל — Vanilla JS</h1>
+      <header class="hero hero--compact">
+        <p class="eyebrow">דמו · @il-address/core</p>
+        <h1>השלמה ליישוב ורחוב</h1>
         <p class="subtitle">
-          Plain DOM wiring with <code>searchCities</code> and <code>searchStreets</code>.
-          Data from
-          <a href="https://data.gov.il" target="_blank" rel="noreferrer">data.gov.il</a>.
+          חיווט ידני לשדות טופס עם <code dir="ltr">searchCities</code> ו־<code dir="ltr">searchStreets</code>.
+          <a href="/developers.html"> חזרה לעמוד למפתחים</a>
         </p>
-        <div id="demo-links"></div>
       </header>
 
-      <section class="card">
-        <label class="field">
-          <span class="label">עיר</span>
-          <input id="city-input" class="input" placeholder="הקלד שם עיר" autocomplete="off" />
-          <ul id="city-suggestions" class="suggestions hidden" role="listbox"></ul>
-        </label>
+      <article class="page-stack">
+        <section class="card">
+          <label class="field">
+            <span class="label">יישוב</span>
+            <input id="city-input" class="input" placeholder="הקלד שם יישוב" autocomplete="off" />
+            <ul id="city-suggestions" class="suggestions hidden" role="listbox"></ul>
+          </label>
 
-        <label class="field">
-          <span class="label">רחוב</span>
-          <input
-            id="street-input"
-            class="input"
-            placeholder="בחר עיר קודם"
-            autocomplete="off"
-            disabled
-          />
-          <ul id="street-suggestions" class="suggestions hidden" role="listbox"></ul>
-        </label>
+          <label class="field">
+            <span class="label">רחוב</span>
+            <input
+              id="street-input"
+              class="input"
+              placeholder="בחר יישוב קודם"
+              autocomplete="off"
+              disabled
+            />
+            <ul id="street-suggestions" class="suggestions hidden" role="listbox"></ul>
+          </label>
+        </section>
 
-        <div class="selection">
+        <section class="card">
           <h2>בחירה נוכחית</h2>
           <pre id="selection"></pre>
-        </div>
-      </section>
+        </section>
+      </article>
 
-      <footer id="meta" class="meta"></footer>
       <div id="site-footer"></div>
     </main>
 

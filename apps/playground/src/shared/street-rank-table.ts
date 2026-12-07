@@ -1,5 +1,6 @@
 import { formatNumber } from "./dataset-insights";
 import { streetPageUrl } from "./data-urls";
+import { denseRankedStreetRows } from "./top-street-names";
 import { copyToClipboard, downloadText } from "./export";
 import {
   findStreetNameExact,
@@ -23,20 +24,26 @@ export function renderStreetRankTable(
   },
 ): string {
   const limit = options.limit ?? 10;
-  const slice = rows.slice(0, limit);
-  if (!slice.length) return "";
+  const ranked = denseRankedStreetRows(rows).slice(0, limit);
+  if (!ranked.length) return "";
 
-  const body = slice
+  const tieAt = (rank: number, count: number) =>
+    ranked.filter((r) => r.rank === rank && r.row.localityCount === count).length > 1;
+
+  const body = ranked
     .map(
-      (row, index) => `<tr>
-        <td>${index + 1}</td>
+      ({ rank, row }) => {
+        const tie = tieAt(rank, row.localityCount);
+        return `<tr>
+        <td>${tie ? `${rank}=` : rank}</td>
         <td><a href="${explorerUrl(row.nameHe)}">${row.nameHe}</a></td>
         <td>${formatNumber(row.localityCount)}</td>
         <td class="data-table__actions">
           <a class="btn btn--small" href="${explorerUrl(row.nameHe)}">פרטים</a>
           <button type="button" class="btn btn--small" data-export-street-cities="${encodeURIComponent(row.nameHe)}">יישובים CSV</button>
         </td>
-      </tr>`,
+      </tr>`;
+      },
     )
     .join("\n");
 

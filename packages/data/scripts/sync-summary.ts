@@ -294,7 +294,7 @@ function buildRegionSummaryMarkdown(
 
 export function buildPrBody(input: SyncSummaryInput, bullets: string): string {
   return [
-    "Automated weekly sync from [data.gov.il](https://data.gov.il).",
+    "Automated daily sync from [data.gov.il](https://data.gov.il).",
     "",
     `## Data sync ${input.generatedAtDate}`,
     "",
@@ -325,7 +325,7 @@ async function prependChangelogEntry(
   const header = [
     "# יומן שינויי נתונים",
     "",
-    "רשומות אוטומטיות מסנכרון שבועי מ־[data.gov.il](https://data.gov.il). החדש ביותר למעלה.",
+    "רשומות אוטומטיות מסנכרון יומי מ־[data.gov.il](https://data.gov.il). החדש ביותר למעלה.",
     "",
   ].join("\n");
 

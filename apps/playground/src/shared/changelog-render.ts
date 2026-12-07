@@ -4,6 +4,7 @@ import type { SyncStreetDelta } from "./sync-delta";
 
 export type ChangelogRenderOptions = {
   streetsAddedByCity?: Record<string, SyncStreetDelta[]>;
+  streetsRemovedByCity?: Record<string, SyncStreetDelta[]>;
 };
 
 function deltaBadge(delta: number, suffix?: string): string {
@@ -55,6 +56,7 @@ const STREET_DETAIL_PREVIEW = 30;
 function parseCityCountRow(
   line: string,
   streetsAddedByCity?: Record<string, SyncStreetDelta[]>,
+  streetsRemovedByCity?: Record<string, SyncStreetDelta[]>,
 ): string | null {
   const m = line.match(/^(.+?) \(קוד (\d+)\): (\d+) ← (\d+) \(([+-]?\d+) רחובות\)$/);
   if (!m) return null;
@@ -62,7 +64,12 @@ function parseCityCountRow(
   const delta = Number(deltaRaw);
   const codeNum = Number(code);
   const cityUrl = cityPageUrl(codeNum);
-  const streets = delta > 0 ? streetsAddedByCity?.[String(codeNum)] ?? [] : [];
+  const added = delta > 0 ? streetsAddedByCity?.[String(codeNum)] ?? [] : [];
+  const removed = delta < 0 ? streetsRemovedByCity?.[String(codeNum)] ?? [] : [];
+
+  let detail = "";
+  if (added.length > 0) detail += renderStreetsAddedDetailRow(added, cityUrl);
+  if (removed.length > 0) detail += renderStreetsRemovedDetailRow(removed, cityUrl);
 
   return `<tr>
     <td class="changelog-delta__city">
@@ -73,7 +80,7 @@ function parseCityCountRow(
       <span class="changelog-count-range">מ־<span class="changelog-count changelog-count--before">${Number(before).toLocaleString("he-IL")}</span> ל־<span class="changelog-count changelog-count--after">${Number(after).toLocaleString("he-IL")}</span></span>
     </td>
     <td class="changelog-delta__change">${deltaBadge(delta, "רחובות")}</td>
-  </tr>${streets.length > 0 ? renderStreetsAddedDetailRow(streets, cityUrl) : ""}`;
+  </tr>${detail}`;
 }
 
 function renderStreetsAddedDetailRow(
@@ -91,10 +98,35 @@ function renderStreetsAddedDetailRow(
     .join("");
   return `<tr class="changelog-delta__detail-row">
     <td colspan="${colSpan}">
-      <details class="changelog-streets-added">
+      <details class="changelog-streets-detail changelog-streets-detail--added">
         <summary>רחובות שנוספו (${streets.length.toLocaleString("he-IL")})</summary>
-        <ul class="changelog-streets-added__list">${items}</ul>
+        <ul class="changelog-streets-detail__list">${items}</ul>
         ${rest > 0 ? `<p class="hint">ועוד ${rest.toLocaleString("he-IL")} ברשימת הרחובות — <a href="${cityUrl}#streets">לעמוד היישוב</a></p>` : ""}
+      </details>
+    </td>
+  </tr>`;
+}
+
+function renderStreetsRemovedDetailRow(
+  streets: SyncStreetDelta[],
+  cityUrl: string,
+  colSpan = 3,
+): string {
+  const preview = streets.slice(0, STREET_DETAIL_PREVIEW);
+  const rest = streets.length - preview.length;
+  const items = preview
+    .map(
+      (s) =>
+        `<li><span class="changelog-street-removed">${hebrewLabelHtml(s.nameHe)}</span> <span class="changelog-street-code" dir="ltr">${s.code}</span> <span class="hint">(הוסר מהמאגר)</span></li>`,
+    )
+    .join("");
+  return `<tr class="changelog-delta__detail-row">
+    <td colspan="${colSpan}">
+      <details class="changelog-streets-detail changelog-streets-detail--removed" open>
+        <summary>רחובות שהוסרו (${streets.length.toLocaleString("he-IL")})</summary>
+        <ul class="changelog-streets-detail__list">${items}</ul>
+        ${rest > 0 ? `<p class="hint">ועוד ${rest.toLocaleString("he-IL")} רחובות שהוסרו בסנכרון זה.</p>` : ""}
+        <p class="hint"><a href="${cityUrl}#streets">רשימת הרחובות הנוכחית בעמוד היישוב</a></p>
       </details>
     </td>
   </tr>`;
@@ -141,8 +173,23 @@ function gainedTableHtml(rows: string[]): string {
   </div>`;
 }
 
+/** Top-of-entry bullets only (ערים / רחובות / קבצים) — for overview teaser. */
+export function renderChangelogSummaryKpis(body: string): string {
+  const summaryKpis: string[] = [];
+  for (const rawLine of body.split("\n")) {
+    const line = rawLine.trim();
+    if (line.startsWith("### ")) break;
+    if (!line.startsWith("- ")) continue;
+    const kpi = parseSummaryBullet(line.slice(2).trim());
+    if (kpi) summaryKpis.push(kpi);
+  }
+  if (!summaryKpis.length) return "";
+  return `<div class="changelog-kpis">${summaryKpis.join("")}</div>`;
+}
+
 export function renderChangelogBodyRich(body: string, options?: ChangelogRenderOptions): string {
   const streetsAddedByCity = options?.streetsAddedByCity;
+  const streetsRemovedByCity = options?.streetsRemovedByCity;
   const parts: string[] = [];
   const summaryKpis: string[] = [];
   let inList = false;
@@ -251,7 +298,7 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
       }
 
       if (section === "count" && deltaRows) {
-        const row = parseCityCountRow(bullet, streetsAddedByCity);
+        const row = parseCityCountRow(bullet, streetsAddedByCity, streetsRemovedByCity);
         if (row) {
           deltaRows.push(row);
           continue;

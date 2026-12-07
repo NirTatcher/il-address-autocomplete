@@ -5,3 +5,7 @@ export function ckanSearchUrl(resourceId: string): string {
 }
 
 export const CKAN_CATALOG = "https://data.gov.il";
+
+/** CBS «יישובים בישראל» on data.gov.il (lamas). Old `/he/dataset/localities-in-israel` is 404. */
+export const CBS_LOCALITIES_DATASET_URL =
+  "https://data.gov.il/he/datasets/lamas/localities-in-israel";

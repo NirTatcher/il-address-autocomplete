@@ -1,6 +1,7 @@
 import type { City } from "@il-address/core";
 import { cityPageUrl, regionPageUrl } from "./data-urls";
 import { displayHebrew, hebrewLabelHtml } from "./hebrew-display";
+import { renderHorizontalBarChart } from "./simple-bar-chart";
 
 export interface CityDelta {
   code: number;
@@ -206,4 +207,59 @@ export function renderSyncStatsHtml(stats: SyncStatsAnalysis): string {
     </div>
     ${addedBlock}
   </div>`;
+}
+
+/** Compact overview teaser: KPIs + regional bar chart + link to full changelog. */
+export function renderLatestSyncOverviewHtml(
+  stats: SyncStatsAnalysis,
+  options: {
+    date: string;
+    changesUrl: string;
+    summaryKpisHtml?: string;
+  },
+): string {
+  const chartItems = stats.regions
+    .filter((r) => r.streetDelta > 0)
+    .map((r) => ({
+      label: r.regionName,
+      value: r.streetDelta,
+      href: regionPageUrl(displayHebrew(r.regionName)),
+    }));
+
+  const chart =
+    chartItems.length > 0
+      ? renderHorizontalBarChart(chartItems, {
+          id: "overview-latest-sync-chart",
+          title: "רחובות חדשים בסנכרון — לפי מחוז",
+          hint: "אורך הפס = יחס למחוז עם הכי הרבה תוספות · פירוט מלא ביומן",
+        })
+      : "";
+
+  const totalStreets = stats.regions.reduce((sum, r) => sum + Math.max(0, r.streetDelta), 0);
+  const topCity = stats.topCities[0];
+  const parts: string[] = [];
+  if (totalStreets > 0) {
+    parts.push(`+${totalStreets.toLocaleString("he-IL")} רחובות בסנכרון`);
+  }
+  if (stats.citiesAdded.length > 0) {
+    parts.push(
+      `${stats.citiesAdded.length.toLocaleString("he-IL")} יישובים חדשים במאגר`,
+    );
+  }
+  if (topCity) {
+    parts.push(
+      `מוביל: ${topCity.nameHe} (+${topCity.streetDelta.toLocaleString("he-IL")} רחובות)`,
+    );
+  }
+  const lead =
+    parts.length > 0
+      ? `עדכון ${options.date}: ${parts.join(" · ")}.`
+      : `עדכון ${options.date} — ללא שינוי ברחובות לפי ניתוח הסנכרון.`;
+
+  return `${options.summaryKpisHtml ?? ""}
+    <p class="section-lead">${lead}</p>
+    ${chart}
+    <div class="btn-row">
+      <a class="btn btn--primary" href="${options.changesUrl}">כל יומן השינויים</a>
+    </div>`;
 }

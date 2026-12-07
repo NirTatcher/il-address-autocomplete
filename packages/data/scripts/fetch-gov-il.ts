@@ -1,5 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   CKAN_BASE,
   CKAN_USER_AGENT,
@@ -135,7 +136,7 @@ async function ckanGet<T>(action: string, params: Record<string, string>): Promi
   throw lastError;
 }
 
-async function fetchAllRecords<T>(resourceId: string): Promise<{
+export async function fetchAllRecords<T>(resourceId: string): Promise<{
   records: T[];
   total: number;
   meta: CkanResourceShowResult;
@@ -220,7 +221,13 @@ async function main(): Promise<void> {
   console.log("Done.");
 }
 
-main().catch((error: unknown) => {
-  console.error(error);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] != null &&
+  fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+
+if (isDirectRun) {
+  main().catch((error: unknown) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

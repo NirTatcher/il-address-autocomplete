@@ -1,25 +1,22 @@
-# Weekly sync of city/street data from data.gov.il (Population & Immigration Authority).
+# Daily data maintenance from data.gov.il.
 #
-# What it does:
-#   1. Fetches latest cities + streets from the government CKAN API
-#   2. Rebuilds packages/data/generated/ (skips writes if content unchanged)
-#   3. Validates record counts against live CKAN
-#   4. Opens a PR only when city/street JSON actually changed
-#      (CKAN lastModified / generatedAt-only diffs do not create a PR)
-#   5. PR body + packages/data/site/CHANGELOG.md summarize cities/streets deltas
+# Job `sync` — Population & Immigration Authority cities + streets (npm packages):
+#   1. Compares manifest.json to live CKAN (skips fetch when already in sync)
+#   2. Fetches + rebuilds generated/ when stale
+#   3. Validates, tests, opens PR when city/street JSON changed (+ CHANGELOG)
 #
-# Schedule: Sunday + Wednesday at 03:17 UTC (backup if daily data-sync-poll missed a change).
-# Skips fetch when manifest already matches CKAN (see check:ckan).
-# Manual run: Actions tab → Data Sync → Run workflow (always fetches when dispatched).
+# Job `cbs-enrichment` — CBS / הלמ״ס localities (playground site/ only):
+#   1. Compares CKAN to packages/data/site/settlement-type-stats.json (check:cbs)
+#   2. When stale: fetch:cbs → stats:streets → PR for site/*.json
+#
+# Schedule: daily ~04:17 UTC. workflow_dispatch runs full gov fetch + CBS refresh attempt.
 name: Data Sync
 
 on:
   schedule:
-    - cron: "17 3 * * 0" # Sunday
-    - cron: "17 3 * * 3" # Wednesday backup
+    - cron: "17 4 * * *" # daily 04:17 UTC
   workflow_dispatch:
 
-# Required for create-pull-request to open a PR with the updated data
 permissions:
   contents: write
   pull-requests: write
@@ -30,7 +27,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Reads pnpm version from package.json → "packageManager": "pnpm@9.15.4"
       - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
@@ -57,8 +53,6 @@ jobs:
             exit "$code"
           fi
 
-      # Download ~1,300 cities and ~152k street records from data.gov.il,
-      # then transform into generated/cities.json + generated/streets/{code}.json
       - name: Fetch and rebuild data
         if: github.event_name == 'workflow_dispatch' || steps.ckan.outputs.skip_fetch != 'true'
         run: |
@@ -69,8 +63,6 @@ jobs:
         if: github.event_name == 'schedule' && steps.ckan.outputs.skip_fetch == 'true'
         run: echo "CKAN matches manifest — skipping fetch and PR."
 
-      # Compare local manifest against live CKAN counts + anchor city checks
-      # (Tel Aviv, Jerusalem, Haifa). Fails the job if counts don't match.
       - name: Validate and test
         if: github.event_name == 'workflow_dispatch' || steps.ckan.outputs.skip_fetch != 'true'
         run: |
@@ -78,17 +70,13 @@ jobs:
           pnpm test
           pnpm build
 
-      # Only creates a PR when city/street JSON content changed.
-      # CKAN lastModified or generatedAt-only refreshes leave the tree clean — no PR.
-      # Review and merge manually — no auto-deploy.
-      # Build writes packages/data/sync-summary.md (gitignored) + appends site/CHANGELOG.md.
       - name: Prepare PR body
         if: github.event_name == 'workflow_dispatch' || steps.ckan.outputs.skip_fetch != 'true'
         run: |
           SUMMARY="packages/data/sync-summary.md"
           if [ ! -f "$SUMMARY" ]; then
             printf '%s\n' \
-              'Automated weekly sync from [data.gov.il](https://data.gov.il).' \
+              'Automated daily sync from [data.gov.il](https://data.gov.il).' \
               '' \
               'No city/street content changes detected (metadata-only or empty run).' \
               > "$SUMMARY"
@@ -102,4 +90,84 @@ jobs:
           commit-message: "chore(data): sync from data.gov.il"
           body-path: packages/data/sync-summary.md
           branch: chore/data-sync
+          delete-branch: true
+
+  cbs-enrichment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Compare CBS to committed site stats
+        id: cbs
+        if: github.event_name == 'schedule'
+        run: |
+          set +e
+          pnpm --filter @il-address/data check:cbs
+          code=$?
+          if [ "$code" -eq 0 ]; then
+            echo "skip_refresh=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$code" -eq 2 ]; then
+            echo "skip_refresh=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          else
+            exit "$code"
+          fi
+
+      - name: Refresh CBS site stats
+        if: github.event_name == 'workflow_dispatch' || steps.cbs.outputs.skip_refresh != 'true'
+        run: |
+          pnpm --filter @il-address/data fetch:cbs
+          pnpm --filter @il-address/data stats:streets
+
+      - name: Already in sync (scheduled)
+        if: github.event_name == 'schedule' && steps.cbs.outputs.skip_refresh == 'true'
+        run: echo "CBS matches site stats — skipping fetch and PR."
+
+      - name: Prepare PR body
+        if: github.event_name == 'workflow_dispatch' || steps.cbs.outputs.skip_refresh != 'true'
+        run: |
+          node --input-type=module -e "
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const stats = JSON.parse(readFileSync('packages/data/site/settlement-type-stats.json', 'utf8'));
+          const s = stats.source;
+          const body = [
+            'Automated refresh of playground site stats from CBS (הלמ״ס) localities on [data.gov.il](https://data.gov.il).',
+            '',
+            '## CBS source',
+            '',
+            '- resource: \`' + s.resourceId + '\`',
+            '- lastModified: ' + (s.lastModified ?? '—'),
+            '- file year: ' + (s.cbsYear ?? '—'),
+            '- rows: ' + (s.recordCount ?? '—'),
+            '- matched cities in package: ' + stats.match.matchedCount + ' / ' + stats.match.packageCityCount,
+            '',
+            '### Review',
+            '',
+            '- [ ] Skim סוגי יישוב / מצב נוכחי on the demo after deploy',
+            '- [ ] CI passes',
+            '',
+          ].join('\n');
+          writeFileSync('packages/data/cbs-sync-summary.md', body);
+          "
+
+      - name: Create PR if site stats changed
+        if: github.event_name == 'workflow_dispatch' || steps.cbs.outputs.skip_refresh != 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          title: "chore(site): refresh CBS (LAMAS) enrichment"
+          commit-message: "chore(site): refresh CBS enrichment stats"
+          body-path: packages/data/cbs-sync-summary.md
+          branch: chore/cbs-site-stats
+          add-paths: |
+            packages/data/site/
           delete-branch: true

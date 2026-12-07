@@ -3,6 +3,12 @@ import { formatNumber } from "./dataset-insights";
 import { streetPageUrl } from "./data-urls";
 import { absoluteUrl } from "./site-meta";
 import type { StreetNameIndexEntry, StreetNameIndexFile } from "./street-name-index";
+import {
+  denseRankedStreetRows,
+  formatTopStreetLeadersSentence,
+  leaderChipHtml,
+  topTierStreetNames,
+} from "./top-street-names";
 
 const PAGE_SIZE = 50;
 
@@ -13,11 +19,12 @@ function escapeHtml(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function rowHtml(entry: StreetNameIndexEntry, globalRank: number): string {
+function rowHtml(entry: StreetNameIndexEntry, globalRank: number, tie: boolean): string {
   const name = escapeHtml(entry.nameHe);
   const top = globalRank <= 3 ? ` data-table__rank--top${globalRank}` : "";
+  const rankLabel = tie ? `${globalRank}=` : String(globalRank);
   return `<tr>
-        <td class="data-table__rank${top}" dir="ltr">${globalRank}</td>
+        <td class="data-table__rank${top}" dir="ltr">${rankLabel}</td>
         <td><a class="street-rankings__name" href="${streetPageUrl(entry.nameHe)}"><bdi class="hebrew-label" dir="auto">${name}</bdi></a></td>
         <td class="data-table__count">${formatNumber(entry.localityCount)}</td>
         <td class="data-table__actions"><a class="btn btn--small btn--ghost" href="${streetPageUrl(entry.nameHe)}">פרטים</a></td>
@@ -33,7 +40,11 @@ export function mountStreetNameRankings(
   let page = 1;
   let multiOnly = false;
 
-  const rankByName = index.lookup;
+  const denseRanks = denseRankedStreetRows(index.entries);
+  const rankByName = new Map(denseRanks.map((r) => [r.row.nameHe, r]));
+  const tieAtRank = (rank: number, count: number) =>
+    denseRanks.some((r) => r.rank === rank && r.row.localityCount === count) &&
+    denseRanks.filter((r) => r.rank === rank && r.row.localityCount === count).length > 1;
 
   const filtered = (): StreetNameIndexEntry[] => {
     const q = tableFilter.trim();
@@ -63,8 +74,10 @@ export function mountStreetNameRankings(
 
     tbody.innerHTML = slice
       .map((entry) => {
-        const globalRank = (rankByName[entry.nameHe] ?? -1) + 1;
-        return rowHtml(entry, globalRank > 0 ? globalRank : 0);
+        const hit = rankByName.get(entry.nameHe);
+        const globalRank = hit?.rank ?? 0;
+        const tie = hit ? tieAtRank(hit.rank, hit.row.localityCount) : false;
+        return rowHtml(entry, globalRank, tie);
       })
       .join("\n");
 
@@ -105,12 +118,11 @@ export function mountStreetNameRankings(
 }
 
 export function renderStreetRankingsSection(index: StreetNameIndexFile): string {
-  const leaders = index.entries
-    .slice(0, 3)
-    .map(
-      (row, i) =>
-        `<a class="leader-chip" href="${streetPageUrl(row.nameHe)}"><span class="leader-chip__rank" aria-hidden="true">#${i + 1}</span> ${escapeHtml(row.nameHe)} <span class="leader-chip__meta">${formatNumber(row.localityCount)}</span></a>`,
-    )
+  const tier = topTierStreetNames(index.entries);
+  const tie = tier.length > 1;
+  const leaders = tier
+    .slice(0, 6)
+    .map((row) => leaderChipHtml(row, 1, tie))
     .join("");
 
   return `<section class="card card--rankings" id="street-rankings">
@@ -159,20 +171,19 @@ export function buildTopStreetNamesJsonLd(
   entries: StreetNameIndexEntry[],
   limit = 10,
 ): object {
-  const top = entries.slice(0, limit);
-  if (!top.length) return { "@type": "WebPage", name: "שמות רחוב" };
-  const leader = top[0]!;
+  if (!entries.length) return { "@type": "WebPage", name: "שמות רחוב" };
+  const ranked = denseRankedStreetRows(entries).slice(0, limit);
   return {
     "@type": "ItemList",
     name: "שמות רחוב נפוצים בישראל",
     itemListOrder: "https://schema.org/ItemListOrderDescending",
-    numberOfItems: top.length,
-    itemListElement: top.map((row, index) => ({
+    numberOfItems: ranked.length,
+    itemListElement: ranked.map(({ rank, row }) => ({
       "@type": "ListItem",
-      position: index + 1,
+      position: rank,
       name: row.nameHe,
       url: absoluteUrl(streetPageUrl(row.nameHe)),
     })),
-    description: `השם הנפוץ ביותר במאגר הוא «${leader.nameHe}» — ${leader.localityCount} יישובים.`,
+    description: formatTopStreetLeadersSentence(entries, { context: "במאגר" }),
   };
 }

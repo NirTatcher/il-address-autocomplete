@@ -73,5 +73,13 @@
         "nameHe": "ארמונות"
       }
     ]
+  },
+  "streetsRemovedByCity": {
+    "2710": [
+      {
+        "code": 343,
+        "nameHe": "אלתופיק"
+      }
+    ]
   }
 }

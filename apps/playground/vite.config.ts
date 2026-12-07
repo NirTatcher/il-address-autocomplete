@@ -27,10 +27,13 @@ function sitemapLastmodPlugin(): Plugin {
         "/vanilla.html",
         "/changes.html",
         "/regions.html",
+        "/councils.html",
+        "/settlement-types.html",
         "/catalog.html",
         "/city.html",
         "/street.html",
         "/export.html",
+        "/developers.html",
       ];
       const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -54,7 +57,8 @@ ${paths
 export default defineConfig({
   plugins: [react(), sitemapLastmodPlugin()],
   server: {
-    port: 5173,
+    port: 5176,
+    strictPort: true,
     fs: {
       allow: [path.resolve(__dirname, "../..")],
     },
@@ -67,10 +71,13 @@ export default defineConfig({
         vanilla: path.resolve(__dirname, "vanilla.html"),
         changes: path.resolve(__dirname, "changes.html"),
         regions: path.resolve(__dirname, "regions.html"),
+        councils: path.resolve(__dirname, "councils.html"),
+        settlementTypes: path.resolve(__dirname, "settlement-types.html"),
         catalog: path.resolve(__dirname, "catalog.html"),
         city: path.resolve(__dirname, "city.html"),
         street: path.resolve(__dirname, "street.html"),
         export: path.resolve(__dirname, "export.html"),
+        developers: path.resolve(__dirname, "developers.html"),
       },
     },
   },

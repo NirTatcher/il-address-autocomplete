@@ -1,6 +1,90 @@
+import { cityLamasPopulation } from "./city-lamas-population";
+import { councilPageUrl } from "./council-urls";
 import { formatNumber } from "./dataset-insights";
-import { streetPageUrl } from "./data-urls";
+import { streetPageUrl, cityPageUrl } from "./data-urls";
+import { displayHebrew } from "./hebrew-display";
+import { hebrewLabelHtml } from "./hebrew-display";
+import { settlementTypesSubDistrictUrl, subDistrictNameHe } from "./subdistrict-urls";
 import type { CityChangelogHit } from "./changelog-city";
+import settlementStats from "@il-address/site-data/settlement-type-stats.json";
+import {
+  pushRegionMunicipalInsightChips,
+  type RegionMunicipalBreakdown,
+} from "./region-municipal-breakdown";
+import {
+  CBS_POPULATION_TOOLTIP,
+  defaultCbsPopulationYear,
+  renderCbsPopulationSourceLabel,
+  renderInsightPopulationSumChip,
+} from "./cbs-population-copy";
+import { escapeHtml } from "./hebrew-display";
+import {
+  formatHebrewNameList,
+  streetNameCountTiers,
+  tierWorthShowingAsLeader,
+  topTierStreetNames,
+  type StreetNameByLocality,
+} from "./top-street-names";
+
+export function pushStreetNameLeaderChips(
+  items: string[],
+  topStreetNames: StreetNameByLocality[],
+  options: { scopeLabel: string; contextIn: string },
+): void {
+  const tiers = streetNameCountTiers(topStreetNames);
+  let tiersShown = 0;
+  for (const tier of tiers) {
+    if (!tierWorthShowingAsLeader(tier)) break;
+    if (tiersShown >= 3) break;
+    const rank = tiersShown + 1;
+    const count = tier[0]!.localityCount;
+    const scope = options.scopeLabel;
+    const label =
+      tier.length > 1
+        ? rank === 1
+          ? `תיקו בראש ה${scope}`
+          : `תיקו למקום ${rank}`
+        : rank === 1
+          ? `שם נפוץ ב${scope}`
+          : `מקום ${rank} ב${scope}`;
+    const links =
+      tier.length > 1
+        ? tier
+            .map((row) => streetInsightLink(row.nameHe, row.localityCount, options.contextIn))
+            .join(", ")
+        : streetInsightLink(tier[0]!.nameHe, count, options.contextIn);
+    items.push(
+      `<li>${
+        rank <= 3 && tier.length === 1
+          ? `<span class="insight-chips__rank" dir="ltr" aria-hidden="true">#${rank}</span>`
+          : ""
+      }<span class="insight-chips__label">${label}</span> ${links} <span class="insight-chips__meta">(${formatNumber(count)} יישובים)</span></li>`,
+    );
+    tiersShown += 1;
+  }
+}
+
+/** One leading tier of street names in a geographic/admin scope (מועצה, צורת יישוב, …). */
+export function pushScopedStreetLeaderChip(
+  items: string[],
+  rows: StreetNameByLocality[] | null | undefined,
+  options: { label: string; contextIn: string },
+): void {
+  if (!rows?.length) return;
+  const leaders = topTierStreetNames(rows);
+  if (!tierWorthShowingAsLeader(leaders)) return;
+  const count = leaders[0]!.localityCount;
+  if (leaders.length === 1) {
+    items.push(
+      `<li><span class="insight-chips__label">${options.label}</span> ${streetInsightLink(leaders[0]!.nameHe, count, options.contextIn)} <span class="insight-chips__meta">(${formatNumber(count)} יישובים)</span></li>`,
+    );
+    return;
+  }
+  const links = leaders.map((r) => streetInsightLink(r.nameHe, r.localityCount, options.contextIn)).join(", ");
+  items.push(
+    `<li><span class="insight-chips__label">תיקו — ${options.label}</span> ${links} <span class="insight-chips__meta">(${formatNumber(count)} יישובים לכל שם)</span></li>`,
+  );
+}
 
 export function streetInsightLink(nameHe: string, localityCount: number, context?: string): string {
   const title = context
@@ -10,15 +94,32 @@ export function streetInsightLink(nameHe: string, localityCount: number, context
 }
 
 type RegionCity = { code: number; nameHe: string; streetCount: number };
-type RegionStreetName = { nameHe: string; localityCount: number };
+type RegionStreetName = StreetNameByLocality;
 
-export function renderRegionInsightChips(
-  regionName: string,
-  cities: RegionCity[],
-  topStreetNames: RegionStreetName[],
-): string {
+export function renderRegionInsightChips(options: {
+  regionName: string;
+  cities: RegionCity[];
+  topStreetNames: RegionStreetName[];
+  municipalBreakdown?: RegionMunicipalBreakdown | null;
+  cbsPopulationSum?: number;
+  cbsPopulationCityCount?: number;
+  cityCount?: number;
+}): string {
+  const { regionName, cities, topStreetNames } = options;
   const topCity = [...cities].sort((a, b) => b.streetCount - a.streetCount)[0];
   const items: string[] = [];
+
+  if (
+    options.cbsPopulationSum != null &&
+    options.cbsPopulationSum > 0 &&
+    options.cbsPopulationCityCount != null &&
+    options.cbsPopulationCityCount > 0
+  ) {
+    const total = options.cityCount ?? cities.length;
+    const year = settlementStats.source.cbsYear ?? "";
+    const detail = `<span class="insight-chips__detail">הלמ״ס ${year} · ${formatNumber(options.cbsPopulationCityCount)}/${formatNumber(total)} יישובים</span>`;
+    items.push(renderInsightPopulationSumChip(options.cbsPopulationSum, detail));
+  }
 
   if (topCity && topCity.streetCount > 0) {
     items.push(
@@ -26,16 +127,73 @@ export function renderRegionInsightChips(
     );
   }
 
-  for (const [i, row] of topStreetNames.slice(0, 3).entries()) {
-    const rank = i + 1;
-    items.push(
-      `<li><span class="insight-chips__rank" dir="ltr" aria-hidden="true">#${rank}</span><span class="insight-chips__label">שם נפוץ במחוז</span> ${streetInsightLink(row.nameHe, row.localityCount, `במחוז ${regionName}`)} <span class="insight-chips__meta">(${formatNumber(row.localityCount)} יישובים)</span></li>`,
-    );
+  pushStreetNameLeaderChips(items, topStreetNames, {
+    scopeLabel: "מחוז",
+    contextIn: `במחוז ${regionName}`,
+  });
+
+  if (options.municipalBreakdown) {
+    pushRegionMunicipalInsightChips(items, regionName, options.municipalBreakdown);
   }
 
   if (!items.length) return "";
 
-  return `<ul class="insight-chips" role="list">${items.join("")}</ul>`;
+  return `<ul class="insight-chips insight-chips--wrap" role="list">${items.join("")}</ul>`;
+}
+
+type CouncilCityRow = { code: number; nameHe: string; streetCount: number };
+
+export function renderCouncilInsightChips(options: {
+  councilName: string;
+  cities: CouncilCityRow[];
+  topStreetNames?: StreetNameByLocality[];
+  cbsPopulationSum?: number;
+  cbsPopulationCityCount?: number;
+}): string {
+  const items: string[] = [];
+  const cityCount = options.cities.length;
+  const councilLabel = displayHebrew(options.councilName);
+  const topStreet = [...options.cities].sort((a, b) => b.streetCount - a.streetCount)[0];
+
+  if (
+    options.cbsPopulationSum != null &&
+    options.cbsPopulationSum > 0 &&
+    options.cbsPopulationCityCount != null &&
+    options.cbsPopulationCityCount > 0
+  ) {
+    const year = settlementStats.source.cbsYear ?? "";
+    const detail = `<span class="insight-chips__detail">הלמ״ס ${year} · ${formatNumber(options.cbsPopulationCityCount)}/${formatNumber(cityCount)} יישובים</span>`;
+    items.push(renderInsightPopulationSumChip(options.cbsPopulationSum, detail));
+  }
+
+  if (topStreet && topStreet.streetCount > 0 && cityCount >= 2) {
+    items.push(
+      `<li><span class="insight-chips__label">הכי הרבה רחובות</span> <a href="${cityPageUrl(topStreet.code)}">${topStreet.nameHe}</a> <span class="insight-chips__meta">(${formatNumber(topStreet.streetCount)})</span></li>`,
+    );
+  }
+
+  let topPop: { code: number; nameHe: string; population: number } | null = null;
+  for (const c of options.cities) {
+    const pop = cityLamasPopulation(c.code);
+    if (pop != null && (!topPop || pop > topPop.population)) {
+      topPop = { code: c.code, nameHe: c.nameHe, population: pop };
+    }
+  }
+  if (topPop && cityCount >= 2) {
+    items.push(
+      `<li><span class="insight-chips__label">הכי הרבה תושבים</span> <a href="${cityPageUrl(topPop.code)}">${topPop.nameHe}</a> <span class="insight-chips__meta" dir="ltr">(${formatNumber(topPop.population)})</span></li>`,
+    );
+  }
+
+  if (options.topStreetNames?.length) {
+    pushStreetNameLeaderChips(items, options.topStreetNames, {
+      scopeLabel: "מועצה",
+      contextIn: `במועצה ${councilLabel}`,
+    });
+  }
+
+  if (!items.length) return "";
+  return `<ul class="insight-chips insight-chips--wrap" role="list">${items.join("")}</ul>`;
 }
 
 function renderCitySyncChip(hit: CityChangelogHit, latestSyncDate?: string): string {
@@ -67,15 +225,42 @@ export function renderCityInsightChips(options: {
   streetCount: number;
   aliasTotal: number;
   streetsWithAliases: number;
-  maxAliasStreet: { nameHe: string; count: number } | null;
+  maxAliasStreets: { nameHe: string; count: number }[];
   regionName: string;
-  regionStreetLeader?: { nameHe: string; localityCount: number } | null;
+  regionStreetLeaders?: StreetNameByLocality[] | null;
   lastChangelogHit?: CityChangelogHit | null;
   latestChangelogDate?: string;
+  cbsPopulation?: number | null;
+  cbsPopulationYear?: number | null;
+  cbsSubDistrictCode?: number | null;
+  cbsSubDistrictName?: string | null;
+  councilCode?: number | null;
+  councilName?: string | null;
+  peerStreetScopes?: { leaders: StreetNameByLocality[]; label: string; contextIn: string }[];
 }): string {
   const items: string[] = [
     `<li><span class="insight-chips__label">רחובות רשומים</span> <span class="insight-chips__meta">${formatNumber(options.streetCount)}</span></li>`,
   ];
+
+  if (options.cbsPopulation != null && options.cbsPopulation > 0) {
+    const year = defaultCbsPopulationYear(options.cbsPopulationYear, null);
+    items.push(
+      `<li><span class="insight-chips__label">תושבים</span> <span class="insight-chips__meta" title="${escapeHtml(CBS_POPULATION_TOOLTIP)}">${formatNumber(options.cbsPopulation)}</span> <span class="hint insight-chips__source">${renderCbsPopulationSourceLabel(year)}</span></li>`,
+    );
+  }
+
+  if (options.cbsSubDistrictName && options.cbsSubDistrictCode != null) {
+    const href = settlementTypesSubDistrictUrl(options.cbsSubDistrictCode);
+    items.push(
+      `<li><span class="insight-chips__label">הלמ״ס</span> <a href="${href}">${hebrewLabelHtml(subDistrictNameHe(options.cbsSubDistrictName))}</a> <span class="insight-chips__meta" dir="ltr">${options.cbsSubDistrictCode}</span></li>`,
+    );
+  }
+
+  if (options.councilCode != null && options.councilCode > 0 && options.councilName) {
+    items.push(
+      `<li><span class="insight-chips__label">מועצה אזורית</span> <a href="${councilPageUrl(options.councilCode)}" title="שיוך למועצה אזורית ברשימת הישובים">${hebrewLabelHtml(displayHebrew(options.councilName))}</a> <span class="insight-chips__meta">קוד ${options.councilCode}</span></li>`,
+    );
+  }
 
   if (options.aliasTotal > 0) {
     items.push(
@@ -83,17 +268,28 @@ export function renderCityInsightChips(options: {
     );
   }
 
-  if (options.maxAliasStreet && options.maxAliasStreet.count > 0) {
+  const aliasLeaders = options.maxAliasStreets.filter((s) => s.count > 0);
+  if (aliasLeaders.length === 1) {
     items.push(
-      `<li><span class="insight-chips__label">הכי הרבה כינויים</span> <span title="${options.maxAliasStreet.count} כינויים">${options.maxAliasStreet.nameHe}</span></li>`,
+      `<li><span class="insight-chips__label">הכי הרבה כינויים</span> <span title="${aliasLeaders[0]!.count} כינויים">${aliasLeaders[0]!.nameHe}</span></li>`,
+    );
+  } else if (aliasLeaders.length > 1) {
+    items.push(
+      `<li><span class="insight-chips__label">תיקו בכינויים</span> <span title="${aliasLeaders[0]!.count} כינויים לכל אחד">${formatHebrewNameList(aliasLeaders.map((s) => s.nameHe), 4)}</span></li>`,
     );
   }
 
-  if (options.regionStreetLeader) {
-    const r = options.regionStreetLeader;
-    items.push(
-      `<li><span class="insight-chips__label">נפוץ במחוז ${options.regionName}</span> ${streetInsightLink(r.nameHe, r.localityCount, `במחוז ${options.regionName}`)}</li>`,
-    );
+  const ctx = `במחוז ${options.regionName}`;
+  pushScopedStreetLeaderChip(items, options.regionStreetLeaders, {
+    label: `שם נפוץ ${ctx}`,
+    contextIn: ctx,
+  });
+
+  for (const scope of options.peerStreetScopes ?? []) {
+    pushScopedStreetLeaderChip(items, scope.leaders, {
+      label: scope.label,
+      contextIn: scope.contextIn,
+    });
   }
 
   if (options.lastChangelogHit) {

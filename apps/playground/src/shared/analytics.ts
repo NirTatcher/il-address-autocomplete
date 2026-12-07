@@ -1,3 +1,5 @@
+import { initSiteNavMoreMenu } from "./demo-nav";
+
 /**
  * GoatCounter — enabled when VITE_GOATCOUNTER_COUNT_URL is set at build time.
  * Skipped in Vite dev unless VITE_ANALYTICS_DEV=true.
@@ -41,6 +43,8 @@ function seg(value: string): string {
 }
 
 export function initAnalytics(): void {
+  initSiteNavMoreMenu();
+
   if (!analyticsEnabled() || initialized) return;
   initialized = true;
 
@@ -108,6 +112,20 @@ export function trackStreetJumpSearch(): void {
 
 export function trackChangelogCopy(syncDate: string): void {
   trackEvent(`event/changes/copy/${seg(syncDate.replaceAll("/", "-"))}`, "changelog copy");
+}
+
+// --- Catalog search (home hero → catalog, in-page filter) ---
+
+export function trackCatalogSearch(surface: "home" | "catalog", query: string): void {
+  const q = query.trim();
+  if (!q) {
+    trackEvent(`event/catalog/search/${surface}/empty`, `catalog search ${surface} empty`);
+    return;
+  }
+  trackEvent(
+    `event/catalog/search/${surface}/${seg(q.slice(0, 48))}`,
+    `catalog search ${surface}`,
+  );
 }
 
 // --- Library demos (React / Vanilla pages) ---

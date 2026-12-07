@@ -1,5 +1,18 @@
 import { absoluteUrl, SITE_NAME, SITE_ORIGIN } from "./site-meta";
 
+/** Strip HTML for schema.org Answer.text (visible FAQ may keep links). */
+export function plainTextForJsonLd(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function upsertMeta(attr: "name" | "property", key: string, content: string): void {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -34,6 +47,9 @@ export function setPageSeo(options: {
   upsertMeta("property", "og:type", "website");
   upsertMeta("property", "og:locale", "he_IL");
   upsertMeta("property", "og:site_name", SITE_NAME);
+  upsertMeta("name", "twitter:card", "summary");
+  upsertMeta("name", "twitter:title", options.title);
+  upsertMeta("name", "twitter:description", options.description);
   upsertCanonical(url);
 }
 

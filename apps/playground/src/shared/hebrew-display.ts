@@ -1,6 +1,8 @@
-/** Logical Hebrew for display/URLs (gov often stores RTL parentheticals as )text(). */
+import { fixGovHebrewParens } from "@il-address/core";
+
+/** Logical Hebrew for display/URLs (gov often stores RTL parentheticals as )text()). */
 export function displayHebrew(value: string): string {
-  return value.replace(/\)([^()]*)\(/g, "($1)");
+  return fixGovHebrewParens(value);
 }
 
 export function escapeHtml(value: string): string {

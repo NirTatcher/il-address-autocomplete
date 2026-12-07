@@ -16,7 +16,10 @@ export const SYNC_SUMMARY_PATH = path.join(DATA_ROOT, "sync-summary.md");
 
 /** Matches @il-address/core fixGovHebrewParens — gov data uses )text( for RTL. */
 export function fixGovHebrewParens(value: string): string {
-  return value.replace(/\)([^()]*)\(/g, "($1)");
+  const repaired = value.replace(/\(([^()]+)\( \)([^()]+)\)/g, "($1) ($2)");
+  return repaired.replace(/\)([^()]*)\(/g, (match, inner: string) =>
+    /\S/.test(inner) ? `(${inner})` : match,
+  );
 }
 
 export function trimOrNull(value: string | null | undefined): string | null {

@@ -1,5 +1,15 @@
+import councilStats from "@il-address/site-data/regional-council-stats.json";
+import settlementStats from "@il-address/site-data/settlement-type-stats.json";
+import {
+  UI_LAMAS_LOCALITIES_FILE,
+  UI_POPULATION_AUTHORITY,
+  UI_POPULATION_AUTHORITY_BUREAU,
+  UI_SETTLEMENTS_REGISTRY,
+} from "./data-source-copy";
 import type { DatasetInsights } from "./dataset-insights";
 import { formatNumber } from "./dataset-insights";
+import { councilPageUrl } from "./council-urls";
+import { DEVELOPERS_PATH } from "./site-meta";
 import { buildTopStreetNamesFaqAnswer } from "./top-street-names";
 import { renderStreetRankTable } from "./street-rank-table";
 
@@ -13,56 +23,98 @@ export function buildGeoAnswers(insights: DatasetInsights): GeoAnswer[] {
   const topRegion = insights.topRegions[0];
   const telAviv = insights.anchors.find((a) => a.code === 5000);
   const jerusalem = insights.anchors.find((a) => a.code === 3000);
+  const date = insights.generatedAtDate;
 
   const answers: GeoAnswer[] = [
     {
-      question: "כמה ישובים רשומים בישראל במאגר שבו משתמשת החבילה?",
-      answer: `נכון ל־${insights.generatedAtDate} מופיעות ${formatNumber(insights.cityCount)} ישובים ברשימת הישובים הרשמית של רשות האוכלוסין וההגירה ב־data.gov.il, לאחר ניקוי ומיון לשימוש ב־@il-address/data.`,
+      question: "כמה ישובים יש בישראל ברשימה הרשמית?",
+      answer: `נכון ל־${date} יש ${formatNumber(insights.cityCount)} יישובים ברשימת הישובים של רשות האוכלוסין וההגירה ב־data.gov.il — אחרי ניקוי ומיון לשימוש במאגר באתר. לרשימה מלאה: <a href="/catalog.html">כל היישובים</a>.`,
     },
     {
-      question: "כמה רחובות ייחודיים יש במאגר (לא כולל כפילויות ושמות נרדפים)?",
-      answer: `במאגר נספרים ${formatNumber(insights.uniqueStreetCount)} רחובות ייחודיים (שם רשמי + כינויים נפרדים). בנתון הגולמי של הממשלה יש כ־${formatNumber(insights.rawStreetRows)} שורות כי אותו רחוב יכול להופיע כמה פעמים עם כתיב שונה.`,
+      question: "כמה רחובות יש בישראל במאגר (שמות ייחודיים)?",
+      answer: `יש ${formatNumber(insights.uniqueStreetCount)} שמות רחוב ייחודיים (שם רשמי וכינויים נפרדים). בקובץ הגולמי ב־data.gov.il יש כ־${formatNumber(insights.rawStreetRows)} שורות — אותו רחוב יכול להופיע כמה פעמים בכתיב שונה.`,
     },
     {
-      question: "באיזו עיר יש הכי הרבה רחובות?",
+      question: "כמה רחובות בירושלים וכמה בתל אביב–יפו?",
+      answer: `ירושלים (קוד 3000): ${formatNumber(jerusalem?.streetCount ?? 0)} רחובות ייחודיים. תל אביב–יפו (קוד 5000): ${formatNumber(telAviv?.streetCount ?? 0)}. המספרים מתעדכנים עם כל סנכרון מול data.gov.il.`,
+    },
+    {
+      question: "באיזו עיר הכי הרבה רחובות בישראל?",
       answer: topCity
-        ? `${topCity.nameHe} (קוד ${topCity.code}) מובילה עם ${formatNumber(topCity.streetCount)} רחובות ייחודיים בסנכרון האחרון.`
+        ? `${topCity.nameHe} (קוד ${topCity.code}) — ${formatNumber(topCity.streetCount)} רחובות ייחודיים, הכי הרבה במאגר.`
         : "אין נתונים זמינים.",
     },
     {
-      question: "כמה רחובות יש בתל אביב–יפו ובירושלים?",
-      answer: `תל אביב–יפו (קוד 5000): ${formatNumber(telAviv?.streetCount ?? 0)} רחובות. ירושלים (קוד 3000): ${formatNumber(jerusalem?.streetCount ?? 0)} רחובות. המספרים מתעדכנים בסנכרון השבועי מול data.gov.il.`,
-    },
-    {
-      question: "לכמה ישובים יש בכלל רשימת רחובות בנתון?",
-      answer: `ל־${formatNumber(insights.citiesWithStreetFiles)} יישובים יש קובץ רחובות בחבילה. ל־${formatNumber(insights.citiesWithoutStreets)} יישובים נוספים יש רישום ברשימת הערים אך ללא רחובות בנתון הממשלתי הנוכחי. ממוצע של כ־${formatNumber(insights.avgStreetsPerCityWithFiles)} רחובות ליישוב שיש לו רחובות.`,
+      question: "לכמה ישובים יש רשימת רחובות רשמית בנתון?",
+      answer: `ל־${formatNumber(insights.citiesWithStreetFiles)} יישובים יש רחובות במאגר. ל־${formatNumber(insights.citiesWithoutStreets)} יישובים נוספים יש רישום ברשימת הישובים, אבל בלי רחובות במקור כרגע. בממוצע כ־${formatNumber(insights.avgStreetsPerCityWithFiles)} רחובות ליישוב שיש לו רחובות.`,
     },
   ];
 
   if (topRegion) {
     answers.push({
-      question: "באיזה מחוז יש הכי הרבה רחובות במאגר?",
-      answer: `מחוז ${topRegion.regionName}: ${formatNumber(topRegion.streetCount)} רחובות ב־${formatNumber(topRegion.cityCount)} יישובים (סיכום לפי שדה המחוז ברשימת הישובים).`,
+      question: "באיזה מחוז בישראל הכי הרבה רחובות?",
+      answer: `מחוז ${topRegion.regionName}: ${formatNumber(topRegion.streetCount)} רחובות ב־${formatNumber(topRegion.cityCount)} יישובים — לפי חלוקת המחוזות ב־${UI_SETTLEMENTS_REGISTRY}. <a href="/regions.html?region=${encodeURIComponent(topRegion.regionName)}">פירוט המחוז</a>.`,
     });
   }
+
+  const { summary } = councilStats;
+  answers.push({
+    question: "כמה מועצות אזוריות יש וכמה יישובים תחת מועצה?",
+    answer: `יש ${formatNumber(summary.regionalCouncilCount)} מועצות אזוריות; ${formatNumber(summary.settlementsUnderCouncils)} יישובים רשומים תחת מועצה ב־data.gov.il. עוד ${formatNumber(summary.unaffiliatedCount)} יישובים ללא שיוך למועצה אזורית ברשימה — ביניהם עיריות ומועצות מקומיות. <a href="/councils.html">רשימת המועצות</a>.`,
+  });
+
+  const ashkol = councilStats.councils.find((c) => c.councilCode === 38);
+  if (ashkol) {
+    answers.push({
+      question: "כמה יישובים במועצה האזורית אשכול?",
+      answer: `${formatNumber(ashkol.cityCount)} יישובים (קוד מועצה 38); ${formatNumber(ashkol.citiesWithStreets)} מהם עם רחובות במאגר — ${formatNumber(ashkol.streetCount)} רחובות בסך הכל. <a href="${councilPageUrl(38)}">עמוד המועצה</a>.`,
+    });
+  }
+
+  const h = settlementStats.highlights;
+  const m = settlementStats.match;
+  answers.push({
+    question: "כמה עיריות, מועצות מקומיות, קיבוצים ומושבים?",
+    answer: `לפי הלמ״ס (${settlementStats.source.cbsYear ?? "עדכני"}), ממוזג לפי קוד יישוב: ${formatNumber(h.citiesMunicipal)} עיריות, ${formatNumber(h.localCouncilsMunicipal)} מועצות מקומיות, ${formatNumber(h.kibbutzForm)} קיבוצים, ${formatNumber(h.moshavForm)} מושבים — ב־${formatNumber(m.matchedCount)} מתוך ${formatNumber(m.packageCityCount)} יישובים במאגר. <a href="/settlement-types.html">סוגי יישוב</a>.`,
+  });
+
+  answers.push({
+    question: "מה ההבדל בין מחוז למועצה אזורית?",
+    answer: `ב־${UI_SETTLEMENTS_REGISTRY} של ${UI_POPULATION_AUTHORITY} יש שני סוגי שיוך נפרדים: <strong>מחוז</strong> (למשל חיפה, ירושלים) ו<strong>מועצה אזורית</strong> (קיבוצים ויישובים קטנים תחת מועצה). יישוב אחד יכול להיות במחוז אחד ועדיין תחת מועצה אזורית — למשל בגליל. <a href="/">מקורות ושכבות</a>.`,
+  });
+
+  answers.push({
+    question: "מה ההבדל בין עירייה, מועצה מקומית, קיבוץ ומושב?",
+    answer: `ברשימת הישובים ב-data.gov.il אין סוג יישוב. באתר מצרפים את ${UI_LAMAS_LOCALITIES_FILE}: סוג הרשות המקומית (עירייה, מועצה מקומית, חבר במועצה אזורית) נפרד מצורת היישוב (עיר גדולה, קיבוץ, מושב). <a href="/settlement-types.html">פירוט</a>.`,
+  });
 
   const topNames = insights.topStreetNamesByLocality;
   if (topNames.length > 0) {
     answers.push({
-      question: "אילו שמות רחוב הכי נפוצים בישראל (לפי מספר יישובים)?",
+      question: "מה שמות הרחוב הכי נפוצים בישראל?",
       answer: buildTopStreetNamesFaqAnswer(topNames),
     });
   }
 
   answers.push({
-    question: "כמה יישובים קטנים עם רחוב יחיד?",
-    answer: `${formatNumber(insights.singleStreetLocalities)} יישובים מופיעים במאגר עם רחוב אחד בלבד — לרוב יישובים קטנים או אזורי מגורים מיוחדים.`,
+    question: "כמה יישובים עם רחוב אחד בלבד?",
+    answer: `${formatNumber(insights.singleStreetLocalities)} יישובים במאגר מופיעים עם רחוב יחיד — בדרך כלל יישובים קטנים או אזורי מגורים מצומצמים.`,
   });
 
   answers.push({
-    question: "מאיפה הנתונים ומתי הם מתעדכנים?",
+    question: "מאיפה הנתונים על יישובים ורחובות ומתי הם מתעדכנים?",
     answer:
-      "מקור רשמי: מאגרי CKAN ב־data.gov.il (ישובים ורחובות עם שמות נרדפים). סנכרון אוטומטי ב־GitHub פעמיים בשבוע; רשימת השינויים מפורסמת בעמוד «שינויים» באתר זה.",
+      'המקור הרשמי הוא data.gov.il (ישובים ורחובות עם שמות נרדפים). בדיקה אוטומטית פעם ביום — כשהמאגר במקור משתנה, הנתונים באתר מתעדכנים; כל שינוי מופיע ב<a href="/changes.html">יומן השינויים</a>.',
+  });
+
+  answers.push({
+    question: "מה מופיע ברשימת הישובים הרשמית (בלי הלמ״ס)?",
+    answer: `קוד ושם יישוב, מחוז, ${UI_POPULATION_AUTHORITY_BUREAU}, ושיוך למועצה אזורית — מ־${UI_SETTLEMENTS_REGISTRY} של ${UI_POPULATION_AUTHORITY}. אין שם עירייה, קיבוץ או מושב; סיווג זה מגיע מהלמ״ס ב<a href="/settlement-types.html">סוגי יישוב</a>.`,
+  });
+
+  answers.push({
+    question: "איך משתמשים בנתונים בטופס או באפליקציה?",
+    answer: `למפתחים: ספריית JavaScript לשילוב בטופס או באפליקציה, נטענת מ־npm בלי מפתח API — <a href="${DEVELOPERS_PATH}">התקנה, דוגמאות React ו-Vanilla</a>.`,
   });
 
   return answers;
