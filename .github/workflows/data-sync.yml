@@ -7,7 +7,7 @@
 #
 # Job `cbs-enrichment` — CBS / הלמ״ס localities (playground site/ only):
 #   1. Compares CKAN to packages/data/site/settlement-type-stats.json (check:cbs)
-#   2. When stale: fetch:cbs → stats:streets → PR for site/*.json
+#   2. When stale: fetch:cbs → stats:cbs → PR for settlement-type-stats.json only
 #
 # Schedule: daily ~04:17 UTC. workflow_dispatch runs full gov fetch + CBS refresh attempt.
 name: Data Sync
@@ -127,7 +127,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || steps.cbs.outputs.skip_refresh != 'true'
         run: |
           pnpm --filter @il-address/data fetch:cbs
-          pnpm --filter @il-address/data stats:streets
+          pnpm --filter @il-address/data stats:cbs
 
       - name: Already in sync (scheduled)
         if: github.event_name == 'schedule' && steps.cbs.outputs.skip_refresh == 'true'
@@ -169,5 +169,5 @@ jobs:
           body-path: packages/data/cbs-sync-summary.md
           branch: chore/cbs-site-stats
           add-paths: |
-            packages/data/site/
+            packages/data/site/settlement-type-stats.json
           delete-branch: true

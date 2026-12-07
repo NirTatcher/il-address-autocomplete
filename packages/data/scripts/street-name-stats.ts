@@ -1,4 +1,5 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { BuiltCity, BuiltStreet } from "../src/types.ts";
 import { GENERATED_DIR, MANIFEST_PATH, readJsonFile, STREETS_DIR } from "./utils.ts";
 import type { DataManifest } from "../src/types.ts";
@@ -101,10 +102,13 @@ async function main(): Promise<void> {
   console.log(
     `  wrote site/street-name-index.json, site/region-stats.json, site/regional-council-stats.json, site/settlement-type-stats.json`,
   );
-  console.log(`  updated ${MANIFEST_PATH}`);
+  console.log(`  updated manifest topStreetNamesByLocality when explore stats changed`);
 }
 
-main().catch((error: unknown) => {
-  console.error(error);
-  process.exit(1);
-});
+const isMain = process.argv[1] === fileURLToPath(import.meta.url);
+if (isMain) {
+  main().catch((error: unknown) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

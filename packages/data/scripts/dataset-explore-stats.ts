@@ -148,7 +148,9 @@ export function buildStreetNameIndex(
     .map(([nameHe, acc]) => ({
       nameHe,
       localityCount: acc.cityCodes.length,
-      regions: [...acc.regions.entries()].sort((a, b) => b[1] - a[1]),
+      regions: [...acc.regions.entries()].sort(
+        (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "he"),
+      ),
       councils: [...acc.councils.entries()]
         .map(([councilCode, row]) => ({
           councilCode,
@@ -304,49 +306,70 @@ export interface RegionalCouncilStatsFile {
   cityByCode: Record<string, { councilCode: number; councilName: string | null }>;
 }
 
-export async function buildRegionalCouncilStats(
+async function loadGovCouncilCityByCode(
+  cities: BuiltCity[],
+): Promise<RegionalCouncilStatsFile["cityByCode"]> {
+  const rawPath = path.join(RAW_DIR, "cities.json");
+  try {
+    const raw = await readJsonFile<RawCityRecord[]>(rawPath);
+    const cityByCode: RegionalCouncilStatsFile["cityByCode"] = {};
+
+    for (const record of raw) {
+      const code = parseIntField(record.city_code);
+      if (Number.isNaN(code)) continue;
+
+      const councilCode = parseIntField(record.Regional_Council_code);
+      const councilNameRaw = trimOrNull(record.Regional_Council_name);
+      const councilName = councilNameRaw ? fixGovHebrewParens(councilNameRaw) : null;
+
+      if (!Number.isNaN(councilCode) && councilCode > 0 && councilName) {
+        cityByCode[String(code)] = { councilCode, councilName };
+      } else {
+        cityByCode[String(code)] = { councilCode: 0, councilName: null };
+      }
+    }
+    return cityByCode;
+  } catch {
+    const existing = await readJsonFile<RegionalCouncilStatsFile>(REGIONAL_COUNCIL_STATS_PATH);
+    if (!existing?.cityByCode || Object.keys(existing.cityByCode).length === 0) {
+      throw new Error(
+        "raw/cities.json missing and no packages/data/site/regional-council-stats.json — run fetch:gov + build first",
+      );
+    }
+    console.log(
+      "  regional council mapping: committed regional-council-stats.json (no raw/cities.json)",
+    );
+    return existing.cityByCode;
+  }
+}
+
+function assembleRegionalCouncilStats(
+  cityByCode: RegionalCouncilStatsFile["cityByCode"],
   cities: BuiltCity[],
   streetsByCity: Map<number, BuiltStreet[]>,
   streetCountByCity: Record<string, number>,
   generatedAt: string,
-): Promise<RegionalCouncilStatsFile> {
-  const rawPath = path.join(RAW_DIR, "cities.json");
-  const raw = await readJsonFile<RawCityRecord[]>(rawPath);
-  const builtByCode = new Map(cities.map((c) => [c.code, c]));
-
-  const cityByCode: RegionalCouncilStatsFile["cityByCode"] = {};
+): RegionalCouncilStatsFile {
   const byCouncil = new Map<
     number,
     { name: string; rows: { code: number; nameHe: string; regionName: string }[] }
   >();
   let unaffiliatedCount = 0;
 
-  for (const record of raw) {
-    const code = parseIntField(record.city_code);
-    if (Number.isNaN(code)) continue;
-    const built = builtByCode.get(code);
-    const nameHe =
-      built?.nameHe ??
-      fixGovHebrewParens(trimOrNull(record.city_name_he) ?? "");
-    const regionName =
-      built?.regionName ??
-      fixGovHebrewParens(trimOrNull(record.region_name) ?? "");
+  for (const city of cities) {
+    const meta = cityByCode[String(city.code)];
+    if (!meta) continue;
 
-    const councilCode = parseIntField(record.Regional_Council_code);
-    const councilNameRaw = trimOrNull(record.Regional_Council_name);
-    const councilName = councilNameRaw ? fixGovHebrewParens(councilNameRaw) : null;
-
-    if (!Number.isNaN(councilCode) && councilCode > 0 && councilName) {
-      cityByCode[String(code)] = { councilCode, councilName };
-      let group = byCouncil.get(councilCode);
+    const row = { code: city.code, nameHe: city.nameHe, regionName: city.regionName };
+    if (meta.councilCode > 0 && meta.councilName) {
+      let group = byCouncil.get(meta.councilCode);
       if (!group) {
-        group = { name: councilName, rows: [] };
-        byCouncil.set(councilCode, group);
+        group = { name: meta.councilName, rows: [] };
+        byCouncil.set(meta.councilCode, group);
       }
-      group.rows.push({ code, nameHe, regionName });
+      group.rows.push(row);
     } else {
       unaffiliatedCount += 1;
-      cityByCode[String(code)] = { councilCode: 0, councilName: null };
     }
   }
 
@@ -409,6 +432,56 @@ export async function buildRegionalCouncilStats(
   };
 }
 
+export async function buildRegionalCouncilStats(
+  cities: BuiltCity[],
+  streetsByCity: Map<number, BuiltStreet[]>,
+  streetCountByCity: Record<string, number>,
+  generatedAt: string,
+): Promise<RegionalCouncilStatsFile> {
+  const cityByCode = await loadGovCouncilCityByCode(cities);
+  return assembleRegionalCouncilStats(
+    cityByCode,
+    cities,
+    streetsByCity,
+    streetCountByCity,
+    generatedAt,
+  );
+}
+
+function withoutGeneratedAt<T extends { generatedAt: string }>(value: T): Omit<T, "generatedAt"> {
+  const { generatedAt: _omit, ...rest } = value;
+  return rest;
+}
+
+async function exploreSiteStatsPayloadUnchanged(
+  regionStats: { generatedAt: string },
+  councilStats: RegionalCouncilStatsFile,
+  settlementStats: { generatedAt: string },
+  streetIndex: StreetNameIndexFile,
+): Promise<boolean> {
+  const pairs: { path: string; next: object }[] = [
+    { path: REGION_STATS_PATH, next: regionStats },
+    { path: REGIONAL_COUNCIL_STATS_PATH, next: councilStats },
+    { path: path.join(SITE_DIR, "settlement-type-stats.json"), next: settlementStats },
+    { path: STREET_INDEX_PATH, next: streetIndex },
+  ];
+
+  for (const { path: filePath, next } of pairs) {
+    try {
+      const prev = await readJsonFile<{ generatedAt: string }>(filePath);
+      if (
+        JSON.stringify(withoutGeneratedAt(prev)) !==
+        JSON.stringify(withoutGeneratedAt(next as { generatedAt: string }))
+      ) {
+        return false;
+      }
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
 export async function writeExploreStats(
   cities: BuiltCity[],
   streetsByCity: Map<number, BuiltStreet[]>,
@@ -440,6 +513,19 @@ export async function writeExploreStats(
     councilStats.cityByCode,
     settlementStats.cityByCode,
   );
+
+  if (
+    await exploreSiteStatsPayloadUnchanged(
+      regionStats,
+      councilStats,
+      settlementStats,
+      streetIndex,
+    )
+  ) {
+    console.log("  site explore stats unchanged (ignoring generatedAt) — skip write");
+    const manifest = await readJsonFile<DataManifest>(MANIFEST_PATH);
+    return { topStreetNames: manifest.built.topStreetNamesByLocality ?? topStreetNames };
+  }
 
   await ensureDir(SITE_DIR);
   await writeJsonFile(STREET_INDEX_PATH, streetIndex);
