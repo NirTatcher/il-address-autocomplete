@@ -9,9 +9,13 @@ Artifacts for the Netlify playground (`apps/playground`) only. Built by `pnpm --
 | `regional-council-stats.json` | מועצות אזוריות (מ־`Regional_Council_*` ב־raw cities) |
 | `settlement-type-stats.json` | עירייה / מושב / קיבוץ וכו׳ (מיזוג CBS לפי סמל יישוב) |
 | `street-name-index.json` | שם רחוב hub & rankings |
-| `sync-delta-latest.json` | חדש badges + street lists for the latest sync |
-| `sync-deltas/*.json` | Per-sync street add/remove lists (changelog history) |
+| `sync-delta-latest.json` | Latest sync street deltas (city page «חדש» on streets) |
+| `sync-deltas/*.json` | Per-sync city/street change lists (changelog + catalog year badges) |
 | `sync-deltas-index.ts` | Generated imports for the playground (do not edit) |
+
+Catalog **חדש** / **+N** and city-page street **חדש** badges use all `sync-deltas` for the calendar year in `apps/playground/src/shared/catalog-change-badges.ts` (`CATALOG_CHANGE_BADGE_YEAR`).
+
+`manifest.built.generatedAtDate` follows the later CKAN `lastModified` on content-changing builds (not the local build date).
 
 Import in the playground via `@il-address/site-data/...` (Vite alias). Library consumers should use `@il-address/data` exports only (`cities.json`, `streets/*`, `loader`, `manifest.json`).
 

@@ -60,6 +60,12 @@ export interface TopStreetNameByLocality {
   localityCount: number;
 }
 
+export interface OrphanStreetCity {
+  code: number;
+  nameHe: string;
+  streetCount: number;
+}
+
 export interface DataManifest {
   sources: {
     cities: SourceMeta;
@@ -72,6 +78,8 @@ export interface DataManifest {
     streetCountByCity: Record<string, number>;
     /** Precomputed at build: names appearing in the most localities (see data build script). */
     topStreetNamesByLocality?: TopStreetNameByLocality[];
+    officialCityCount?: number;
+    orphanStreetCityCodes?: OrphanStreetCity[];
     /** ISO timestamp of last content write */
     generatedAt: string;
     /** Calendar date (DD-MM-YYYY) for README badges */

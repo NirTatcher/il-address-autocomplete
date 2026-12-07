@@ -16,7 +16,7 @@ Data is sourced from the official [data.gov.il](https://data.gov.il) CKAN API (P
 | Cities (ישובים) | [`8f714b6f-c35c-4b40-a0e7-547b675eee0e`](https://data.gov.il/api/3/action/datastore_search?resource_id=8f714b6f-c35c-4b40-a0e7-547b675eee0e&limit=1) | ~1,310 records |
 | Streets + synonyms (רחובות עם שמות נרדפים) | [`bf185c7f-1a4e-4662-88c5-fa118a244bda`](https://data.gov.il/api/3/action/datastore_search?resource_id=bf185c7f-1a4e-4662-88c5-fa118a244bda&limit=1) | ~152k raw rows → ~63k unique streets |
 
-City count in `cities.json` and “cities with streets” in the build log can differ by a few codes: the streets file sometimes lists a locality (small farm / settlement) that isn’t in the official ישובים list. City autocomplete uses `cities.json` only; orphan street files may still exist under `generated/streets/{cityCode}.json`. The build prints any orphan codes (with names from the streets file) when that happens.
+City count in `cities.json` and “cities with streets” in the build log can differ by a few codes: the streets file sometimes lists a locality (small farm / settlement) that isn’t in the official ישובים list. `generated/cities.json` is the official יישובים list only (`@il-address/core` search/autocomplete). Street-only codes stay in `built.orphanStreetCityCodes` for the data site browse/search — not in the npm city list.
 
 Fetched via:
 
@@ -125,13 +125,14 @@ Example:
     uniqueStreetCount: number;
     rawStreetRecordCount: number;
     streetCountByCity: Record<string, number>;
-    generatedAt: string;      // ISO timestamp of last content write
-    generatedAtDate: string;  // DD-MM-YYYY — last gov.il data change (README badge)
+    orphanStreetCityCodes?: { code: number; nameHe: string; streetCount: number }[];
+    generatedAt: string;      // ISO — max CKAN lastModified when content last changed
+    generatedAtDate: string;  // DD-MM-YYYY — same day (README badge)
   };
 }
 ```
 
-`sources.*.lastModified` comes from the government CKAN metadata (when gov.il last touched the resource). `built.generatedAt` / `generatedAtDate` are when we last synced **changed** city/street content from gov.il into `generated/` (the **last gov.il change** badge shows `generatedAtDate`). Rebuilds that only see a newer CKAN `lastModified` (same records) do not rewrite files, so the daily sync does not open empty PRs. The cities / streets badges read counts from `manifest.json` on `main`.
+`sources.*.lastModified` comes from the government CKAN metadata (when gov.il last touched the resource). On a content-changing build, `built.generatedAt` / `generatedAtDate` are set from the **later** of the two `lastModified` values (not the local build clock), so “נכון ל־” / the **last gov.il change** badge matches the registry. Rebuilds with identical city/street fingerprints skip writes entirely, so a laptop rebuild on the next calendar day does not bump the date. The cities / streets badges read counts from `manifest.json` on `main`.
 
 When content does change, the build appends a dated section to `site/CHANGELOG.md` and writes a gitignored `sync-summary.md` used as the automated PR body (cities added/removed, street-file coverage, count deltas).
 

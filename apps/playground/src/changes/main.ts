@@ -1,7 +1,7 @@
 import changelogRaw from "@il-address/site-data/CHANGELOG.md?raw";
 import { getCities, getDataManifest } from "@il-address/core";
 import { parseChangelog, renderChangelogBody } from "../shared/changelog";
-import { formatBuildDate } from "../shared/dates";
+import { formatGovDate } from "../shared/dates";
 import { initAnalytics, trackChangelogCopy } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
@@ -67,7 +67,7 @@ app.innerHTML = `
   <section class="card card--stats" aria-labelledby="snapshot-heading">
     <h2 id="snapshot-heading">תמונת מצב נוכחית</h2>
     <p>נכון ל־<strong>${manifest.built.generatedAtDate}</strong> — ${manifest.built.cityCount.toLocaleString("he-IL")} ערים, ${manifest.built.uniqueStreetCount.toLocaleString("he-IL")} רחובות ייחודיים.</p>
-    <p class="meta__built">נבנה: ${formatBuildDate(manifest.built.generatedAt)}</p>
+    <p class="meta__built">עודכן במאגר: ${formatGovDate(manifest.built.generatedAt)}</p>
   </section>
 
   ${

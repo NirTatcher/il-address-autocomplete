@@ -4,6 +4,7 @@ import type {
   BuiltCity,
   BuiltStreet,
   DataManifest,
+  OrphanStreetCity,
   RawCityRecord,
   RawStreetRecord,
   SourceMeta,
@@ -23,6 +24,8 @@ import {
   parseIntField,
   RAW_DIR,
   readJsonFile,
+  formatGovSyncDate,
+  maxGovSourceLastModified,
   sha256,
   SITE_DIR,
   STREETS_DIR,
@@ -129,12 +132,6 @@ type BuiltWithoutTimestamp = Omit<
   "generatedAt" | "generatedAtDate"
 >;
 
-/** Badge-friendly date: DD-MM-YYYY (from an ISO timestamp). */
-function formatGeneratedAtDate(isoTimestamp: string): string {
-  const [year, month, day] = isoTimestamp.slice(0, 10).split("-");
-  return `${day}-${month}-${year}`;
-}
-
 /**
  * Fingerprint of shipped address data only (cities + streets).
  * Excludes generatedAt / generatedAtDate and CKAN lastModified so metadata-only refreshes
@@ -190,42 +187,73 @@ async function existingContentFingerprint(): Promise<string | null> {
   }
 }
 
+/** Gov. streets rows use city_name; for some farms it is short (יתיר) while a street row is the fuller place name (חוות יתיר). */
+function pickOrphanNameHe(
+  cityNamesFromRows: string[],
+  streets: BuiltStreet[],
+  code: number,
+): string {
+  const rowName =
+    [...cityNamesFromRows].sort((a, b) => b.length - a.length)[0]?.trim() ?? "";
+  const streetNames = streets.map((s) => s.nameHe).filter(Boolean);
+  if (rowName) {
+    const fullerFarm = streetNames
+      .filter((n) => n.startsWith("חוות ") && n.length > rowName.length && n.includes(rowName))
+      .sort((a, b) => b.length - a.length)[0];
+    if (fullerFarm) return fullerFarm;
+    return rowName;
+  }
+  return streetNames[0] ?? String(code);
+}
+
+function computeOrphanStreetCities(
+  cities: BuiltCity[],
+  streetsByCity: Map<number, BuiltStreet[]>,
+  rawStreets: RawStreetRecord[],
+): OrphanStreetCity[] {
+  const cityCodes = new Set(cities.map((city) => city.code));
+  const orphanCodes = [...streetsByCity.keys()]
+    .filter((code) => !cityCodes.has(code))
+    .sort((a, b) => a - b);
+  if (orphanCodes.length === 0) return [];
+
+  const namesByCode = new Map<number, string[]>();
+  const orphanSet = new Set(orphanCodes);
+  for (const record of rawStreets) {
+    const code = parseIntField(record.city_code);
+    if (!orphanSet.has(code)) continue;
+    const name = trimOrNull(record.city_name);
+    if (!name) continue;
+    const list = namesByCode.get(code) ?? [];
+    if (!list.includes(name)) list.push(name);
+    namesByCode.set(code, list);
+  }
+
+  return orphanCodes.map((code) => {
+    const streets = streetsByCity.get(code) ?? [];
+    const nameHe = pickOrphanNameHe(namesByCode.get(code) ?? [], streets, code);
+    return { code, nameHe, streetCount: streets.length };
+  });
+}
+
 /**
  * Street city_codes that are not in the official cities list (and vice versa).
- * Names for orphans come from the first matching raw street row when available.
  */
 function logCityStreetCoverage(
   cities: BuiltCity[],
   streetsByCity: Map<number, BuiltStreet[]>,
   rawStreets: RawStreetRecord[],
 ): void {
-  const cityCodes = new Set(cities.map((city) => city.code));
-  const streetCityCodes = [...streetsByCity.keys()];
-
-  const orphanStreetCities = streetCityCodes
-    .filter((code) => !cityCodes.has(code))
-    .sort((a, b) => a - b);
-  const orphanSet = new Set(orphanStreetCities);
+  const orphans = computeOrphanStreetCities(cities, streetsByCity, rawStreets);
 
   const citiesWithoutStreets = cities
     .filter((city) => !streetsByCity.has(city.code))
     .map((city) => city.code)
     .sort((a, b) => a - b);
 
-  if (orphanStreetCities.length > 0) {
-    const namesByCode = new Map<number, string>();
-    for (const record of rawStreets) {
-      const code = parseIntField(record.city_code);
-      if (!orphanSet.has(code) || namesByCode.has(code)) continue;
-      const name = trimOrNull(record.city_name);
-      if (name) namesByCode.set(code, name);
-    }
-
-    const details = orphanStreetCities
-      .map((code) => {
-        const name = namesByCode.get(code);
-        return name ? `${code} (${name})` : String(code);
-      })
+  if (orphans.length > 0) {
+    const details = orphans
+      .map((o) => `${o.code} (${o.nameHe})`)
       .join(", ");
 
     console.log(
@@ -324,12 +352,18 @@ async function main(): Promise<void> {
     streets: await loadSourceMeta("streets", rawStreets.length),
   };
 
+  const orphanStreetCityCodes = computeOrphanStreetCities(
+    cities,
+    streetsByCity,
+    rawStreets,
+  );
   const built: BuiltWithoutTimestamp = {
     cityCount: cities.length,
     uniqueStreetCount,
     rawStreetRecordCount: rawStreets.length,
     streetCountByCity,
     topStreetNamesByLocality: computeTopStreetNamesByLocality(streetsByCity, 15),
+    ...(orphanStreetCityCodes.length > 0 ? { orphanStreetCityCodes } : {}),
   };
 
   const nextFingerprint = contentFingerprint(cities, streetsByCity);
@@ -340,14 +374,18 @@ async function main(): Promise<void> {
     console.log(
       "No city/street data changes; keeping existing generated/ (ignoring CKAN lastModified)",
     );
-    console.log(`  cities: ${cities.length}`);
+    console.log(
+      `  cities: ${cities.length} in package (+ ${orphanStreetCityCodes.length} street-only codes for site manifest)`,
+    );
     console.log(`  streets: ${uniqueStreetCount} unique across ${streetsByCity.size} cities`);
     logCityStreetCoverage(cities, streetsByCity, rawStreets);
     return;
   }
 
   const prevCityCodes = new Set((previousBuilt?.cities ?? []).map((c) => c.code));
-  const citiesAdded = cities.filter((c) => !prevCityCodes.has(c.code)).map((c) => c.code);
+  const citiesAdded = cities
+    .filter((c) => !prevCityCodes.has(c.code))
+    .map((c) => c.code);
   const previousStreetsByCity = new Map<number, BuiltStreet[]>();
   if (previousBuilt) {
     const changedCodes = new Set<number>(citiesAdded);
@@ -373,8 +411,8 @@ async function main(): Promise<void> {
       }
     }
   }
-  const generatedAt = new Date().toISOString();
-  const generatedAtDate = formatGeneratedAtDate(generatedAt);
+  const generatedAt = maxGovSourceLastModified(sources);
+  const generatedAtDate = formatGovSyncDate(generatedAt);
   const syncDelta = computeSyncDeltaFromMaps(
     previousBuilt,
     previousStreetsByCity,
@@ -417,13 +455,16 @@ async function main(): Promise<void> {
     nextStreetCountByCity: streetCountByCity,
     nextUniqueStreetCount: uniqueStreetCount,
     generatedAtDate,
+    orphanStreetCityCodes: orphanStreetCityCodes.map((o) => o.code),
   });
 
   await writeSyncDeltaLatest(syncDelta);
 
   const citiesChecksum = sha256(JSON.stringify(cities));
   console.log(`  data changed — wrote new generated/ + manifest`);
-  console.log(`  cities: ${cities.length} (${citiesChecksum.slice(0, 8)}…)`);
+  console.log(
+    `  cities: ${cities.length} in package (+ ${orphanStreetCityCodes.length} street-only in manifest · ${citiesChecksum.slice(0, 8)}…)`,
+  );
   console.log(`  streets: ${uniqueStreetCount} unique across ${streetsByCity.size} cities`);
   logCityStreetCoverage(cities, streetsByCity, rawStreets);
   console.log(`  manifest: ${MANIFEST_PATH}`);

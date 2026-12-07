@@ -1,5 +1,12 @@
 import councilStats from "@il-address/site-data/regional-council-stats.json";
-import { getCities, getDataManifest, searchCities } from "@il-address/core";
+import { getCities, getDataManifest } from "@il-address/core";
+import { getSiteCities, searchSiteCities } from "../shared/site-cities";
+import {
+  isOrphanSettlementCode,
+  ORPHAN_SETTLEMENTS_LIST_LABEL,
+  officialSettlementCount,
+  orphanStreetCitiesFromManifest,
+} from "../shared/orphan-street-cities";
 import {
   cityCouncilMeta,
   councilPageUrl,
@@ -37,11 +44,9 @@ import { renderSiteFooter } from "../shared/site-footer";
 import { formatNumber } from "../shared/dataset-insights";
 import { cityPageUrl } from "../shared/data-urls";
 import {
-  cityHadStreetAddsInLatestSync,
-  isCityNewInLatestSync,
-  renderNewBadge,
-  streetsAddedInCity,
-} from "../shared/sync-delta";
+  cityChangedInBadgeYear,
+  renderCatalogChangeBadges,
+} from "../shared/catalog-change-badges";
 import {
   lamasPopulationSortKey,
   renderLamasPopulationTableCell,
@@ -56,7 +61,8 @@ initAnalytics();
 
 const PAGE_SIZE = 60;
 const manifest = getDataManifest();
-const cities = getCities();
+const officialCities = getCities();
+const cities = getSiteCities(manifest);
 const counts = manifest.built.streetCountByCity;
 const allCityCodes = cities.map((c) => c.code);
 const typeFilterCounts = countCitiesPerCatalogTypeFilter(allCityCodes);
@@ -81,7 +87,7 @@ let sort: "name" | "streets" | "type" | "population" = [
 let searchQuery = params.get("q")?.trim() ?? "";
 let page = Math.max(1, Number(params.get("page") ?? "1") || 1);
 
-const regionNames = [...new Set(cities.map((c) => c.regionName))].sort((a, b) =>
+const regionNames = [...new Set(cities.map((c) => c.regionName).filter(Boolean))].sort((a, b) =>
   a.localeCompare(b, "he"),
 );
 
@@ -103,7 +109,7 @@ function filteredCities() {
     if (/^\d+$/.test(q)) {
       list = list.filter((c) => String(c.code).includes(q));
     } else {
-      const matchedCodes = new Set(searchCities(q, { limit: cities.length }).map((c) => c.code));
+      const matchedCodes = new Set(searchSiteCities(q, { limit: cities.length }).map((c) => c.code));
       list = list.filter(
         (c) =>
           matchedCodes.has(c.code) ||
@@ -153,18 +159,20 @@ function syncUrl() {
 
 function cityRowHtml(city: (typeof cities)[number]): string {
   const sc = counts[String(city.code)] ?? 0;
-  const newCity = isCityNewInLatestSync(city.code);
-  const addedStreets = streetsAddedInCity(city.code).length;
-  const badge = newCity
-    ? ` ${renderNewBadge("יישוב חדש בסנכרון האחרון")}`
-    : addedStreets > 0
-      ? ` <span class="badge-new badge-new--muted" title="רחובות שנוספו בסנכרון האחרון">+${addedStreets}</span>`
-      : "";
-  return `<tr${newCity || cityHadStreetAddsInLatestSync(city.code) ? ' class="data-table__row--fresh"' : ""}>
-        <td><a href="/city.html?code=${city.code}">${hebrewLabelHtml(city.nameHe)}</a>${badge}</td>
+  const orphan = isOrphanSettlementCode(city.code, manifest);
+  const orphanBadge = orphan
+    ? ` <span class="badge-new badge-new--muted badge-new--orphan" title="${ORPHAN_SETTLEMENTS_LIST_LABEL} — קוד בקובץ הרחובות בלי שורה ברשימת הישובים">יישוב־רחובות</span>`
+    : "";
+  const changeBadge = renderCatalogChangeBadges(city.code, sc);
+  const regionCell = orphan
+    ? "—"
+  : `<a href="/regions.html?region=${encodeURIComponent(displayHebrew(city.regionName))}">${hebrewLabelHtml(city.regionName)}</a>`;
+  const typeCell = orphan ? ORPHAN_SETTLEMENTS_LIST_LABEL : cityTypeShortLabel(city.code);
+  return `<tr${cityChangedInBadgeYear(city.code) ? ' class="data-table__row--fresh"' : ""}>
+        <td><a href="/city.html?code=${city.code}">${hebrewLabelHtml(city.nameHe)}</a>${orphanBadge}${changeBadge}</td>
         <td dir="ltr">${city.code}</td>
-        <td class="hint data-table__hebrew">${cityTypeShortLabel(city.code)}</td>
-        <td><a href="/regions.html?region=${encodeURIComponent(displayHebrew(city.regionName))}">${hebrewLabelHtml(city.regionName)}</a></td>
+        <td class="hint data-table__hebrew">${typeCell}</td>
+        <td>${regionCell}</td>
         <td>${formatNumber(sc)}</td>
         <td>${renderLamasPopulationTableCell(city.code)}</td>
         <td><a class="btn btn--small" href="${cityPageUrl(city.code, { focusStreets: true })}">רחובות</a></td>
@@ -184,7 +192,12 @@ function updateList() {
   if (!tbody || !status || !prev || !next) return;
 
   tbody.innerHTML = slice.map(cityRowHtml).join("\n");
-  status.textContent = `${formatNumber(list.length)} יישובים ברשימה · עמוד ${page} מתוך ${totalPages}`;
+  const orphanN = orphanStreetCitiesFromManifest(manifest).length;
+  const listLabel =
+    orphanN > 0
+      ? `${formatNumber(list.length)} שורות בקטלוג`
+      : `${formatNumber(list.length)} יישובים ברשימה`;
+  status.textContent = `${listLabel} · עמוד ${page} מתוך ${totalPages}`;
   prev.disabled = page <= 1;
   next.disabled = page >= totalPages;
   syncUrl();
@@ -194,7 +207,7 @@ function updateList() {
 function summaryContextForList(list: ReturnType<typeof filteredCities>) {
   return {
     generatedAtDate: manifest.built.generatedAtDate,
-    packageCityCount: manifest.built.cityCount,
+    packageCityCount: officialSettlementCount(manifest),
     typeFilter,
     formFilter,
     councilFilter,
@@ -205,7 +218,9 @@ function summaryContextForList(list: ReturnType<typeof filteredCities>) {
   };
 }
 
-const catalogHubSummaryHtml = renderPageSectionSummary(buildCatalogHubSummary(cities, manifest));
+const catalogHubSummaryHtml = renderPageSectionSummary(
+  buildCatalogHubSummary(officialCities, cities, manifest),
+);
 
 function catalogScopeBarChart(list: ReturnType<typeof filteredCities>, scoped: boolean): string {
   const rows = list
@@ -421,7 +436,7 @@ const catalogCanonical =
       : "/catalog.html";
 const initialList = filteredCities();
 const initialSummaryCtx = summaryContextForList(initialList);
-const hubSummary = buildCatalogHubSummary(cities, manifest);
+const hubSummary = buildCatalogHubSummary(officialCities, cities, manifest);
 const summaryQuote = hasCatalogScopeFilter(initialSummaryCtx)
   ? buildCatalogQuotableParagraph(initialSummaryCtx)
   : hubSummary.quote;

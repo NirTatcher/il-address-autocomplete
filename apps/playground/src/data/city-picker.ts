@@ -1,4 +1,5 @@
-import { searchCities, type City } from "@il-address/core";
+import type { City } from "@il-address/core";
+import { searchSiteCities } from "../shared/site-cities";
 
 export type CityPickerOptions = {
   input: HTMLInputElement;
@@ -30,7 +31,7 @@ export function mountCityPicker({
     const q = query.trim();
     if (search) return search(q);
     if (!q) return [];
-    return searchCities(q, { limit: 10 });
+    return searchSiteCities(q, { limit: 10 });
   };
 
   const hide = () => {
@@ -46,7 +47,7 @@ export function mountCityPicker({
         (city, index) =>
           `<li class="suggestion${index === highlight ? " suggestion--active" : ""}" data-index="${index}" role="option">
         <strong>${city.nameHe}</strong>
-        <span class="suggestion__meta">מחוז ${city.regionName} (${city.regionCode}) · ישוב ${city.code}</span>
+        <span class="suggestion__meta">מחוז ${city.regionName || "—"} (${city.regionCode}) · ישוב ${city.code}</span>
       </li>`,
       )
       .join("");

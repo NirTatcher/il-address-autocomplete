@@ -1408,7 +1408,19 @@
         "localityCount": 75
       }
     ],
-    "generatedAt": "2026-12-06T13:35:57.154Z",
+    "orphanStreetCityCodes": [
+      {
+        "code": 1329,
+        "nameHe": "חוות יתיר",
+        "streetCount": 2
+      },
+      {
+        "code": 1401,
+        "nameHe": "בת חצור",
+        "streetCount": 1
+      }
+    ],
+    "generatedAt": "2026-12-06T06:35:24.072104Z",
     "generatedAtDate": "06-12-2026"
   }
 }

@@ -16,6 +16,8 @@ export type SyncSummaryInput = {
   nextStreetCountByCity: Record<string, number>;
   nextUniqueStreetCount: number;
   generatedAtDate: string;
+  /** Street-only city_codes — not treated as add/remove from the official package list in changelog copy */
+  orphanStreetCityCodes?: number[];
 };
 
 function formatCountChange(
@@ -54,8 +56,14 @@ function buildCityNameMap(
 
 /** Markdown bullets describing what changed (no heading). */
 export function buildSyncChangeBullets(input: SyncSummaryInput): string {
-  const { previous, nextCities, nextStreetCountByCity, nextUniqueStreetCount } =
-    input;
+  const {
+    previous,
+    nextCities,
+    nextStreetCountByCity,
+    nextUniqueStreetCount,
+    orphanStreetCityCodes = [],
+  } = input;
+  const orphanSet = new Set(orphanStreetCityCodes);
   const byCode = buildCityNameMap(previous, nextCities);
 
   const prevCityCodes = new Set((previous?.cities ?? []).map((c) => c.code));
@@ -68,11 +76,17 @@ export function buildSyncChangeBullets(input: SyncSummaryInput): string {
   );
 
   const citiesAdded = [...nextCityCodes]
-    .filter((code) => !prevCityCodes.has(code))
+    .filter((code) => !prevCityCodes.has(code) && !orphanSet.has(code))
     .sort((a, b) => a - b);
   const citiesRemoved = [...prevCityCodes]
-    .filter((code) => !nextCityCodes.has(code))
+    .filter((code) => !nextCityCodes.has(code) && !orphanSet.has(code))
     .sort((a, b) => a - b);
+
+  const prevOfficialCount =
+    previous == null
+      ? null
+      : previous.cities.filter((c) => !orphanSet.has(c.code)).length;
+  const nextOfficialCount = nextCities.filter((c) => !orphanSet.has(c.code)).length;
 
   const gainedStreets = [...nextStreetCodes]
     .filter((code) => !prevStreetCodes.has(code))
@@ -93,11 +107,7 @@ export function buildSyncChangeBullets(input: SyncSummaryInput): string {
   );
 
   const lines: string[] = [
-    formatCountChange(
-      "ערים רשומות",
-      previous?.cities.length ?? null,
-      nextCities.length,
-    ),
+    formatCountChange("ערים רשומות", prevOfficialCount, nextOfficialCount),
     formatCountChange(
       "רחובות ייחודיים",
       previous?.uniqueStreetCount ?? null,

@@ -17,6 +17,13 @@ export interface SearchOptions {
   minQueryLength?: number;
 }
 
+export interface OrphanStreetCity {
+  /** city_code in streets feed, not in official ישובים list */
+  code: number;
+  nameHe: string;
+  streetCount: number;
+}
+
 export interface DataManifest {
   sources: {
     cities: {
@@ -39,6 +46,10 @@ export interface DataManifest {
       nameHe: string;
       localityCount: number;
     }[];
+    /** Gov.il settlements row count before merging street-only codes into cities.json */
+    officialCityCount?: number;
+    /** Street-only codes merged into cities.json — for site copy / attribution */
+    orphanStreetCityCodes?: OrphanStreetCity[];
     generatedAt: string;
     generatedAtDate: string;
   };

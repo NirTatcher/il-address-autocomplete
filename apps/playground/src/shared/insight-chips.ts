@@ -237,10 +237,17 @@ export function renderCityInsightChips(options: {
   councilCode?: number | null;
   councilName?: string | null;
   peerStreetScopes?: { leaders: StreetNameByLocality[]; label: string; contextIn: string }[];
+  orphanFromSettlementsList?: boolean;
 }): string {
   const items: string[] = [
     `<li><span class="insight-chips__label">רחובות רשומים</span> <span class="insight-chips__meta">${formatNumber(options.streetCount)}</span></li>`,
   ];
+
+  if (options.orphanFromSettlementsList) {
+    items.push(
+      `<li><span class="insight-chips__label">רשימת יישובים</span> <span class="insight-chips__meta" title="קוד מופיע בקובץ הרחובות של הרשות בלי שורה בקובץ הישובים">לא ברשימה הרשמית</span></li>`,
+    );
+  }
 
   if (options.cbsPopulation != null && options.cbsPopulation > 0) {
     const year = defaultCbsPopulationYear(options.cbsPopulationYear, null);
@@ -279,11 +286,13 @@ export function renderCityInsightChips(options: {
     );
   }
 
-  const ctx = `במחוז ${options.regionName}`;
-  pushScopedStreetLeaderChip(items, options.regionStreetLeaders, {
-    label: `שם נפוץ ${ctx}`,
-    contextIn: ctx,
-  });
+  if (options.regionName.trim()) {
+    const ctx = `במחוז ${options.regionName}`;
+    pushScopedStreetLeaderChip(items, options.regionStreetLeaders, {
+      label: `שם נפוץ ${ctx}`,
+      contextIn: ctx,
+    });
+  }
 
   for (const scope of options.peerStreetScopes ?? []) {
     pushScopedStreetLeaderChip(items, scope.leaders, {

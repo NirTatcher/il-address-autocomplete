@@ -97,10 +97,16 @@ export function computeSyncDeltaFromMaps(
   ]);
 
   for (const cityCode of cityCodes) {
-    const prevStreets = previousStreetsByCity.get(cityCode) ?? [];
     const nextStreets = nextStreetsByCity.get(cityCode) ?? [];
-    const before = previous?.streetCountByCity[String(cityCode)] ?? prevStreets.length;
+    const before = previous?.streetCountByCity[String(cityCode)];
     const after = nextStreets.length;
+    const prevLoaded = previousStreetsByCity.has(cityCode);
+    const prevStreets = previousStreetsByCity.get(cityCode) ?? [];
+
+    // Build only loads previous street JSON for changed cities — skip the rest.
+    if (!prevLoaded && before === after) continue;
+    if (!prevLoaded) continue;
+
     if (after === before && prevStreets.length === nextStreets.length) continue;
 
     const added = diffAddedStreets(prevStreets, nextStreets);
