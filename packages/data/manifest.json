@@ -2,19 +2,19 @@
   "sources": {
     "cities": {
       "resourceId": "8f714b6f-c35c-4b40-a0e7-547b675eee0e",
-      "lastModified": "2026-12-06T06:35:24.072104",
+      "lastModified": "2026-12-13T01:30:24.524826",
       "recordCount": 1327
     },
     "streets": {
       "resourceId": "bf185c7f-1a4e-4662-88c5-fa118a244bda",
-      "lastModified": "2026-12-06T01:31:31.448513",
-      "recordCount": 152843
+      "lastModified": "2026-12-13T01:30:34.597008",
+      "recordCount": 152882
     }
   },
   "built": {
     "cityCount": 1327,
-    "uniqueStreetCount": 63999,
-    "rawStreetRecordCount": 152843,
+    "uniqueStreetCount": 64030,
+    "rawStreetRecordCount": 152882,
     "streetCountByCity": {
       "7": 8,
       "10": 1,
@@ -896,7 +896,7 @@
       "1245": 51,
       "1246": 1,
       "1247": 64,
-      "1248": 1,
+      "1248": 27,
       "1249": 1,
       "1251": 1,
       "1252": 19,
@@ -926,7 +926,7 @@
       "1280": 1,
       "1282": 1,
       "1283": 2,
-      "1284": 29,
+      "1284": 34,
       "1285": 10,
       "1286": 79,
       "1287": 8,
@@ -1365,7 +1365,7 @@
       },
       {
         "nameHe": "התמר",
-        "localityCount": 123
+        "localityCount": 124
       },
       {
         "nameHe": "האלה",
@@ -1389,7 +1389,7 @@
       },
       {
         "nameHe": "החרוב",
-        "localityCount": 93
+        "localityCount": 94
       },
       {
         "nameHe": "המייסדים",
@@ -1420,7 +1420,7 @@
         "streetCount": 1
       }
     ],
-    "generatedAt": "2026-12-06T06:35:24.072104Z",
-    "generatedAtDate": "06-12-2026"
+    "generatedAt": "2026-12-13T01:30:34.597Z",
+    "generatedAtDate": "13-12-2026"
   }
 }

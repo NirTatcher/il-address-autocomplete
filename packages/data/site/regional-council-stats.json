@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:35:57.154Z",
+  "generatedAt": "2026-12-13T01:30:34.597Z",
   "summary": {
     "unaffiliatedCount": 233,
     "regionalCouncilCount": 54,
@@ -6966,7 +6966,7 @@
       "regionName": "חיפה",
       "cityCount": 15,
       "citiesWithStreets": 15,
-      "streetCount": 242,
+      "streetCount": 247,
       "cbsPopulationSum": 13507,
       "cbsPopulationCityCount": 14,
       "topStreetNames": [
@@ -7033,7 +7033,7 @@
         {
           "code": 1284,
           "nameHe": "נופית",
-          "streetCount": 29,
+          "streetCount": 34,
           "regionName": "חיפה"
         },
         {
@@ -7110,16 +7110,28 @@
       "regionName": "באר שבע",
       "cityCount": 14,
       "citiesWithStreets": 14,
-      "streetCount": 130,
+      "streetCount": 156,
       "cbsPopulationSum": 4956,
       "cbsPopulationCityCount": 12,
       "topStreetNames": [
+        {
+          "nameHe": "רותם המדבר",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "בזלת",
+          "localityCount": 2
+        },
         {
           "nameHe": "בית ראשון במולדת",
           "localityCount": 2
         },
         {
           "nameHe": "דקל",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "הצאלון",
           "localityCount": 2
         },
         {
@@ -7131,28 +7143,16 @@
           "localityCount": 2
         },
         {
-          "nameHe": "רותם המדבר",
+          "nameHe": "עמודי שלמה",
           "localityCount": 2
         },
         {
-          "nameHe": "אדום",
-          "localityCount": 1
+          "nameHe": "צופית",
+          "localityCount": 2
         },
         {
-          "nameHe": "אור",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "אורה",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "אילות",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "אליפז",
-          "localityCount": 1
+          "nameHe": "צור",
+          "localityCount": 2
         }
       ],
       "cities": [
@@ -7160,6 +7160,12 @@
           "code": 21,
           "nameHe": "באר אורה",
           "streetCount": 43,
+          "regionName": "באר שבע"
+        },
+        {
+          "code": 1248,
+          "nameHe": "אליפז",
+          "streetCount": 27,
           "regionName": "באר שבע"
         },
         {
@@ -7195,12 +7201,6 @@
         {
           "code": 1126,
           "nameHe": "אילות",
-          "streetCount": 1,
-          "regionName": "באר שבע"
-        },
-        {
-          "code": 1248,
-          "nameHe": "אליפז",
           "streetCount": 1,
           "regionName": "באר שבע"
         },

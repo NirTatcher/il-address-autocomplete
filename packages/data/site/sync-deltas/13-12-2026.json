@@ -1,0 +1,135 @@
+{
+  "syncDate": "13-12-2026",
+  "citiesAdded": [],
+  "streetsAddedByCity": {
+    "1248": [
+      {
+        "code": 106,
+        "nameHe": "בזלת"
+      },
+      {
+        "code": 125,
+        "nameHe": "דקל נור"
+      },
+      {
+        "code": 112,
+        "nameHe": "דרך המשק"
+      },
+      {
+        "code": 111,
+        "nameHe": "הערבה"
+      },
+      {
+        "code": 116,
+        "nameHe": "הצאלון"
+      },
+      {
+        "code": 122,
+        "nameHe": "הקקטוס"
+      },
+      {
+        "code": 105,
+        "nameHe": "הרי אדום"
+      },
+      {
+        "code": 114,
+        "nameHe": "השיטה"
+      },
+      {
+        "code": 113,
+        "nameHe": "התמר"
+      },
+      {
+        "code": 121,
+        "nameHe": "חולות כסוי"
+      },
+      {
+        "code": 102,
+        "nameHe": "מג'הול"
+      },
+      {
+        "code": 110,
+        "nameHe": "מרולה"
+      },
+      {
+        "code": 120,
+        "nameHe": "נווה מדבר"
+      },
+      {
+        "code": 108,
+        "nameHe": "נחושת"
+      },
+      {
+        "code": 123,
+        "nameHe": "נחושתן"
+      },
+      {
+        "code": 104,
+        "nameHe": "סוקולנט"
+      },
+      {
+        "code": 101,
+        "nameHe": "ססגון"
+      },
+      {
+        "code": 115,
+        "nameHe": "עמודי עמרם"
+      },
+      {
+        "code": 119,
+        "nameHe": "עמודי שלמה"
+      },
+      {
+        "code": 124,
+        "nameHe": "צבר"
+      },
+      {
+        "code": 118,
+        "nameHe": "צופית"
+      },
+      {
+        "code": 107,
+        "nameHe": "צור"
+      },
+      {
+        "code": 117,
+        "nameHe": "קרקל"
+      },
+      {
+        "code": 109,
+        "nameHe": "קשתות"
+      },
+      {
+        "code": 103,
+        "nameHe": "רותם המדבר"
+      },
+      {
+        "code": 126,
+        "nameHe": "תמנע"
+      }
+    ],
+    "1284": [
+      {
+        "code": 133,
+        "nameHe": "אדיר"
+      },
+      {
+        "code": 130,
+        "nameHe": "אודם"
+      },
+      {
+        "code": 132,
+        "nameHe": "ארדון"
+      },
+      {
+        "code": 134,
+        "nameHe": "בנטל"
+      },
+      {
+        "code": 131,
+        "nameHe": "כרכום"
+      }
+    ]
+  },
+  "streetsRemovedByCity": {}
+}
