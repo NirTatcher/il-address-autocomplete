@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:35:57.154Z",
+  "generatedAt": "2026-12-13T01:30:34.597Z",
   "source": {
     "resourceId": "d47a54ff-87f0-44b3-b33a-f284c0c38e5a",
     "packageTitle": "יישובים בישראל - קובצי יישובים",
@@ -18,7 +18,7 @@
     {
       "bucket": "יישוב חבר במועצה אזורית",
       "count": 1030,
-      "streetCount": 10334,
+      "streetCount": 10365,
       "topStreetNames": [
         {
           "nameHe": "הזית",
@@ -38,7 +38,7 @@
         },
         {
           "nameHe": "התמר",
-          "localityCount": 82
+          "localityCount": 83
         },
         {
           "nameHe": "השקד",
@@ -210,7 +210,7 @@
       "subDistrictName": "באר שבע",
       "districtNameCbs": "הדרום",
       "cityCount": 180,
-      "streetCount": 5957,
+      "streetCount": 5983,
       "populationSum": 790650
     },
     {
@@ -330,7 +330,7 @@
       "subDistrictName": "חיפה",
       "districtNameCbs": "חיפה",
       "cityCount": 25,
-      "streetCount": 3732,
+      "streetCount": 3737,
       "populationSum": 633254
     },
     {
@@ -461,7 +461,7 @@
       "labelHe": "קיבוץ",
       "shortLabelHe": "קיבוץ",
       "countInPackage": 266,
-      "streetCount": 1514,
+      "streetCount": 1540,
       "topStreetNames": [
         {
           "nameHe": "בית ראשון במולדת",
@@ -559,7 +559,7 @@
       "labelHe": "עיר (2,000–4,999)",
       "shortLabelHe": "עיר (לפי גודל)",
       "countInPackage": 56,
-      "streetCount": 1955,
+      "streetCount": 1960,
       "topStreetNames": [
         {
           "nameHe": "הזית",
@@ -582,6 +582,10 @@
           "localityCount": 12
         },
         {
+          "nameHe": "אודם",
+          "localityCount": 11
+        },
+        {
           "nameHe": "ברקת",
           "localityCount": 11
         },
@@ -595,10 +599,6 @@
         },
         {
           "nameHe": "יהלום",
-          "localityCount": 11
-        },
-        {
-          "nameHe": "שוהם",
           "localityCount": 11
         }
       ]

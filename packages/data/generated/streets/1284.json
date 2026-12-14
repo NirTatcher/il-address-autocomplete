@@ -5,6 +5,16 @@
     "aliases": []
   },
   {
+    "code": 133,
+    "nameHe": "אדיר",
+    "aliases": []
+  },
+  {
+    "code": 130,
+    "nameHe": "אודם",
+    "aliases": []
+  },
+  {
     "code": 111,
     "nameHe": "איתנים",
     "aliases": []
@@ -12,6 +22,16 @@
   {
     "code": 109,
     "nameHe": "ארבל",
+    "aliases": []
+  },
+  {
+    "code": 132,
+    "nameHe": "ארדון",
+    "aliases": []
+  },
+  {
+    "code": 134,
+    "nameHe": "בנטל",
     "aliases": []
   },
   {
@@ -34,15 +54,18 @@
     "aliases": []
   },
   {
-    "code": 129,
-    "nameHe": "הבריכה",
-    "aliases": []
-  },
-  {
     "code": 101,
     "nameHe": "הגליל",
     "aliases": [
       "גליל"
+    ]
+  },
+  {
+    "code": 129,
+    "nameHe": "החרוב",
+    "aliases": [
+      "הבריכה",
+      "חרוב"
     ]
   },
   {
@@ -77,6 +100,11 @@
   {
     "code": 124,
     "nameHe": "כנען",
+    "aliases": []
+  },
+  {
+    "code": 131,
+    "nameHe": "כרכום",
     "aliases": []
   },
   {

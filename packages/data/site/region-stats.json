@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:35:57.154Z",
+  "generatedAt": "2026-12-13T01:30:34.597Z",
   "regions": [
     {
       "regionCode": 24,
@@ -664,7 +664,7 @@
         },
         {
           "code": 989,
-          "nameHe": "סואעד (כמאנה( )שבט)",
+          "nameHe": "סואעד (כמאנה) (שבט)",
           "streetCount": 1
         },
         {
@@ -719,7 +719,7 @@
       "regionName": "באר שבע",
       "cityCount": 181,
       "citiesWithStreets": 181,
-      "streetCount": 5983,
+      "streetCount": 6009,
       "cbsPopulationSum": 793354,
       "cbsPopulationCityCount": 150,
       "topStreetNames": [
@@ -884,6 +884,11 @@
           "code": 1059,
           "nameHe": "כסיפה",
           "streetCount": 29
+        },
+        {
+          "code": 1248,
+          "nameHe": "אליפז",
+          "streetCount": 27
         },
         {
           "code": 1255,
@@ -1228,11 +1233,6 @@
         {
           "code": 1359,
           "nameHe": "אל סייד",
-          "streetCount": 1
-        },
-        {
-          "code": 1248,
-          "nameHe": "אליפז",
           "streetCount": 1
         },
         {
@@ -3177,7 +3177,7 @@
       "regionName": "חיפה",
       "cityCount": 26,
       "citiesWithStreets": 26,
-      "streetCount": 3733,
+      "streetCount": 3738,
       "cbsPopulationSum": 633460,
       "cbsPopulationCityCount": 26,
       "topStreetNames": [
@@ -3202,6 +3202,10 @@
           "localityCount": 6
         },
         {
+          "nameHe": "החרוב",
+          "localityCount": 6
+        },
+        {
           "nameHe": "המייסדים",
           "localityCount": 6
         },
@@ -3216,10 +3220,6 @@
         {
           "nameHe": "שרת משה",
           "localityCount": 6
-        },
-        {
-          "nameHe": "אושה",
-          "localityCount": 5
         }
       ],
       "cities": [
@@ -3296,7 +3296,7 @@
         {
           "code": 1284,
           "nameHe": "נופית",
-          "streetCount": 29
+          "streetCount": 34
         },
         {
           "code": 652,

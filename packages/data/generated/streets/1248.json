@@ -5,5 +5,147 @@
     "aliases": [
       "נחל אליפז"
     ]
+  },
+  {
+    "code": 106,
+    "nameHe": "בזלת",
+    "aliases": []
+  },
+  {
+    "code": 125,
+    "nameHe": "דקל נור",
+    "aliases": []
+  },
+  {
+    "code": 112,
+    "nameHe": "דרך המשק",
+    "aliases": []
+  },
+  {
+    "code": 111,
+    "nameHe": "הערבה",
+    "aliases": [
+      "ערבה"
+    ]
+  },
+  {
+    "code": 116,
+    "nameHe": "הצאלון",
+    "aliases": [
+      "צאלון"
+    ]
+  },
+  {
+    "code": 122,
+    "nameHe": "הקקטוס",
+    "aliases": [
+      "קקטוס"
+    ]
+  },
+  {
+    "code": 105,
+    "nameHe": "הרי אדום",
+    "aliases": []
+  },
+  {
+    "code": 114,
+    "nameHe": "השיטה",
+    "aliases": [
+      "שיטה"
+    ]
+  },
+  {
+    "code": 113,
+    "nameHe": "התמר",
+    "aliases": [
+      "תמר"
+    ]
+  },
+  {
+    "code": 121,
+    "nameHe": "חולות כסוי",
+    "aliases": []
+  },
+  {
+    "code": 102,
+    "nameHe": "מג'הול",
+    "aliases": []
+  },
+  {
+    "code": 110,
+    "nameHe": "מרולה",
+    "aliases": []
+  },
+  {
+    "code": 120,
+    "nameHe": "נווה מדבר",
+    "aliases": []
+  },
+  {
+    "code": 108,
+    "nameHe": "נחושת",
+    "aliases": []
+  },
+  {
+    "code": 123,
+    "nameHe": "נחושתן",
+    "aliases": []
+  },
+  {
+    "code": 104,
+    "nameHe": "סוקולנט",
+    "aliases": []
+  },
+  {
+    "code": 101,
+    "nameHe": "ססגון",
+    "aliases": []
+  },
+  {
+    "code": 115,
+    "nameHe": "עמודי עמרם",
+    "aliases": []
+  },
+  {
+    "code": 119,
+    "nameHe": "עמודי שלמה",
+    "aliases": []
+  },
+  {
+    "code": 124,
+    "nameHe": "צבר",
+    "aliases": [
+      "הצבר"
+    ]
+  },
+  {
+    "code": 118,
+    "nameHe": "צופית",
+    "aliases": []
+  },
+  {
+    "code": 107,
+    "nameHe": "צור",
+    "aliases": []
+  },
+  {
+    "code": 117,
+    "nameHe": "קרקל",
+    "aliases": []
+  },
+  {
+    "code": 109,
+    "nameHe": "קשתות",
+    "aliases": []
+  },
+  {
+    "code": 103,
+    "nameHe": "רותם המדבר",
+    "aliases": []
+  },
+  {
+    "code": 126,
+    "nameHe": "תמנע",
+    "aliases": []
   }
 ]
