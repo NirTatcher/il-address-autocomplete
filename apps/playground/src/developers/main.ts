@@ -3,7 +3,7 @@ import { initAnalytics } from "../shared/analytics";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
 import { renderDataLayersComparisonHtml } from "../shared/locality-layers";
-import { GITHUB_URL, NPM_PACKAGES } from "../shared/links";
+import { GITHUB_URL, NPM_PACKAGES, PUBLISHED_CITIES_JSON_URL } from "../shared/links";
 import { DEVELOPERS_PATH, REACT_DEMO_PATH, SITE_NAME } from "../shared/site-meta";
 import { setPageSeo, injectJsonLd, SITE_ORIGIN } from "../shared/page-seo";
 import "../styles.css";
@@ -38,7 +38,8 @@ app.innerHTML = `
       <pre class="code-block" dir="ltr"><code>${escapePre(installSnippet)}</code></pre>
       <p class="hint">
         React: <a href="${NPM_PACKAGES.react}" target="_blank" rel="noreferrer">@il-address/react</a>
-        · נתונים גולמיים: <a href="${NPM_PACKAGES.data}" target="_blank" rel="noreferrer">@il-address/data</a>
+        · נתונים: <a href="${NPM_PACKAGES.data}" target="_blank" rel="noreferrer">@il-address/data</a>
+        · <a href="${PUBLISHED_CITIES_JSON_URL}" target="_blank" rel="noreferrer">רשימת יישובים (קישור קבוע)</a>
       </p>
     </section>
 
@@ -82,6 +83,7 @@ app.innerHTML = `
       <p class="section-lead">עיון לפי יישוב, מחוז ושם רחוב — כולל שכבות הלמ״ס שאינן בחבילה.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="/catalog.html">קטלוג יישובים</a>
+        <a class="btn" href="/export.html">הורדת רשימות (CSV/JSON)</a>
         <a class="btn" href="/">סקירת מאגר</a>
       </div>
     </section>

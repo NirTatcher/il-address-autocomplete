@@ -252,7 +252,7 @@ export function renderCityInsightChips(options: {
   if (options.cbsPopulation != null && options.cbsPopulation > 0) {
     const year = defaultCbsPopulationYear(options.cbsPopulationYear, null);
     items.push(
-      `<li><span class="insight-chips__label">תושבים</span> <span class="insight-chips__meta" title="${escapeHtml(CBS_POPULATION_TOOLTIP)}">${formatNumber(options.cbsPopulation)}</span> <span class="hint insight-chips__source">${renderCbsPopulationSourceLabel(year)}</span></li>`,
+      `<li class="insight-chips__item--population"><span class="insight-chips__label">תושבים</span><span class="insight-chips__population-line"><span class="insight-chips__meta" title="${escapeHtml(CBS_POPULATION_TOOLTIP)}">${formatNumber(options.cbsPopulation)}</span><span class="hint insight-chips__source">${renderCbsPopulationSourceLabel(year)}</span></span></li>`,
     );
   }
 

@@ -59,8 +59,20 @@ export default defineConfig({
   server: {
     port: 5176,
     strictPort: true,
+    headers: {
+      // Avoid stale entry HTML/TS when the dev graph lags (e.g. export.html → main.ts).
+      "Cache-Control": "no-store",
+    },
     fs: {
       allow: [path.resolve(__dirname, "../..")],
+    },
+  },
+  preview: {
+    port: 4176,
+    strictPort: false,
+    headers: {
+      // Avoid stale hashed chunks when iterating on export UI via `pnpm preview`.
+      "Cache-Control": "no-store",
     },
   },
   build: {

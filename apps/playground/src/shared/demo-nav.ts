@@ -1,4 +1,4 @@
-import { DATA_OVERVIEW_PATH, DEVELOPERS_PATH } from "./site-meta";
+import { DATA_OVERVIEW_PATH, DEVELOPERS_PATH, SITE_TITLE_HE } from "./site-meta";
 
 export type DemoTab =
   | "react"
@@ -53,7 +53,7 @@ const MORE_NAV: NavLink[] = [
 const MORE_TAB_IDS = new Set<DemoTab>(MORE_NAV.map((l) => l.id));
 
 const BRAND_HREF = DATA_OVERVIEW_PATH;
-const BRAND_LABEL = "מחוזות ערים ורחובות בישראל";
+const BRAND_LABEL = SITE_TITLE_HE;
 const TAGLINE = "יישובים ורחובות בישראל — מסונכרן מ־data.gov.il";
 
 function renderNavLink(link: NavLink, active: DemoTab): string {
@@ -66,42 +66,83 @@ export type DemoNavOptions = {
   compact?: boolean;
 };
 
-let siteNavMoreBound = false;
+const ALL_NAV: NavLink[] = [...PRIMARY_NAV, ...MORE_NAV];
 
-/** Close «עוד» on outside click, menu link, focus leave, or Escape (native details does not). */
+let siteNavBound = false;
+
+function closeMobileDrawer(): void {
+  for (const drawer of document.querySelectorAll<HTMLElement>(".site-nav__drawer--open")) {
+    drawer.classList.remove("site-nav__drawer--open");
+  }
+  for (const toggle of document.querySelectorAll<HTMLButtonElement>(".site-nav__toggle")) {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "פתיחת תפריט ניווט");
+  }
+}
+
+function closeMoreMenu(): void {
+  for (const details of document.querySelectorAll<HTMLDetailsElement>(".site-nav__more[open]")) {
+    details.open = false;
+  }
+}
+
+function toggleMobileDrawerFromButton(toggle: HTMLButtonElement): void {
+  const drawer = toggle.closest(".site-header")?.querySelector<HTMLElement>(".site-nav__drawer");
+  if (!drawer) return;
+  const willOpen = !drawer.classList.contains("site-nav__drawer--open");
+  closeMobileDrawer();
+  closeMoreMenu();
+  if (willOpen) {
+    drawer.classList.add("site-nav__drawer--open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "סגירת תפריט ניווט");
+  }
+}
+
+/** Desktop «עוד» + mobile drawer (delegated — works on first click after nav HTML is injected). */
 export function initSiteNavMoreMenu(): void {
-  if (siteNavMoreBound) return;
-  siteNavMoreBound = true;
+  if (siteNavBound) return;
+  siteNavBound = true;
 
-  // Use `click` (not pointerdown): closing on pointerdown hides the link before navigation fires.
   document.addEventListener("click", (event) => {
-    const details = document.querySelector<HTMLDetailsElement>(".site-nav__more[open]");
-    if (!details) return;
-
     const target = event.target;
     if (!(target instanceof Element)) return;
 
-    if (target.closest(".site-nav__more-panel a[href]")) {
-      details.open = false;
+    const toggle = target.closest<HTMLButtonElement>(".site-nav__toggle");
+    if (toggle) {
+      event.preventDefault();
+      toggleMobileDrawerFromButton(toggle);
       return;
     }
 
-    if (details.contains(target)) return;
+    if (target.closest(".site-nav__drawer a[href]")) {
+      closeMobileDrawer();
+      return;
+    }
 
-    details.open = false;
-  });
+    const details = target.closest<HTMLDetailsElement>(".site-nav__more");
+    const openDetails = document.querySelector<HTMLDetailsElement>(".site-nav__more[open]");
+    if (openDetails) {
+      if (target.closest(".site-nav__more-panel a[href]")) {
+        openDetails.open = false;
+        return;
+      }
+      if (details !== openDetails && !openDetails.contains(target)) openDetails.open = false;
+    }
 
-  document.addEventListener("focusin", (event) => {
-    const details = document.querySelector<HTMLDetailsElement>(".site-nav__more[open]");
-    if (!details) return;
-    const target = event.target;
-    if (target instanceof Node && details.contains(target)) return;
-    details.open = false;
+    if (target.closest(".site-nav__drawer--open") || target.closest(".site-nav__toggle")) return;
+    closeMobileDrawer();
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    const hadDrawer = document.querySelector(".site-nav__drawer--open");
     const details = document.querySelector<HTMLDetailsElement>(".site-nav__more[open]");
+    if (hadDrawer) {
+      closeMobileDrawer();
+      document.querySelector<HTMLButtonElement>(".site-nav__toggle")?.focus();
+      return;
+    }
     if (!details) return;
     details.open = false;
     details.querySelector<HTMLElement>("summary")?.focus();
@@ -114,11 +155,23 @@ export function renderDemoNav(active: DemoTab, options?: DemoNavOptions): string
   const moreActive = MORE_TAB_IDS.has(active);
   const compactClass = options?.compact ? " site-header--compact" : "";
 
+  const mobileLinks = ALL_NAV.map((link) => renderNavLink(link, active)).join("\n        ");
+
   return `<header class="site-header${compactClass}">
   <div class="site-header__row">
-    <a class="site-header__brand" href="${BRAND_HREF}">${BRAND_LABEL}</a>
+    <div class="site-header__mast">
+      <a class="site-header__brand" href="${BRAND_HREF}">${BRAND_LABEL}</a>
+      <button type="button" class="site-nav__toggle" aria-expanded="false" aria-controls="site-nav-drawer" aria-label="פתיחת תפריט ניווט">
+        <span class="site-nav__toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
     <nav class="site-nav" aria-label="ניווט ראשי">
-      <div class="site-nav__bar">
+      <div class="site-nav__drawer" id="site-nav-drawer" role="navigation" aria-label="תפריט מובייל">
+        <div class="site-nav__links site-nav__links--mobile">
+          ${mobileLinks}
+        </div>
+      </div>
+      <div class="site-nav__bar site-nav__bar--desktop">
         <div class="site-nav__links site-nav__links--primary">
           ${primary}
         </div>

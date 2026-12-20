@@ -55,7 +55,7 @@ app.innerHTML = `
     <p class="eyebrow">יומן סנכרון</p>
     <h1>שינויים אחרונים</h1>
     <p class="subtitle">
-      רשומות אוטומטיות מכל סנכרון שבו <strong>תוכן</strong> הערים/רחובות השתנה (לא עדכוני מטא־דאטה בלבד).
+      רשומות אוטומטיות מכל סנכרון שבו <strong>תוכן</strong> היישובים/רחובות השתנה (לא עדכוני מטא־דאטה בלבד).
     </p>
     <p class="demo-links">
       <a href="${GITHUB_URL}" target="_blank" rel="noreferrer">GitHub</a>
@@ -66,7 +66,7 @@ app.innerHTML = `
 
   <section class="card card--stats" aria-labelledby="snapshot-heading">
     <h2 id="snapshot-heading">תמונת מצב נוכחית</h2>
-    <p>נכון ל־<strong>${manifest.built.generatedAtDate}</strong> — ${manifest.built.cityCount.toLocaleString("he-IL")} ערים, ${manifest.built.uniqueStreetCount.toLocaleString("he-IL")} רחובות ייחודיים.</p>
+    <p>נכון ל־<strong>${manifest.built.generatedAtDate}</strong> — ${manifest.built.cityCount.toLocaleString("he-IL")} יישובים, ${manifest.built.uniqueStreetCount.toLocaleString("he-IL")} רחובות ייחודיים.</p>
     <p class="meta__built">עודכן במאגר: ${formatGovDate(manifest.built.generatedAt)}</p>
   </section>
 
@@ -89,7 +89,7 @@ const changelogJsonLd = {
   "@graph": [
     {
       "@type": "WebPage",
-      name: "שינויים אחרונים במאגר מחוזות, ערים ורחובות",
+      name: "שינויים אחרונים במאגר מחוזות, יישובים ורחובות",
       url: absoluteUrl("/changes.html"),
       inLanguage: "he",
       dateModified: manifest.built.generatedAt,

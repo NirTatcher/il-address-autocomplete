@@ -156,7 +156,7 @@ export function renderSyncDetailHtml(p: SyncTimelinePoint): string {
   const rows = [
     renderDetailTableRow("streets", "רחובות ייחודיים", m.streetsCount, m.streetsDelta),
     renderRemovedStreetsTableRow(p.date),
-    renderDetailTableRow("cities", "ערים רשומות", m.citiesCount, m.citiesDelta),
+    renderDetailTableRow("cities", "יישובים רשומים", m.citiesCount, m.citiesDelta),
     renderDetailTableRow("files", "יישובים בקובץ רחובות", m.streetFilesCount, m.streetFilesDelta),
   ].join("");
   return `<article class="sync-detail">
@@ -200,7 +200,7 @@ function syncAriaLabel(p: SyncTimelinePoint): string {
   const m = p.metrics;
   const part = (label: string, total: number, delta: number) =>
     `${formatCompact(total)} ${label} (${delta >= 0 ? "+" : ""}${formatCompact(delta)})`;
-  return `סנכרון ${p.date}: ${part("רחובות", m.streetsCount, m.streetsDelta)} · ${part("ערים", m.citiesCount, m.citiesDelta)}`;
+  return `סנכרון ${p.date}: ${part("רחובות", m.streetsCount, m.streetsDelta)} · ${part("יישובים", m.citiesCount, m.citiesDelta)}`;
 }
 
 function renderLineTrendPanel(points: SyncTimelinePoint[], config: LinePanelConfig): string {
@@ -327,7 +327,7 @@ function renderGrowthCharts(points: SyncTimelinePoint[]): string {
   });
   const cities = renderLineTrendPanel(plot, {
     kind: "cities",
-    label: "מגמת ערים רשומות (סה״כ במאגר)",
+    label: "מגמת יישובים רשומים (סה״כ במאגר)",
     stroke: "#0284c7",
     value: (m) => m.citiesCount,
     delta: (m) => m.citiesDelta,
@@ -399,7 +399,14 @@ function renderGrowthCharts(points: SyncTimelinePoint[]): string {
 
 export function renderSyncDatasetTimeline(
   entries: ChangelogEntry[],
-  options?: { id?: string; title?: string; hint?: string; demoPointCount?: number },
+  options?: {
+    id?: string;
+    title?: string;
+    hint?: string;
+    demoPointCount?: number;
+    /** Omit inline changelog link when the page shows a primary button below. */
+    compactFooterHint?: boolean;
+  },
 ): string {
   let points = buildSyncTimelinePoints(entries);
   if (!points.length) return "";
@@ -415,7 +422,7 @@ export function renderSyncDatasetTimeline(
 
   const lead = isDemo
     ? `תצוגת דמו: ${points.length} סנכרונים מסונתזים בטווח התאריכים של המאגר (לצורך בדיקת הגרף). הנתונים האמיתיים ביומן השינויים.`
-    : `מאז הסנכרון הראשון ברשימה: מ־${formatNumber(points[0]!.metrics.streetsCount)} עד ${formatNumber(latest.metrics.streetsCount)} רחובות · מ־${formatNumber(points[0]!.metrics.citiesCount)} עד ${formatNumber(latest.metrics.citiesCount)} ערים.`;
+    : `מאז הסנכרון הראשון ברשימה: מ־${formatNumber(points[0]!.metrics.streetsCount)} עד ${formatNumber(latest.metrics.streetsCount)} רחובות · מ־${formatNumber(points[0]!.metrics.citiesCount)} עד ${formatNumber(latest.metrics.citiesCount)} יישובים.`;
 
   const growth = renderGrowthCharts(points);
 
@@ -432,6 +439,10 @@ export function renderSyncDatasetTimeline(
     ${demoBanner}
     <p class="sync-history__lead">${lead}</p>
     ${growth}
-    <p class="hint sync-history__hint">רחפו או הקישו על נקודה לסיכום הסנכרון · <a href="/changes.html">כל יומן השינויים</a>.</p>
+    <p class="hint sync-history__hint">${
+      options?.compactFooterHint
+        ? "רחפו או הקישו על נקודה לסיכום הסנכרון."
+        : 'רחפו או הקישו על נקודה לסיכום הסנכרון · <a href="/changes.html">כל יומן השינויים</a>.'
+    }</p>
   </figure>`;
 }
