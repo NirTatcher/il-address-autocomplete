@@ -3,6 +3,7 @@ import delta_01_11_2026 from "./sync-deltas/01-11-2026.json";
 import delta_03_12_2026 from "./sync-deltas/03-12-2026.json";
 import delta_06_12_2026 from "./sync-deltas/06-12-2026.json";
 import delta_13_12_2026 from "./sync-deltas/13-12-2026.json";
+import delta_20_12_2026 from "./sync-deltas/20-12-2026.json";
 
 export type SiteSyncDelta = {
   syncDate: string;
@@ -16,4 +17,5 @@ export const syncDeltasByDate: Record<string, SiteSyncDelta> = {
   "03-12-2026": delta_03_12_2026,
   "06-12-2026": delta_06_12_2026,
   "13-12-2026": delta_13_12_2026,
+  "20-12-2026": delta_20_12_2026,
 };

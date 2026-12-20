@@ -57,6 +57,13 @@
     "aliases": []
   },
   {
+    "code": 139,
+    "nameHe": "בשן",
+    "aliases": [
+      "הבשן"
+    ]
+  },
+  {
     "code": 6504,
     "nameHe": "גבעת טל",
     "aliases": [
@@ -473,6 +480,13 @@
     "code": 229,
     "nameHe": "שניר",
     "aliases": []
+  },
+  {
+    "code": 140,
+    "nameHe": "שרון",
+    "aliases": [
+      "השרון"
+    ]
   },
   {
     "code": 107,

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-13T01:30:34.597Z",
+  "generatedAt": "2026-12-20T01:30:37.764Z",
   "summary": {
     "unaffiliatedCount": 233,
     "regionalCouncilCount": 54,
-    "settlementsUnderCouncils": 1094
+    "settlementsUnderCouncils": 1098
   },
   "councils": [
     {
@@ -12,7 +12,7 @@
       "regionName": "ירושלים",
       "cityCount": 64,
       "citiesWithStreets": 64,
-      "streetCount": 549,
+      "streetCount": 550,
       "cbsPopulationSum": 49818,
       "cbsPopulationCityCount": 63,
       "topStreetNames": [
@@ -83,14 +83,14 @@
           "regionName": "ירושלים"
         },
         {
-          "code": 1362,
-          "nameHe": "גבעות עדן",
-          "streetCount": 20,
+          "code": 208,
+          "nameHe": "מוצא עילית",
+          "streetCount": 21,
           "regionName": "ירושלים"
         },
         {
-          "code": 208,
-          "nameHe": "מוצא עילית",
+          "code": 1362,
+          "nameHe": "גבעות עדן",
           "streetCount": 20,
           "regionName": "ירושלים"
         },
@@ -3223,6 +3223,240 @@
       ]
     },
     {
+      "councilCode": 75,
+      "councilName": "ערבות הירדן",
+      "regionName": "ירדן (יריחו)",
+      "cityCount": 30,
+      "citiesWithStreets": 29,
+      "streetCount": 55,
+      "cbsPopulationSum": 7510,
+      "cbsPopulationCityCount": 21,
+      "topStreetNames": [
+        {
+          "nameHe": "נהר הירדן",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "נחל תרצה",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "אפרסמון",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "ארגמן",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "בקעות",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "ברוש הבקעה",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "בתרון",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "גודר",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "גיתית",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "גלגל",
+          "localityCount": 1
+        }
+      ],
+      "cities": [
+        {
+          "code": 3599,
+          "nameHe": "מחולה",
+          "streetCount": 12,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3613,
+          "nameHe": "גיתית",
+          "streetCount": 10,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3646,
+          "nameHe": "חמדת",
+          "streetCount": 7,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3577,
+          "nameHe": "אפרסמון",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3598,
+          "nameHe": "ארגמן",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3612,
+          "nameHe": "בקעות",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3757,
+          "nameHe": "ברוש הבקעה",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3897,
+          "nameHe": "בתרון",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3893,
+          "nameHe": "גודר",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3606,
+          "nameHe": "גלגל",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3609,
+          "nameHe": "חמרה",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3607,
+          "nameHe": "ייט\"ב",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3566,
+          "nameHe": "יפית",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3825,
+          "nameHe": "מבואות יריחו",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3614,
+          "nameHe": "מכורה",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3605,
+          "nameHe": "משואה",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3785,
+          "nameHe": "משכיות",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3877,
+          "nameHe": "נווה גדיד",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3713,
+          "nameHe": "נעמ\"ה",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3620,
+          "nameHe": "נערן",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3555,
+          "nameHe": "נתיב הגדוד",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3904,
+          "nameHe": "עין ייט\"ב",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3615,
+          "nameHe": "פצאל",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3619,
+          "nameHe": "רועי",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3782,
+          "nameHe": "רותם",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3578,
+          "nameHe": "שדמות מחולה",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3936,
+          "nameHe": "שחל",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3558,
+          "nameHe": "תומר",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3878,
+          "nameHe": "תמרה",
+          "streetCount": 1,
+          "regionName": "ירדן (יריחו)"
+        },
+        {
+          "code": 3718,
+          "nameHe": "אלישע",
+          "streetCount": 0,
+          "regionName": "ירדן (יריחו)"
+        }
+      ]
+    },
+    {
       "councilCode": 1,
       "councilName": "הגליל העליון",
       "regionName": "צפת",
@@ -3447,222 +3681,6 @@
           "nameHe": "שדה נחמיה",
           "streetCount": 1,
           "regionName": "צפת"
-        }
-      ]
-    },
-    {
-      "councilCode": 75,
-      "councilName": "ערבות הירדן",
-      "regionName": "ירדן (יריחו)",
-      "cityCount": 27,
-      "citiesWithStreets": 27,
-      "streetCount": 53,
-      "cbsPopulationSum": 7510,
-      "cbsPopulationCityCount": 21,
-      "topStreetNames": [
-        {
-          "nameHe": "נהר הירדן",
-          "localityCount": 2
-        },
-        {
-          "nameHe": "נחל תרצה",
-          "localityCount": 2
-        },
-        {
-          "nameHe": "ארגמן",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "בקעות",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "ברוש הבקעה",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "בתרון",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "גודר",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "גיתית",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "גלגל",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "הגלעד",
-          "localityCount": 1
-        }
-      ],
-      "cities": [
-        {
-          "code": 3599,
-          "nameHe": "מחולה",
-          "streetCount": 12,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3613,
-          "nameHe": "גיתית",
-          "streetCount": 10,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3646,
-          "nameHe": "חמדת",
-          "streetCount": 7,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3598,
-          "nameHe": "ארגמן",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3612,
-          "nameHe": "בקעות",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3757,
-          "nameHe": "ברוש הבקעה",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3897,
-          "nameHe": "בתרון",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3893,
-          "nameHe": "גודר",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3606,
-          "nameHe": "גלגל",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3609,
-          "nameHe": "חמרה",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3607,
-          "nameHe": "ייט\"ב",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3566,
-          "nameHe": "יפית",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3825,
-          "nameHe": "מבואות יריחו",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3614,
-          "nameHe": "מכורה",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3605,
-          "nameHe": "משואה",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3785,
-          "nameHe": "משכיות",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3877,
-          "nameHe": "נווה גדיד",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3713,
-          "nameHe": "נעמ\"ה",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3620,
-          "nameHe": "נערן",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3555,
-          "nameHe": "נתיב הגדוד",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3904,
-          "nameHe": "עין ייט\"ב",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3615,
-          "nameHe": "פצאל",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3619,
-          "nameHe": "רועי",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3782,
-          "nameHe": "רותם",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3578,
-          "nameHe": "שדמות מחולה",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3558,
-          "nameHe": "תומר",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
-        },
-        {
-          "code": 3878,
-          "nameHe": "תמרה",
-          "streetCount": 1,
-          "regionName": "ירדן (יריחו)"
         }
       ]
     },
@@ -5274,7 +5292,7 @@
       "regionName": "עכו",
       "cityCount": 22,
       "citiesWithStreets": 22,
-      "streetCount": 237,
+      "streetCount": 239,
       "cbsPopulationSum": 12102,
       "cbsPopulationCityCount": 22,
       "topStreetNames": [
@@ -5329,7 +5347,7 @@
         {
           "code": 1314,
           "nameHe": "נווה זיו",
-          "streetCount": 22,
+          "streetCount": 24,
           "regionName": "עכו"
         },
         {
@@ -5641,6 +5659,186 @@
       ]
     },
     {
+      "councilCode": 78,
+      "councilName": "הר חברון",
+      "regionName": "חברון",
+      "cityCount": 21,
+      "citiesWithStreets": 21,
+      "streetCount": 89,
+      "cbsPopulationSum": 11948,
+      "cbsPopulationCityCount": 15,
+      "topStreetNames": [
+        {
+          "nameHe": "הזית",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אפיקי מים",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "כלנית",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "סנסנה",
+          "localityCount": 2
+        },
+        {
+          "nameHe": "אביגיל",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אדורה",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אדוריים",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אורן",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "אזוב",
+          "localityCount": 1
+        },
+        {
+          "nameHe": "איילת השחר",
+          "localityCount": 1
+        }
+      ],
+      "cities": [
+        {
+          "code": 3743,
+          "nameHe": "טנא",
+          "streetCount": 14,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3759,
+          "nameHe": "אדורה",
+          "streetCount": 13,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3764,
+          "nameHe": "חגי",
+          "streetCount": 13,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3656,
+          "nameHe": "כרמל",
+          "streetCount": 12,
+          "regionName": "חברון"
+        },
+        {
+          "code": 1287,
+          "nameHe": "שני",
+          "streetCount": 8,
+          "regionName": "באר שבע"
+        },
+        {
+          "code": 3777,
+          "nameHe": "סנסנה",
+          "streetCount": 7,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3719,
+          "nameHe": "תלם",
+          "streetCount": 7,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3722,
+          "nameHe": "אשכולות",
+          "streetCount": 2,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3869,
+          "nameHe": "אביגיל",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3987,
+          "nameHe": "אדוריים",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3935,
+          "nameHe": "בית אמרה",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3745,
+          "nameHe": "בית יתיר",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3896,
+          "nameHe": "יונדב",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3657,
+          "nameHe": "מעון",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3899,
+          "nameHe": "מצפה זיף",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3724,
+          "nameHe": "נגוהות",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3756,
+          "nameHe": "סוסיה",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3861,
+          "nameHe": "עשהאל",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3748,
+          "nameHe": "עתניאל",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3723,
+          "nameHe": "פני חבר",
+          "streetCount": 1,
+          "regionName": "חברון"
+        },
+        {
+          "code": 3784,
+          "nameHe": "שמעה",
+          "streetCount": 1,
+          "regionName": "חברון"
+        }
+      ]
+    },
+    {
       "councilCode": 36,
       "councilName": "חוף אשקלון",
       "regionName": "אשקלון",
@@ -5821,186 +6019,12 @@
       ]
     },
     {
-      "councilCode": 78,
-      "councilName": "הר חברון",
-      "regionName": "חברון",
-      "cityCount": 20,
-      "citiesWithStreets": 20,
-      "streetCount": 88,
-      "cbsPopulationSum": 11948,
-      "cbsPopulationCityCount": 15,
-      "topStreetNames": [
-        {
-          "nameHe": "הזית",
-          "localityCount": 3
-        },
-        {
-          "nameHe": "אפיקי מים",
-          "localityCount": 2
-        },
-        {
-          "nameHe": "כלנית",
-          "localityCount": 2
-        },
-        {
-          "nameHe": "סנסנה",
-          "localityCount": 2
-        },
-        {
-          "nameHe": "אביגיל",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "אדורה",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "אדוריים",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "אורן",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "אזוב",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "איילת השחר",
-          "localityCount": 1
-        }
-      ],
-      "cities": [
-        {
-          "code": 3743,
-          "nameHe": "טנא",
-          "streetCount": 14,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3759,
-          "nameHe": "אדורה",
-          "streetCount": 13,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3764,
-          "nameHe": "חגי",
-          "streetCount": 13,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3656,
-          "nameHe": "כרמל",
-          "streetCount": 12,
-          "regionName": "חברון"
-        },
-        {
-          "code": 1287,
-          "nameHe": "שני",
-          "streetCount": 8,
-          "regionName": "באר שבע"
-        },
-        {
-          "code": 3777,
-          "nameHe": "סנסנה",
-          "streetCount": 7,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3719,
-          "nameHe": "תלם",
-          "streetCount": 7,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3722,
-          "nameHe": "אשכולות",
-          "streetCount": 2,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3869,
-          "nameHe": "אביגיל",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3987,
-          "nameHe": "אדוריים",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3745,
-          "nameHe": "בית יתיר",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3896,
-          "nameHe": "יונדב",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3657,
-          "nameHe": "מעון",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3899,
-          "nameHe": "מצפה זיף",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3724,
-          "nameHe": "נגוהות",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3756,
-          "nameHe": "סוסיה",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3861,
-          "nameHe": "עשהאל",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3748,
-          "nameHe": "עתניאל",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3723,
-          "nameHe": "פני חבר",
-          "streetCount": 1,
-          "regionName": "חברון"
-        },
-        {
-          "code": 3784,
-          "nameHe": "שמעה",
-          "streetCount": 1,
-          "regionName": "חברון"
-        }
-      ]
-    },
-    {
       "councilCode": 18,
       "councilName": "לב השרון",
       "regionName": "השרון",
       "cityCount": 19,
       "citiesWithStreets": 19,
-      "streetCount": 370,
+      "streetCount": 380,
       "cbsPopulationSum": 23851,
       "cbsPopulationCityCount": 19,
       "topStreetNames": [
@@ -6029,6 +6053,10 @@
           "localityCount": 4
         },
         {
+          "nameHe": "הפרחים",
+          "localityCount": 4
+        },
+        {
           "nameHe": "הרימון",
           "localityCount": 4
         },
@@ -6038,10 +6066,6 @@
         },
         {
           "nameHe": "דרור",
-          "localityCount": 3
-        },
-        {
-          "nameHe": "האנפה",
           "localityCount": 3
         }
       ],
@@ -6068,6 +6092,12 @@
           "code": 661,
           "nameHe": "שער אפרים",
           "streetCount": 31,
+          "regionName": "השרון"
+        },
+        {
+          "code": 187,
+          "nameHe": "כפר הס",
+          "streetCount": 28,
           "regionName": "השרון"
         },
         {
@@ -6110,12 +6140,6 @@
           "code": 767,
           "nameHe": "פורת",
           "streetCount": 19,
-          "regionName": "השרון"
-        },
-        {
-          "code": 187,
-          "nameHe": "כפר הס",
-          "streetCount": 18,
           "regionName": "השרון"
         },
         {
@@ -13736,6 +13760,10 @@
       "councilCode": 73,
       "councilName": "מטה בנימין"
     },
+    "3577": {
+      "councilCode": 75,
+      "councilName": "ערבות הירדן"
+    },
     "3578": {
       "councilCode": 75,
       "councilName": "ערבות הירדן"
@@ -13951,6 +13979,10 @@
     "3717": {
       "councilCode": 72,
       "councilName": "שומרון"
+    },
+    "3718": {
+      "councilCode": 75,
+      "councilName": "ערבות הירדן"
     },
     "3719": {
       "councilCode": 78,
@@ -14395,6 +14427,14 @@
     "3934": {
       "councilCode": 73,
       "councilName": "מטה בנימין"
+    },
+    "3935": {
+      "councilCode": 78,
+      "councilName": "הר חברון"
+    },
+    "3936": {
+      "councilCode": 75,
+      "councilName": "ערבות הירדן"
     },
     "3987": {
       "councilCode": 78,

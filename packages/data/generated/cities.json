@@ -721,6 +721,13 @@
     "regionName": "פתח תקווה"
   },
   {
+    "code": 3718,
+    "nameHe": "אלישע",
+    "nameEn": "ELISHA",
+    "regionCode": 75,
+    "regionName": "ירדן (יריחו)"
+  },
+  {
     "code": 1125,
     "nameHe": "אלמגור",
     "nameEn": "ALMAGOR",
@@ -873,6 +880,13 @@
     "nameEn": "AFEQ",
     "regionCode": 24,
     "regionName": "עכו"
+  },
+  {
+    "code": 3577,
+    "nameHe": "אפרסמון",
+    "nameEn": "AFARSEMON",
+    "regionCode": 75,
+    "regionName": "ירדן (יריחו)"
   },
   {
     "code": 3650,
@@ -1181,6 +1195,13 @@
     "nameEn": "BET ALFA",
     "regionCode": 23,
     "regionName": "עפולה"
+  },
+  {
+    "code": 3935,
+    "nameHe": "בית אמרה",
+    "nameEn": "BET IMRA",
+    "regionCode": 77,
+    "regionName": "חברון"
   },
   {
     "code": 3652,
@@ -8755,6 +8776,13 @@
     "nameEn": "SHEZOR",
     "regionCode": 24,
     "regionName": "עכו"
+  },
+  {
+    "code": 3936,
+    "nameHe": "שחל",
+    "nameEn": "SHAHAL",
+    "regionCode": 75,
+    "regionName": "ירדן (יריחו)"
   },
   {
     "code": 7,
