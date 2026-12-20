@@ -9,7 +9,7 @@ import {
 import type { DatasetInsights } from "./dataset-insights";
 import { formatNumber } from "./dataset-insights";
 import { buildStreetsCoverageFaqAnswer } from "./orphan-street-cities";
-import type { DataManifest } from "@il-address/core";
+import type { City, DataManifest } from "@il-address/core";
 import { councilPageUrl } from "./council-urls";
 import { DEVELOPERS_PATH } from "./site-meta";
 import { buildTopStreetNamesFaqAnswer } from "./top-street-names";
@@ -25,6 +25,7 @@ export interface GeoAnswer {
 export function buildGeoAnswers(
   insights: DatasetInsights,
   manifest: DataManifest,
+  cities: City[],
 ): GeoAnswer[] {
   const topCity = insights.topCity;
   const topRegion = insights.topRegions[0];
@@ -54,12 +55,7 @@ export function buildGeoAnswers(
     {
       id: "geo-q-streets-coverage",
       question: "לכמה ישובים יש רשימת רחובות רשמית בנתון?",
-      answer: buildStreetsCoverageFaqAnswer(
-        insights.officialCityCount,
-        insights.citiesWithStreetFiles,
-        insights.citiesWithoutStreets,
-        manifest,
-      ),
+      answer: buildStreetsCoverageFaqAnswer(manifest, cities),
     },
   ];
 
@@ -147,13 +143,29 @@ export function renderTopStreetNamesTable(
   });
 }
 
-export function renderGeoAnswersHtml(answers: GeoAnswer[]): string {
-  return answers
-    .map(
-      (item) => `<article class="geo-answer"${item.id ? ` id="${item.id}"` : ""}>
+function renderGeoAnswerArticle(item: GeoAnswer): string {
+  return `<article class="geo-answer"${item.id ? ` id="${item.id}"` : ""}>
     <h3>${item.question}</h3>
     <p>${item.answer}</p>
-  </article>`,
-    )
-    .join("\n");
+  </article>`;
+}
+
+export function renderGeoAnswersHtml(answers: GeoAnswer[]): string {
+  return answers.map((item) => renderGeoAnswerArticle(item)).join("\n");
+}
+
+const HOME_FAQ_FEATURED_COUNT = 5;
+
+/** Home: top questions visible; rest in a collapsible block (JSON-LD still lists all). */
+export function renderHomeGeoFaqHtml(answers: GeoAnswer[]): string {
+  const featured = answers.slice(0, HOME_FAQ_FEATURED_COUNT);
+  const more = answers.slice(HOME_FAQ_FEATURED_COUNT);
+  const featuredHtml = featured.map((item) => renderGeoAnswerArticle(item)).join("\n");
+  if (more.length === 0) return featuredHtml;
+  const moreHtml = more.map((item) => renderGeoAnswerArticle(item)).join("\n");
+  return `${featuredHtml}
+  <details class="geo-answers-more">
+    <summary>עוד שאלות נפוצות (${more.length.toLocaleString("he-IL")})</summary>
+    <div class="geo-answers-more__inner">${moreHtml}</div>
+  </details>`;
 }

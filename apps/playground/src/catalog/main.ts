@@ -284,7 +284,7 @@ function mount() {
   <article class="page-stack">
     <section class="card">
       <h1>כל היישובים במאגר</h1>
-      <p class="section-lead">חיפוש וסינון: מחוז, מועצה אזורית, סוג יישוב (<a href="/settlement-types.html">קובץ הלמ״ס</a>). הסיכום למעלה עונה על שאלות נפוצות על הרשימה. <a href="/councils.html">מועצות</a> · <a href="/export.html">ייצוא</a>.</p>
+      <p class="section-lead">חיפוש וסינון: מחוז, מועצה אזורית, סוג יישוב (<a href="/settlement-types.html">קובץ הלמ״ס</a>). הסיכום למעלה עונה על שאלות נפוצות על הרשימה. <a href="/councils.html">מועצות</a> · <a href="/export.html">ייצוא CSV/JSON</a>.</p>
       <div id="catalog-summary-slot">${catalogHubSummaryHtml}</div>
       ${councilLead}
       <p class="hint" id="catalog-type-lead"${typeFilter ? "" : " hidden"}>${typeFilter ? `סינון סוג: ${catalogTypeScopeTitle(typeFilter)} · <a href="/settlement-types.html">סוגי יישוב</a> · <a href="/catalog.html">בטל סינון</a>` : ""}</p>
