@@ -1,6 +1,6 @@
 {
   "name": "@il-address/react",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Headless React hooks for Israeli locality & street forms — השלמת כתובת (יישוב ורחוב) בטופס",
   "license": "MIT",
   "keywords": [
