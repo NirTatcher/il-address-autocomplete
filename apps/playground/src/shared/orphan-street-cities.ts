@@ -1,4 +1,4 @@
-import type { DataManifest, OrphanStreetCity } from "@il-address/core";
+import type { City, DataManifest, OrphanStreetCity } from "@il-address/core";
 import { cityPageUrl } from "./data-urls";
 import { escapeHtml } from "./hebrew-display";
 import { formatNumber } from "./dataset-insights";
@@ -21,6 +21,30 @@ export function officialSettlementCount(manifest: DataManifest): number {
   return manifest.built.cityCount;
 }
 
+/** Counts from manifest — official יישובים vs קובץ הרחובות vs orphans. */
+export type StreetCoverageStats = {
+  streetFileCodeCount: number;
+  officialCount: number;
+  officialWithStreets: number;
+  officialWithoutStreets: number;
+  orphans: OrphanStreetCity[];
+};
+
+export function streetCoverageStats(manifest: DataManifest): StreetCoverageStats {
+  const orphans = orphanStreetCitiesFromManifest(manifest);
+  const streetFileCodeCount = Object.keys(manifest.built.streetCountByCity).length;
+  const officialCount = officialSettlementCount(manifest);
+  const officialWithStreets = streetFileCodeCount - orphans.length;
+  const officialWithoutStreets = Math.max(0, officialCount - officialWithStreets);
+  return {
+    streetFileCodeCount,
+    officialCount,
+    officialWithStreets,
+    officialWithoutStreets,
+    orphans,
+  };
+}
+
 /** Short explainer for overview hints (link to FAQ for detail). */
 export function orphanSettlementsSourceNote(): string {
   return "ב־data.gov.il יש שני קבצים נפרדים — יישובים ורחובות — ולפעמים קוד מופיע באחד בלי השני.";
@@ -36,47 +60,67 @@ export function formatOrphanStreetCitiesList(orphans: OrphanStreetCity[]): strin
     .join(", ");
 }
 
-export function formatOrphanStreetCitiesShortList(orphans: OrphanStreetCity[]): string {
-  if (orphans.length === 0) return "";
-  if (orphans.length === 1) {
-    const o = orphans[0]!;
+export function formatSettlementLinkShortList(
+  items: ReadonlyArray<{ code: number; nameHe: string }>,
+): string {
+  if (items.length === 0) return "";
+  if (items.length === 1) {
+    const o = items[0]!;
     return `<a href="${cityPageUrl(o.code)}">${escapeHtml(o.nameHe)}</a>`;
   }
-  const last = orphans[orphans.length - 1]!;
-  const rest = orphans
+  const last = items[items.length - 1]!;
+  const rest = items
     .slice(0, -1)
     .map((o) => `<a href="${cityPageUrl(o.code)}">${escapeHtml(o.nameHe)}</a>`)
     .join(", ");
   return `${rest} ו<a href="${cityPageUrl(last.code)}">${escapeHtml(last.nameHe)}</a>`;
 }
 
-export function renderOrphanStreetCitiesHint(manifest: DataManifest): string {
-  const orphans = orphanStreetCitiesFromManifest(manifest);
-  if (orphans.length === 0) return "";
-  const withStreets = Object.keys(manifest.built.streetCountByCity).length;
-  const official = officialSettlementCount(manifest);
-  const names = formatOrphanStreetCitiesShortList(orphans);
-  return `<p class="hint overview-status__orphan-hint">${formatNumber(withStreets)} קודים עם רחובות במאגר, ${formatNumber(official)} מהם ברשימת הישובים הרשמית. בלי שורה ברשימה: ${names}. <a href="/#geo-q-streets-coverage">למה?</a></p>`;
+export function formatOrphanStreetCitiesShortList(orphans: OrphanStreetCity[]): string {
+  return formatSettlementLinkShortList(orphans);
 }
 
-export function buildStreetsCoverageFaqAnswer(
-  officialCityCount: number,
-  citiesWithStreetFiles: number,
-  citiesWithoutStreets: number,
-  manifest: DataManifest,
-): string {
-  const orphans = orphanStreetCitiesFromManifest(manifest);
-  const official = formatNumber(officialCityCount);
-  const withStreets = formatNumber(citiesWithStreetFiles);
+/** Official יישובים in cities.json with no rows in the streets file yet. */
+export function officialCitiesWithoutStreetFiles(cities: City[], manifest: DataManifest): City[] {
+  const streetCountByCity = manifest.built.streetCountByCity;
+  return cities
+    .filter((city) => !(streetCountByCity[String(city.code)] ?? 0))
+    .sort((a, b) => a.code - b.code);
+}
 
-  if (orphans.length === 0) {
-    return `${withStreets} יישובים עם רחובות במאגר — לפי קובץ הרחובות ב־data.gov.il. ברשימה הרשמית ${official} יישובים; ל־${formatNumber(citiesWithoutStreets)} אין רחובות בקובץ כרגע.`;
+export function renderOrphanStreetCitiesHint(manifest: DataManifest, cities: City[]): string {
+  const cov = streetCoverageStats(manifest);
+  const withoutStreetFiles = officialCitiesWithoutStreetFiles(cities, manifest);
+  if (cov.orphans.length === 0 && withoutStreetFiles.length === 0) return "";
+  const parts: string[] = [
+    `${formatNumber(cov.streetFileCodeCount)} קודים עם רחובות במאגר`,
+    `${formatNumber(cov.officialWithStreets)} ברשימת הישובים הרשמית`,
+  ];
+  if (cov.orphans.length > 0) {
+    parts.push(`בלי שורה ברשימה: ${formatOrphanStreetCitiesShortList(cov.orphans)}`);
   }
+  if (withoutStreetFiles.length > 0) {
+    parts.push(`בלי רחובות בקובץ: ${formatSettlementLinkShortList(withoutStreetFiles)}`);
+  }
+  return `<p class="hint overview-status__orphan-hint">${parts.join(" · ")}. <a href="/#geo-q-streets-coverage">למה?</a></p>`;
+}
 
-  const names = formatOrphanStreetCitiesShortList(orphans);
-  return [
-    `${withStreets} קודי יישוב עם רחובות במאגר (ממוצע לפי קובץ הרחובות ב־data.gov.il).`,
-    `${official} מהם מופיעים ברשימת הישובים הרשמית — לכולם יש רחובות בקובץ כרגע.`,
-    `${names} — לא ברשימת הישובים הרשמית, רק בקובץ הרחובות. בקטלוג האתר אפשר לחפש אותם.`,
-  ].join(" ");
+export function buildStreetsCoverageFaqAnswer(manifest: DataManifest, cities: City[]): string {
+  const cov = streetCoverageStats(manifest);
+  const withoutStreetFiles = officialCitiesWithoutStreetFiles(cities, manifest);
+  const parts = [
+    `בקובץ הרחובות ב־data.gov.il יש ${formatNumber(cov.streetFileCodeCount)} קודי יישוב עם רחובות.`,
+    `מבין ${formatNumber(cov.officialCount)} יישובים ברשימה הרשמית — ל־${formatNumber(cov.officialWithStreets)} יש רחובות בקובץ.`,
+  ];
+  if (withoutStreetFiles.length > 0) {
+    parts.push(
+      `${formatSettlementLinkShortList(withoutStreetFiles)} — ברשימת הישובים הרשמית, עדיין בלי רחובות בקובץ הרחובות.`,
+    );
+  }
+  if (cov.orphans.length > 0) {
+    parts.push(
+      `${formatOrphanStreetCitiesShortList(cov.orphans)} — מופיעים בקובץ הרחובות בלי שורה ברשימת הישובים; אפשר למצוא אותם ב<a href="/catalog.html">קטלוג</a> האתר.`,
+    );
+  }
+  return parts.join(" ");
 }

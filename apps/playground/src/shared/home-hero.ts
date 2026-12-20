@@ -1,10 +1,10 @@
-import { DEVELOPERS_PATH, REACT_DEMO_PATH } from "./site-meta";
+import { DEVELOPERS_PATH, REACT_DEMO_PATH, SITE_TITLE_HE } from "./site-meta";
 import { CKAN_CATALOG } from "./sources";
 
 export function renderHomeHero(): string {
   return `<header class="hero home-hero">
     <p class="eyebrow">מאגר רשמי לעיון וייצוא</p>
-    <h1>מחוזות, ערים ורחובות בישראל</h1>
+    <h1>${SITE_TITLE_HE}</h1>
     <p class="subtitle">
       נתונים מ־<a href="${CKAN_CATALOG}" target="_blank" rel="noreferrer">data.gov.il</a>,
       מסונכרנים אוטומטית — לחיפוש יישוב, לרשימות רחובות ולייצוא.

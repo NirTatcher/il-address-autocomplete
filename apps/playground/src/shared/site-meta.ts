@@ -2,7 +2,10 @@
 export const SITE_ORIGIN =
   (import.meta.env.VITE_SITE_ORIGIN as string | undefined) ?? "https://il-address.netlify.app";
 
-export const SITE_NAME = "מחוזות ערים ורחובות בישראל — IL Address";
+/** Hebrew site title (official list = יישובים, not ערים only). */
+export const SITE_TITLE_HE = "מחוזות, יישובים ורחובות בישראל";
+
+export const SITE_NAME = `${SITE_TITLE_HE} — IL Address`;
 
 /** Data site home (overview / סקירה). */
 export const DATA_OVERVIEW_PATH = "/";

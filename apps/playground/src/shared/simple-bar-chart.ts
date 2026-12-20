@@ -1,4 +1,6 @@
 import { formatNumber } from "./dataset-insights";
+import { cityPageUrl, streetPageUrl } from "./data-urls";
+import { councilPageUrl } from "./council-urls";
 import { displayHebrew, hebrewLabelHtml } from "./hebrew-display";
 
 export type BarChartItem = {
@@ -46,8 +48,57 @@ export function cityStreetBarItems(
     .map((c) => ({
       label: c.nameHe,
       value: c.streetCount,
-      href: `/city.html?code=${c.code}`,
+      href: cityPageUrl(c.code),
     }));
+}
+
+export function councilCityBarItems(
+  councils: {
+    councilCode: number;
+    councilName: string;
+    cityCount: number;
+  }[],
+  limit = 8,
+): BarChartItem[] {
+  return [...councils]
+    .filter((c) => c.cityCount > 0)
+    .sort((a, b) => b.cityCount - a.cityCount || a.councilName.localeCompare(b.councilName, "he"))
+    .slice(0, limit)
+    .map((c) => ({
+      label: c.councilName,
+      value: c.cityCount,
+      href: councilPageUrl(c.councilCode),
+    }));
+}
+
+export function councilStreetBarItems(
+  councils: {
+    councilCode: number;
+    councilName: string;
+    streetCount: number;
+  }[],
+  limit = 8,
+): BarChartItem[] {
+  return [...councils]
+    .filter((c) => c.streetCount > 0)
+    .sort((a, b) => b.streetCount - a.streetCount || a.councilName.localeCompare(b.councilName, "he"))
+    .slice(0, limit)
+    .map((c) => ({
+      label: c.councilName,
+      value: c.streetCount,
+      href: councilPageUrl(c.councilCode),
+    }));
+}
+
+export function streetNameLocalityBarItems(
+  rows: { nameHe: string; localityCount: number }[],
+  limit = 8,
+): BarChartItem[] {
+  return rows.slice(0, limit).map((row) => ({
+    label: row.nameHe,
+    value: row.localityCount,
+    href: streetPageUrl(row.nameHe),
+  }));
 }
 
 export function regionStreetBarItems(
@@ -60,6 +111,20 @@ export function regionStreetBarItems(
     .map((r) => ({
       label: r.regionName,
       value: r.streetCount,
+      href: `/regions.html?region=${encodeURIComponent(displayHebrew(r.regionName))}`,
+    }));
+}
+
+export function regionCityBarItems(
+  regions: { regionName: string; cityCount: number }[],
+  limit = 8,
+): BarChartItem[] {
+  return [...regions]
+    .sort((a, b) => b.cityCount - a.cityCount)
+    .slice(0, limit)
+    .map((r) => ({
+      label: r.regionName,
+      value: r.cityCount,
       href: `/regions.html?region=${encodeURIComponent(displayHebrew(r.regionName))}`,
     }));
 }

@@ -3,19 +3,17 @@ import { getCities, getDataManifest } from "@il-address/core";
 import { parseChangelog } from "../shared/changelog";
 import { initSyncGrowthPanels } from "../shared/sync-growth-interactive";
 import { parseSyncDemoParam } from "../shared/sync-chart-demo";
-import { renderSyncDatasetTimeline } from "../shared/sync-timeline-chart";
 import { initAnalytics, trackCatalogSearch } from "../shared/analytics";
-import { displayHebrew, hebrewLabelHtml } from "../shared/hebrew-display";
 import { renderDemoNav } from "../shared/demo-nav";
 import { renderSiteFooter } from "../shared/site-footer";
 import { GITHUB_URL } from "../shared/links";
-import { absoluteUrl, SITE_NAME, SITE_ORIGIN } from "../shared/site-meta";
+import { absoluteUrl, SITE_NAME, SITE_ORIGIN, SITE_TITLE_HE } from "../shared/site-meta";
 import { CKAN_CATALOG } from "../shared/sources";
-import { computeDatasetInsights, formatNumber } from "../shared/dataset-insights";
-import { renderOverviewCurrentStatusHtml } from "../shared/data-overview-status";
+import { computeDatasetInsights } from "../shared/dataset-insights";
+import { renderHomeDatabaseStatusSection } from "../shared/data-overview-status";
 import { buildGeoAnswers, renderGeoAnswersHtml } from "../shared/geo-answers";
-import { renderDataLayersComparisonHtml } from "../shared/locality-layers";
-import { regionStreetBarItems, renderHorizontalBarChart } from "../shared/simple-bar-chart";
+import { renderDataLayersTeaserHtml } from "../shared/locality-layers";
+import { renderHomeInsightsGrid, renderHomeSyncHistorySection } from "../shared/home-dashboard";
 import { cityPageUrl, streetPageUrl } from "../shared/data-urls";
 import { renderExploreHub } from "../shared/explore-hub";
 import { renderHomeHero } from "../shared/home-hero";
@@ -36,23 +34,10 @@ const hash = location.hash.replace("#", "");
 if (hash === "browse") location.replace("/catalog.html");
 if (hash === "export") location.replace("/export.html");
 
-function renderRegionTable(insights: ReturnType<typeof computeDatasetInsights>): string {
-  return insights.regionsByStreets
-    .map(
-      (row) => `<tr>
-        <td><a href="/regions.html?region=${encodeURIComponent(displayHebrew(row.regionName))}">${hebrewLabelHtml(row.regionName)}</a></td>
-        <td dir="ltr">${row.regionCode}</td>
-        <td>${formatNumber(row.cityCount)}</td>
-        <td>${formatNumber(row.streetCount)}</td>
-      </tr>`,
-    )
-    .join("\n");
-}
-
 const manifest = getDataManifest();
 const cities = getCities();
 const insights = computeDatasetInsights(cities, manifest);
-const geoAnswers = buildGeoAnswers(insights, manifest);
+const geoAnswers = buildGeoAnswers(insights, manifest, cities);
 const changelogEntries = parseChangelog(changelogRaw);
 const latest = changelogEntries[0];
 const syncDemoCount = parseSyncDemoParam(params.get("syncDemo"));
@@ -67,54 +52,19 @@ app.innerHTML = `
 
   ${renderExploreHub()}
 
-  ${renderOverviewCurrentStatusHtml(manifest, insights.districtCount)}
+  ${renderHomeInsightsGrid(cities, manifest, insights)}
 
-  <section class="card" aria-labelledby="regions-heading">
-    <h2 id="regions-heading">מחוזות במאגר</h2>
-    <p class="section-lead"><a href="/regions.html">כל המחוזות ←</a> — טבלה וגרף לפי סך רחובות ביישובים שיש להם רחובות במאגר.</p>
-    ${renderHorizontalBarChart(regionStreetBarItems(insights.regionsByStreets), {
-      id: "overview-regions-chart",
-      title: "רחובות לפי מחוז (סיכום)",
-      hint: "אורך הפס = יחס למחוז עם הכי הרבה רחובות · לחצו על שם למחוז",
-    })}
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>מחוז</th>
-            <th>קוד</th>
-            <th>יישובים</th>
-            <th>רחובות</th>
-          </tr>
-        </thead>
-        <tbody>${renderRegionTable(insights)}</tbody>
-      </table>
-    </div>
-  </section>
+  ${renderHomeSyncHistorySection(changelogEntries, latest, syncDemoCount || undefined)}
 
-  ${renderDataLayersComparisonHtml(manifest)}
+  ${renderHomeDatabaseStatusSection(manifest, insights, cities)}
+
+  ${renderDataLayersTeaserHtml()}
 
   <section class="card card--geo" aria-labelledby="geo-heading">
     <h2 id="geo-heading">שאלות נפוצות</h2>
     <p class="section-lead">יישובים, רחובות ומחוזות בישראל — לפי המאגר המסונכרן מ־data.gov.il, נכון ל־${manifest.built.generatedAtDate}.</p>
     <div class="geo-answers">${renderGeoAnswersHtml(geoAnswers)}</div>
   </section>
-
-  ${
-    changelogEntries.length > 0
-      ? `<section class="card card--highlight" aria-labelledby="sync-history-heading">
-    <h2 id="sync-history-heading">עדכוני מאגר לאורך זמן</h2>
-    ${renderSyncDatasetTimeline(changelogEntries, {
-      id: "overview-sync-history",
-      title: "סנכרונים — מגמה ופרוט",
-      demoPointCount: syncDemoCount || undefined,
-    })}
-    <div class="btn-row">
-      <a class="btn btn--primary" href="/changes.html${latest ? `#sync-${latest.date.replaceAll("/", "-")}` : ""}">כל יומן השינויים</a>
-    </div>
-  </section>`
-      : ""
-  }
 
   </article>
   ${renderSiteFooter()}
@@ -138,7 +88,7 @@ const jsonLd = {
     },
     {
       "@type": "WebPage",
-      name: "מחוזות, ערים ורחובות בישראל",
+      name: SITE_TITLE_HE,
       url: absoluteUrl("/"),
       inLanguage: "he",
       isPartOf: { "@type": "WebSite", url: SITE_ORIGIN },

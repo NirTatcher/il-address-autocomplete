@@ -1,9 +1,19 @@
 {
   "name": "@il-address/core",
   "version": "1.0.7",
-  "description": "Headless Israeli city and street autocomplete for JavaScript",
+  "description": "Headless Israeli locality & street autocomplete for JavaScript — השלמת יישוב ורחוב מ-data.gov.il",
   "license": "MIT",
-  "keywords": ["israel", "address", "autocomplete", "hebrew", "cities", "streets", "data.gov.il"],
+  "keywords": [
+    "israel",
+    "address",
+    "autocomplete",
+    "hebrew",
+    "yishuvim",
+    "cities",
+    "streets",
+    "data.gov.il",
+    "israeli-addresses"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/NirTatcher/il-address-autocomplete.git",

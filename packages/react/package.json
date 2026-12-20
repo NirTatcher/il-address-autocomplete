@@ -1,9 +1,18 @@
 {
   "name": "@il-address/react",
   "version": "1.0.7",
-  "description": "Headless React hooks for Israeli city and street autocomplete",
+  "description": "Headless React hooks for Israeli locality & street forms — השלמת כתובת (יישוב ורחוב) בטופס",
   "license": "MIT",
-  "keywords": ["israel", "address", "autocomplete", "react", "hebrew", "hooks"],
+  "keywords": [
+    "israel",
+    "address",
+    "autocomplete",
+    "react",
+    "hebrew",
+    "yishuvim",
+    "hooks",
+    "israeli-addresses"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/NirTatcher/il-address-autocomplete.git",

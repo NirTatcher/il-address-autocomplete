@@ -18,6 +18,7 @@ import {
 } from "./data-source-copy";
 import type { DataManifest } from "@il-address/core";
 import { formatGovDate } from "./dates";
+import { DEVELOPERS_PATH } from "./site-meta";
 import { CBS_LOCALITIES_DATASET_URL, ckanSearchUrl } from "./sources";
 
 /** CKAN resource for cities list (same as @il-address/data sync). */
@@ -116,6 +117,23 @@ function renderCkanMetaCells(meta: {
         <td>${formatGovDate(meta.lastModified)}</td>
         <td>${formatNumber(meta.recordCount)}</td>
         <td><a href="${ckanSearchUrl(meta.resourceId)}" target="_blank" rel="noreferrer">CKAN</a></td>`;
+}
+
+export function renderDataLayersTeaserHtml(): string {
+  return `<section class="card home-layers-teaser" aria-labelledby="layers-teaser-heading">
+    <h2 id="layers-teaser-heading">מקורות ושכבות</h2>
+    <p class="section-lead">
+      רשימת הישובים והרחובות מ־data.gov.il מסונכרנת למאגר; סוג יישוב, אוכלוסייה ונפה מגיעים מהלמ״ס להעשרת העיון — שכבות נפרדות, לא כל שדה בכל מקור.
+    </p>
+    <ul class="home-layers-teaser__list">
+      <li><strong>ישובים ורחובות</strong> — קוד, שם, מחוז, מועצה אזורית, רשימות רחובות רשמיות.</li>
+      <li><strong>הלמ״ס</strong> — עירייה / קיבוץ / מושב, אומדן תושבים, נפה ומיקום משוער.</li>
+    </ul>
+    <p class="home-layers-teaser__links">
+      <a href="${DEVELOPERS_PATH}#layers-heading">טבלת שכבות מלאה למפתחים</a>
+      · <a href="/settlement-types.html">סוגי יישוב</a>
+    </p>
+  </section>`;
 }
 
 export function renderDataLayersComparisonHtml(manifest: DataManifest): string {

@@ -1,5 +1,7 @@
 # @il-address/data
 
+**עברית:** יישובים ורחובות מסונכרנים מ־data.gov.il — [ייצוא ועיון באתר](https://il-address.netlify.app) · [README.he.md](../../README.he.md)
+
 [![npm version](https://img.shields.io/npm/v/@il-address/data)](https://www.npmjs.com/package/@il-address/data)
 [![cities](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FNirTatcher%2Fil-address-autocomplete%40main%2Fpackages%2Fdata%2Fmanifest.json&query=%24.built.cityCount&label=cities&color=0ea5e9)](./manifest.json)
 [![streets](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FNirTatcher%2Fil-address-autocomplete%40main%2Fpackages%2Fdata%2Fmanifest.json&query=%24.built.uniqueStreetCount&label=streets&color=0ea5e9)](./manifest.json)
@@ -36,6 +38,12 @@ Fetches use paginated `datastore_search` (32k page size — CKAN’s cap) with `
 | `generated/streets/{cityCode}.json` | Streets for one city |
 | `generated/street-loader.js` | Lazy loader map (`cityCode → import(...)`) |
 | `manifest.json` | CKAN `lastModified`, record counts, build timestamp |
+
+## Download
+
+- **All cities (JSON, npm build):** [jsDelivr — `generated/cities.json`](https://cdn.jsdelivr.net/npm/@il-address/data@1.0.7/generated/cities.json) (version matches [npm `@il-address/data`](https://www.npmjs.com/package/@il-address/data))
+- **Export with filters** (region, council, streets, CSV/JSON/text): [il-address.netlify.app/export.html](https://il-address.netlify.app/export.html)
+- **Repo copy:** [`generated/cities.json`](./generated/cities.json) in this directory (same data; jsDelivr tracks published npm versions)
 
 **Not on npm** — committed under `site/` for the [playground](https://il-address.netlify.app) only: `CHANGELOG.md`, `region-stats.json`, `regional-council-stats.json`, `settlement-type-stats.json`, `street-name-index.json`, `sync-delta-latest.json`, `sync-deltas/*.json`. CBS (הלמ״ס): daily `check:cbs` in GitHub Actions refreshes these when CKAN changes; locally `pnpm fetch:cbs` then `pnpm stats:streets`. See [`site/README.md`](./site/README.md).
 

@@ -1,13 +1,15 @@
 import { loadStreets, type City, type DataManifest, type Street } from "@il-address/core";
 import { trackExportAction } from "../shared/analytics";
 import { copyToClipboard, downloadText } from "../shared/export";
+import { cityCouncilMeta } from "../shared/council-urls";
 import {
   buildDatasetExport,
   estimateUtf8Bytes,
-  filterCitiesByRegion,
+  filterCitiesForExport,
   formatExportBytes,
   loadAllStreetsFlat,
   previewExportText,
+  type ExportGeoFilter,
   type ExportOutputFormat,
   type ExportScope,
   type FlatStreetRow,
@@ -17,6 +19,7 @@ import { mountCityPicker } from "./city-picker";
 export type ExportToolContext = {
   cities: City[];
   manifest: DataManifest;
+  onGeoFilterChange?: (filter: ExportGeoFilter) => void;
 };
 
 const EXPORT_PREVIEW_MAX = 5000;
@@ -28,6 +31,7 @@ export function mountExportPanel(
   const scopeRadios = panel.querySelectorAll<HTMLInputElement>('input[name="export-scope"]');
   const formatSelect = panel.querySelector<HTMLSelectElement>("#export-format")!;
   const regionSelect = panel.querySelector<HTMLSelectElement>("#export-region")!;
+  const councilSelect = panel.querySelector<HTMLSelectElement>("#export-council")!;
   const cityField = panel.querySelector<HTMLElement>("#export-city-field")!;
   const cityInput = panel.querySelector<HTMLInputElement>("#export-city-input")!;
   const cityList = panel.querySelector<HTMLUListElement>("#export-city-suggestions")!;
@@ -35,6 +39,8 @@ export function mountExportPanel(
   const preview = panel.querySelector<HTMLTextAreaElement>("#export-preview")!;
   const copyBtn = panel.querySelector<HTMLButtonElement>("#export-copy")!;
   const dlBtn = panel.querySelector<HTMLButtonElement>("#export-download")!;
+  const locationField = panel.querySelector<HTMLElement>("#export-location-field")!;
+  const locationCheckbox = panel.querySelector<HTMLInputElement>("#export-include-location")!;
 
   let flatStreetsAll: FlatStreetRow[] | null = null;
   let flatLoadPromise: Promise<FlatStreetRow[]> | null = null;
@@ -48,14 +54,49 @@ export function mountExportPanel(
 
   const getFormat = (): ExportOutputFormat => formatSelect.value as ExportOutputFormat;
 
+  const getIncludeLocation = (): boolean => locationCheckbox.checked;
+
   const getRegion = (): string => regionSelect.value;
 
-  const filteredCities = (): City[] => filterCitiesByRegion(ctx.cities, getRegion());
+  const getCouncilCode = (): number => Number(councilSelect.value) || 0;
+
+  const getGeoFilter = (): ExportGeoFilter => ({
+    region: getRegion(),
+    councilCode: getCouncilCode(),
+  });
+
+  const councilCodeForCity = (cityCode: number): number | undefined =>
+    cityCouncilMeta(cityCode)?.councilCode;
+
+  const filteredCities = (): City[] =>
+    filterCitiesForExport(ctx.cities, getGeoFilter(), councilCodeForCity);
+
+  const geoFilterStatusNote = (): string => {
+    const { region, councilCode } = getGeoFilter();
+    const parts: string[] = [];
+    if (region) parts.push(`מחוז ${region}`);
+    if (councilCode > 0) {
+      const name = councilSelect.selectedOptions[0]?.textContent?.replace(/\s·\sקוד\s\d+$/, "");
+      parts.push(name ? `מועצה ${name}` : `מועצה קוד ${councilCode}`);
+    }
+    return parts.length ? ` · ${parts.join(" · ")}` : "";
+  };
 
   const syncScopeUi = () => {
     const scope = getScope();
+    const format = getFormat();
     cityField.classList.toggle("hidden", scope !== "city-streets");
-    regionSelect.disabled = scope === "city-streets";
+    const singleCity = scope === "city-streets";
+    regionSelect.disabled = singleCity;
+    councilSelect.disabled = singleCity;
+    const hideLocation = format === "text";
+    locationField.classList.toggle("hidden", hideLocation);
+    locationField.hidden = hideLocation;
+    locationCheckbox.disabled = hideLocation;
+  };
+
+  const notifyGeoFilterChange = () => {
+    ctx.onGeoFilterChange?.(getGeoFilter());
   };
 
   const ensureFlatStreetsAll = async (): Promise<FlatStreetRow[]> => {
@@ -74,9 +115,10 @@ export function mountExportPanel(
 
   const streetRowsForRegion = async (): Promise<FlatStreetRow[]> => {
     const cities = filteredCities();
-    const region = getRegion();
+    const { region, councilCode } = getGeoFilter();
+    const hasGeoFilter = Boolean(region || councilCode > 0);
 
-    if (!region) {
+    if (!hasGeoFilter) {
       return ensureFlatStreetsAll();
     }
 
@@ -85,7 +127,9 @@ export function mountExportPanel(
       return flatStreetsAll.filter((row) => codes.has(row.city.code));
     }
 
-    status.textContent = `טוען רחובות במחוז ${region}…`;
+    status.textContent = region
+      ? `טוען רחובות במחוז ${region}…`
+      : `טוען רחובות לסינון הנוכחי…`;
     return loadAllStreetsFlat(cities, ctx.manifest, loadStreets, {
       cityCodes: cities.map((c) => c.code),
       onProgress: (done, total) => {
@@ -102,7 +146,7 @@ export function mountExportPanel(
   const refresh = async () => {
     const scope = getScope();
     const format = getFormat();
-    const region = getRegion();
+    const geoFilter = getGeoFilter();
     const cities = filteredCities();
     syncScopeUi();
 
@@ -121,7 +165,8 @@ export function mountExportPanel(
         streetRows: null,
         singleCity: exportCity,
         singleStreets: exportCityStreets,
-        regionLabel: "",
+        geoFilter: { region: "", councilCode: 0 },
+        includeLocation: getIncludeLocation(),
       });
       const bytes = estimateUtf8Bytes(lastBuilt.text);
       status.textContent = `${exportCity.nameHe}: ${exportCityStreets.length.toLocaleString("he-IL")} רחובות · ${formatExportBytes(bytes)}`;
@@ -145,11 +190,11 @@ export function mountExportPanel(
         streetRows: rows,
         singleCity: null,
         singleStreets: null,
-        regionLabel: region,
+        geoFilter,
+        includeLocation: getIncludeLocation(),
       });
       const bytes = estimateUtf8Bytes(lastBuilt.text);
-      const regionNote = region ? ` · מחוז ${region}` : "";
-      status.textContent = `${rows.length.toLocaleString("he-IL")} שורות (ישוב + רחוב)${regionNote} · ${formatExportBytes(bytes)}`;
+      status.textContent = `${rows.length.toLocaleString("he-IL")} שורות (ישוב + רחוב)${geoFilterStatusNote()} · ${formatExportBytes(bytes)}`;
       preview.value = previewExportText(lastBuilt.text, EXPORT_PREVIEW_MAX);
       setActionsEnabled(lastBuilt.text.length > 0);
       return;
@@ -162,14 +207,15 @@ export function mountExportPanel(
       streetRows: null,
       singleCity: null,
       singleStreets: null,
-      regionLabel: region,
+      geoFilter,
+      includeLocation: getIncludeLocation(),
     });
     const bytes = estimateUtf8Bytes(lastBuilt.text);
-    const regionNote = region ? ` · מחוז ${region}` : "";
+    const note = geoFilterStatusNote();
     status.textContent =
       format === "text"
-        ? `${cities.length.toLocaleString("he-IL")} שמות ישוב${regionNote} · ${formatExportBytes(bytes)}`
-        : `${cities.length.toLocaleString("he-IL")} ישובים${regionNote} · ${formatExportBytes(bytes)}`;
+        ? `${cities.length.toLocaleString("he-IL")} שמות ישוב${note} · ${formatExportBytes(bytes)}`
+        : `${cities.length.toLocaleString("he-IL")} ישובים${note} · ${formatExportBytes(bytes)}`;
     preview.value = previewExportText(lastBuilt.text, EXPORT_PREVIEW_MAX);
     setActionsEnabled(lastBuilt.text.length > 0);
   };
@@ -186,8 +232,19 @@ export function mountExportPanel(
   });
 
   scopeRadios.forEach((r) => r.addEventListener("change", () => void refresh()));
-  formatSelect.addEventListener("change", () => void refresh());
-  regionSelect.addEventListener("change", () => void refresh());
+  formatSelect.addEventListener("change", () => {
+    syncScopeUi();
+    void refresh();
+  });
+  locationCheckbox.addEventListener("change", () => void refresh());
+  regionSelect.addEventListener("change", () => {
+    notifyGeoFilterChange();
+    void refresh();
+  });
+  councilSelect.addEventListener("change", () => {
+    notifyGeoFilterChange();
+    void refresh();
+  });
 
   copyBtn.addEventListener("click", async () => {
     if (!lastBuilt?.text) return;
