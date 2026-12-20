@@ -9,7 +9,7 @@ export const JSDELIVR_GH_DATA_ROOT =
   "https://cdn.jsdelivr.net/gh/NirTatcher/il-address-autocomplete@main/packages/data";
 
 /** Keep in sync with `packages/data/package.json` version when publishing npm. */
-export const PUBLISHED_DATA_PACKAGE_VERSION = "1.0.7";
+export const PUBLISHED_DATA_PACKAGE_VERSION = "1.0.8";
 
 export const NPM_PACKAGES = {
   core: "https://www.npmjs.com/package/@il-address/core",

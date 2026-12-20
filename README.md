@@ -15,7 +15,7 @@
 
 Headless Israeli **locality** (יישוב) & street autocomplete for JavaScript and React. Data sourced from the official [data.gov.il](https://data.gov.il) CKAN API (Population & Immigration Authority).
 
-**[Data site](https://il-address.netlify.app)** (Hebrew UI) · [Export (CSV/JSON)](https://il-address.netlify.app/export.html) · [Localities list (JSON)](https://cdn.jsdelivr.net/npm/@il-address/data@1.0.7/generated/cities.json) · [React demo](https://il-address.netlify.app/react.html) · [Vanilla demo](https://il-address.netlify.app/vanilla.html) · [Developers](https://il-address.netlify.app/developers.html) · [Playground source](./apps/playground)
+**[Data site](https://il-address.netlify.app)** (Hebrew UI) · [Export (CSV/JSON)](https://il-address.netlify.app/export.html) · [Localities list (JSON)](https://cdn.jsdelivr.net/npm/@il-address/data@1.0.8/generated/cities.json) · [React demo](https://il-address.netlify.app/react.html) · [Vanilla demo](https://il-address.netlify.app/vanilla.html) · [Developers](https://il-address.netlify.app/developers.html) · [Playground source](./apps/playground)
 
 ## Install
 
