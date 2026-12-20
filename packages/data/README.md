@@ -41,7 +41,7 @@ Fetches use paginated `datastore_search` (32k page size — CKAN’s cap) with `
 
 ## Download
 
-- **All cities (JSON, npm build):** [jsDelivr — `generated/cities.json`](https://cdn.jsdelivr.net/npm/@il-address/data@1.0.7/generated/cities.json) (version matches [npm `@il-address/data`](https://www.npmjs.com/package/@il-address/data))
+- **Official localities / רשימת יישובים (JSON, npm build):** [jsDelivr — `generated/cities.json`](https://cdn.jsdelivr.net/npm/@il-address/data@1.0.7/generated/cities.json) (version matches [npm `@il-address/data`](https://www.npmjs.com/package/@il-address/data))
 - **Export with filters** (region, council, streets, CSV/JSON/text): [il-address.netlify.app/export.html](https://il-address.netlify.app/export.html)
 - **Repo copy:** [`generated/cities.json`](./generated/cities.json) in this directory (same data; jsDelivr tracks published npm versions)
 
