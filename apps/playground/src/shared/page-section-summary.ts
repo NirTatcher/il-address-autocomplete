@@ -23,6 +23,7 @@ import { formatNumber, officialDistrictCount } from "./dataset-insights";
 import {
   officialSettlementCount,
   orphanStreetCitiesFromManifest,
+  streetCoverageStats,
 } from "./orphan-street-cities";
 import { displayHebrew, hebrewLabelHtml } from "./hebrew-display";
 import type { CitySettlementTypeMeta } from "./settlement-type-urls";
@@ -542,19 +543,31 @@ export function buildCityPageSummary(
 }
 
 export function buildExportPageSummary(cityCount: number, manifest: DataManifest): PageSectionSummaryInput {
-  const citiesWithStreets = Object.keys(manifest.built.streetCountByCity).length;
-  const quote = `ניתן להוריד ${formatNumber(cityCount)} יישובים (${formatNumber(citiesWithStreets)} עם רחובות) ו־${formatNumber(manifest.built.uniqueStreetCount)} שמות רחוב ייחודיים — CSV, JSON או טקסט. המקור הוא data.gov.il · נכון ל־${manifest.built.generatedAtDate}.`;
+  const cov = streetCoverageStats(manifest);
+  const quote = `הורדת נתונים לפי הבחירה למטה — עד ${formatNumber(cityCount)} יישובים ברשימה הרשמית, עד ${formatNumber(cov.officialWithStreets)} עם רחובות במאגר, ו־${formatNumber(manifest.built.uniqueStreetCount)} שמות רחוב ייחודיים בסך הכל. פורמטים: CSV, JSON, טקסט · data.gov.il · ${manifest.built.generatedAtDate}.`;
+  const facts: PageSummaryFact[] = [
+    { term: "יישובים (מקס׳ ברשימה)", value: formatNumber(cityCount) },
+    { term: "יישובים עם רחובות במאגר", value: formatNumber(cov.officialWithStreets) },
+    { term: "שמות רחוב ייחודיים", value: formatNumber(manifest.built.uniqueStreetCount) },
+    { term: "פורמטים", value: "CSV · JSON · טקסט" },
+    { term: "תאריך סנכרון", value: manifest.built.generatedAtDate },
+  ];
+  const hintParts = [
+    '<a href="/catalog.html">יישובים</a>',
+    '<a href="/street.html">שמות רחוב</a>',
+    'סינון <a href="/catalog.html">מחוז / מועצה</a>',
+    '<a href="/">סקירת מאגר</a>',
+  ];
+  if (cov.officialWithoutStreets > 0 || cov.orphans.length > 0) {
+    hintParts.push(
+      '<a href="/#geo-q-streets-coverage" title="למה מספר היישובים שונה מקובץ הרחובות?">פערים בין רשימות</a>',
+    );
+  }
   return {
     id: "export-summary",
     title: "סיכום — הורדת נתונים",
     quote,
-    facts: [
-      { term: "יישובים", value: formatNumber(cityCount) },
-      { term: "עם רחובות", value: formatNumber(citiesWithStreets) },
-      { term: "רחובות ייחודיים", value: formatNumber(manifest.built.uniqueStreetCount) },
-      { term: "פורמטים", value: "CSV · JSON · טקסט" },
-      { term: "תאריך סנכרון", value: manifest.built.generatedAtDate },
-    ],
-    hint: 'לעיון בדפדפן: <a href="/catalog.html">יישובים</a> · <a href="/street.html">שמות רחוב</a> · <a href="/">סקירת מאגר</a>',
+    facts,
+    hint: `לעיון בדפדפן: ${hintParts.join(" · ")}`,
   };
 }
