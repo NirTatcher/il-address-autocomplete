@@ -1,5 +1,7 @@
 # @il-address/core
 
+**עברית:** השלמה אוטומטית ליישוב ורחוב בישראל מנתוני data.gov.il — [אתר הנתונים](https://il-address.netlify.app) · [מדריך בעברית](../../README.he.md)
+
 [![npm version](https://img.shields.io/npm/v/@il-address/core)](https://www.npmjs.com/package/@il-address/core)
 ![npm](https://img.shields.io/npm/dw/@il-address/core)
 ![npm](https://img.shields.io/npm/dm/@il-address/core)

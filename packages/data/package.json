@@ -1,8 +1,9 @@
 {
   "name": "@il-address/data",
   "version": "1.0.7",
-  "description": "Israeli city and street data for @il-address/core",
+  "description": "Israeli locality & street data from data.gov.il for @il-address/core — נתוני יישובים ורחובות רשמיים",
   "license": "MIT",
+  "keywords": ["israel", "hebrew", "yishuvim", "streets", "data.gov.il", "open-data", "cities"],
   "repository": {
     "type": "git",
     "url": "https://github.com/NirTatcher/il-address-autocomplete.git",
