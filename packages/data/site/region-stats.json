@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-13T01:30:34.597Z",
+  "generatedAt": "2026-12-20T01:30:37.764Z",
   "regions": [
     {
       "regionCode": 24,
       "regionName": "עכו",
       "cityCount": 132,
       "citiesWithStreets": 132,
-      "streetCount": 7204,
+      "streetCount": 7207,
       "cbsPopulationSum": 688493,
       "cbsPopulationCityCount": 129,
       "topStreetNames": [
@@ -75,7 +75,7 @@
         {
           "code": 9100,
           "nameHe": "נהריה",
-          "streetCount": 316
+          "streetCount": 317
         },
         {
           "code": 516,
@@ -273,6 +273,11 @@
           "streetCount": 25
         },
         {
+          "code": 1314,
+          "nameHe": "נווה זיו",
+          "streetCount": 24
+        },
+        {
           "code": 1199,
           "nameHe": "עדי",
           "streetCount": 24
@@ -285,11 +290,6 @@
         {
           "code": 529,
           "nameHe": "אעבלין",
-          "streetCount": 22
-        },
-        {
-          "code": 1314,
-          "nameHe": "נווה זיו",
           "streetCount": 22
         },
         {
@@ -719,7 +719,7 @@
       "regionName": "באר שבע",
       "cityCount": 181,
       "citiesWithStreets": 181,
-      "streetCount": 6009,
+      "streetCount": 6012,
       "cbsPopulationSum": 793354,
       "cbsPopulationCityCount": 150,
       "topStreetNames": [
@@ -778,7 +778,7 @@
         {
           "code": 31,
           "nameHe": "אופקים",
-          "streetCount": 472
+          "streetCount": 475
         },
         {
           "code": 2200,
@@ -1677,7 +1677,7 @@
       "regionName": "ירושלים",
       "cityCount": 70,
       "citiesWithStreets": 70,
-      "streetCount": 5765,
+      "streetCount": 5766,
       "cbsPopulationSum": 1298244,
       "cbsPopulationCityCount": 69,
       "topStreetNames": [
@@ -1774,13 +1774,13 @@
           "streetCount": 27
         },
         {
-          "code": 1362,
-          "nameHe": "גבעות עדן",
-          "streetCount": 20
-        },
-        {
           "code": 208,
           "nameHe": "מוצא עילית",
+          "streetCount": 21
+        },
+        {
+          "code": 1362,
+          "nameHe": "גבעות עדן",
           "streetCount": 20
         },
         {
@@ -3177,7 +3177,7 @@
       "regionName": "חיפה",
       "cityCount": 26,
       "citiesWithStreets": 26,
-      "streetCount": 3738,
+      "streetCount": 3742,
       "cbsPopulationSum": 633460,
       "cbsPopulationCityCount": 26,
       "topStreetNames": [
@@ -3246,7 +3246,7 @@
         {
           "code": 9500,
           "nameHe": "קרית ביאליק",
-          "streetCount": 188
+          "streetCount": 189
         },
         {
           "code": 9600,
@@ -3281,7 +3281,7 @@
         {
           "code": 922,
           "nameHe": "רכסים",
-          "streetCount": 55
+          "streetCount": 58
         },
         {
           "code": 237,
@@ -3360,7 +3360,7 @@
       "regionName": "השרון",
       "cityCount": 87,
       "citiesWithStreets": 87,
-      "streetCount": 3712,
+      "streetCount": 3722,
       "cbsPopulationSum": 511244,
       "cbsPopulationCityCount": 87,
       "topStreetNames": [
@@ -3492,6 +3492,11 @@
           "streetCount": 28
         },
         {
+          "code": 187,
+          "nameHe": "כפר הס",
+          "streetCount": 28
+        },
+        {
           "code": 190,
           "nameHe": "כפר ויתקין",
           "streetCount": 28
@@ -3569,11 +3574,6 @@
         {
           "code": 877,
           "nameHe": "בית חירות",
-          "streetCount": 18
-        },
-        {
-          "code": 187,
-          "nameHe": "כפר הס",
           "streetCount": 18
         },
         {
@@ -3848,7 +3848,7 @@
       "regionName": "אשקלון",
       "cityCount": 108,
       "citiesWithStreets": 108,
-      "streetCount": 3560,
+      "streetCount": 3561,
       "cbsPopulationSum": 614099,
       "cbsPopulationCityCount": 106,
       "topStreetNames": [
@@ -3902,7 +3902,7 @@
         {
           "code": 70,
           "nameHe": "אשדוד",
-          "streetCount": 715
+          "streetCount": 716
         },
         {
           "code": 2630,
@@ -5227,7 +5227,7 @@
       "regionName": "רמלה",
       "cityCount": 53,
       "citiesWithStreets": 53,
-      "streetCount": 2285,
+      "streetCount": 2287,
       "cbsPopulationSum": 394518,
       "cbsPopulationCityCount": 53,
       "topStreetNames": [
@@ -5281,7 +5281,7 @@
         {
           "code": 7000,
           "nameHe": "לוד",
-          "streetCount": 519
+          "streetCount": 520
         },
         {
           "code": 8500,
@@ -5291,7 +5291,7 @@
         {
           "code": 2530,
           "nameHe": "באר יעקב",
-          "streetCount": 169
+          "streetCount": 170
         },
         {
           "code": 1304,
@@ -6680,7 +6680,7 @@
       "regionName": "טול כרם",
       "cityCount": 26,
       "citiesWithStreets": 26,
-      "streetCount": 909,
+      "streetCount": 912,
       "cbsPopulationSum": 100254,
       "cbsPopulationCityCount": 20,
       "topStreetNames": [
@@ -6742,14 +6742,14 @@
           "streetCount": 105
         },
         {
-          "code": 3557,
-          "nameHe": "קדומים",
+          "code": 3750,
+          "nameHe": "אלפי מנשה",
           "streetCount": 86
         },
         {
-          "code": 3750,
-          "nameHe": "אלפי מנשה",
-          "streetCount": 84
+          "code": 3557,
+          "nameHe": "קדומים",
+          "streetCount": 86
         },
         {
           "code": 3560,
@@ -6769,7 +6769,7 @@
         {
           "code": 3660,
           "nameHe": "עמנואל",
-          "streetCount": 46
+          "streetCount": 47
         },
         {
           "code": 3727,
@@ -7385,9 +7385,9 @@
     {
       "regionCode": 77,
       "regionName": "חברון",
-      "cityCount": 25,
-      "citiesWithStreets": 25,
-      "streetCount": 138,
+      "cityCount": 26,
+      "citiesWithStreets": 26,
+      "streetCount": 139,
       "cbsPopulationSum": 21417,
       "cbsPopulationCityCount": 17,
       "topStreetNames": [
@@ -7496,6 +7496,11 @@
         {
           "code": 3987,
           "nameHe": "אדוריים",
+          "streetCount": 1
+        },
+        {
+          "code": 3935,
+          "nameHe": "בית אמרה",
           "streetCount": 1
         },
         {
@@ -7716,9 +7721,9 @@
     {
       "regionCode": 75,
       "regionName": "ירדן (יריחו)",
-      "cityCount": 39,
-      "citiesWithStreets": 39,
-      "streetCount": 106,
+      "cityCount": 42,
+      "citiesWithStreets": 41,
+      "streetCount": 108,
       "cbsPopulationSum": 14487,
       "cbsPopulationCityCount": 29,
       "topStreetNames": [
@@ -7759,7 +7764,7 @@
           "localityCount": 1
         },
         {
-          "nameHe": "ארגמן",
+          "nameHe": "אפרסמון",
           "localityCount": 1
         }
       ],
@@ -7797,6 +7802,11 @@
         {
           "code": 3556,
           "nameHe": "אלמוג",
+          "streetCount": 1
+        },
+        {
+          "code": 3577,
+          "nameHe": "אפרסמון",
           "streetCount": 1
         },
         {
@@ -7950,6 +7960,11 @@
           "streetCount": 1
         },
         {
+          "code": 3936,
+          "nameHe": "שחל",
+          "streetCount": 1
+        },
+        {
           "code": 3558,
           "nameHe": "תומר",
           "streetCount": 1
@@ -7958,6 +7973,11 @@
           "code": 3878,
           "nameHe": "תמרה",
           "streetCount": 1
+        },
+        {
+          "code": 3718,
+          "nameHe": "אלישע",
+          "streetCount": 0
         }
       ]
     }

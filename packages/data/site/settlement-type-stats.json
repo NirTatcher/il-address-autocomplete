@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T01:30:34.597Z",
+  "generatedAt": "2026-12-20T01:30:37.764Z",
   "source": {
     "resourceId": "d47a54ff-87f0-44b3-b33a-f284c0c38e5a",
     "packageTitle": "יישובים בישראל - קובצי יישובים",
@@ -10,15 +10,15 @@
     "note": "מעמד מוניציפלי, צורת יישוב, אוכלוסייה ארעית ומיקום משוער מקובץ היישובים של הלמ״ס — לא כלול ברשימת הישובים של רשות האוכלוסין בחבילת npm. מונה רק יישובים שמופיעים גם ב־@il-address/data."
   },
   "match": {
-    "packageCityCount": 1327,
+    "packageCityCount": 1331,
     "matchedCount": 1264,
-    "missingCbsCount": 63
+    "missingCbsCount": 67
   },
   "municipalBuckets": [
     {
       "bucket": "יישוב חבר במועצה אזורית",
       "count": 1030,
-      "streetCount": 10365,
+      "streetCount": 10378,
       "topStreetNames": [
         {
           "nameHe": "הזית",
@@ -65,7 +65,7 @@
     {
       "bucket": "מועצה מקומית",
       "count": 121,
-      "streetCount": 14261,
+      "streetCount": 14267,
       "topStreetNames": [
         {
           "nameHe": "אלביאדר",
@@ -112,7 +112,7 @@
     {
       "bucket": "עירייה",
       "count": 82,
-      "streetCount": 39248,
+      "streetCount": 39256,
       "topStreetNames": [
         {
           "nameHe": "הגפן",
@@ -210,7 +210,7 @@
       "subDistrictName": "באר שבע",
       "districtNameCbs": "הדרום",
       "cityCount": 180,
-      "streetCount": 5983,
+      "streetCount": 5986,
       "populationSum": 790650
     },
     {
@@ -218,7 +218,7 @@
       "subDistrictName": "עכו",
       "districtNameCbs": "הצפון",
       "cityCount": 133,
-      "streetCount": 7162,
+      "streetCount": 7165,
       "populationSum": 687976
     },
     {
@@ -234,7 +234,7 @@
       "subDistrictName": "אשקלון",
       "districtNameCbs": "הדרום",
       "cityCount": 109,
-      "streetCount": 3586,
+      "streetCount": 3587,
       "populationSum": 616803
     },
     {
@@ -242,7 +242,7 @@
       "subDistrictName": "השרון",
       "districtNameCbs": "המרכז",
       "cityCount": 87,
-      "streetCount": 3712,
+      "streetCount": 3722,
       "populationSum": 511244
     },
     {
@@ -250,7 +250,7 @@
       "subDistrictName": "ירושלים",
       "districtNameCbs": "ירושלים",
       "cityCount": 70,
-      "streetCount": 5765,
+      "streetCount": 5766,
       "populationSum": 1298244
     },
     {
@@ -282,7 +282,7 @@
       "subDistrictName": "רמלה",
       "districtNameCbs": "המרכז",
       "cityCount": 53,
-      "streetCount": 2285,
+      "streetCount": 2287,
       "populationSum": 394518
     },
     {
@@ -330,7 +330,7 @@
       "subDistrictName": "חיפה",
       "districtNameCbs": "חיפה",
       "cityCount": 25,
-      "streetCount": 3737,
+      "streetCount": 3741,
       "populationSum": 633254
     },
     {
@@ -338,7 +338,7 @@
       "subDistrictName": "טול כרם",
       "districtNameCbs": "אזור יהודה ושומרון",
       "cityCount": 20,
-      "streetCount": 903,
+      "streetCount": 906,
       "populationSum": 100254
     },
     {
@@ -412,7 +412,7 @@
       "labelHe": "מושב",
       "shortLabelHe": "מושב",
       "countInPackage": 404,
-      "streetCount": 3455,
+      "streetCount": 3465,
       "topStreetNames": [
         {
           "nameHe": "הזית",
@@ -510,7 +510,7 @@
       "labelHe": "יישוב קהילתי",
       "shortLabelHe": "יישוב קהילתי",
       "countInPackage": 109,
-      "streetCount": 1415,
+      "streetCount": 1417,
       "topStreetNames": [
         {
           "nameHe": "הזית",
@@ -608,7 +608,7 @@
       "labelHe": "יישוב כפרי אחר (יהודי)",
       "shortLabelHe": "כפרי אחר",
       "countInPackage": 55,
-      "streetCount": 757,
+      "streetCount": 758,
       "topStreetNames": [
         {
           "nameHe": "הגפן",
@@ -706,7 +706,7 @@
       "labelHe": "עיר (10,000–19,999)",
       "shortLabelHe": "עיר (לפי גודל)",
       "countInPackage": 39,
-      "streetCount": 8808,
+      "streetCount": 8813,
       "topStreetNames": [
         {
           "nameHe": "הזית",
@@ -902,7 +902,7 @@
       "labelHe": "עיר (2,000–4,999)",
       "shortLabelHe": "עיר (לפי גודל)",
       "countInPackage": 27,
-      "streetCount": 2210,
+      "streetCount": 2213,
       "topStreetNames": [
         {
           "nameHe": "הרימון",
@@ -1098,7 +1098,7 @@
       "labelHe": "עיר (20,000–49,999)",
       "shortLabelHe": "עיר (לפי גודל)",
       "countInPackage": 19,
-      "streetCount": 6965,
+      "streetCount": 6967,
       "topStreetNames": [
         {
           "nameHe": "ז'בוטינסקי",
@@ -1196,7 +1196,7 @@
       "labelHe": "עיר (5,000–9,999)",
       "shortLabelHe": "עיר (לפי גודל)",
       "countInPackage": 16,
-      "streetCount": 2178,
+      "streetCount": 2181,
       "topStreetNames": [
         {
           "nameHe": "הגפן",
@@ -1343,7 +1343,7 @@
       "labelHe": "עיר (100,000+ תושבים)",
       "shortLabelHe": "עיר (לפי גודל)",
       "countInPackage": 8,
-      "streetCount": 10277,
+      "streetCount": 10278,
       "topStreetNames": [
         {
           "nameHe": "אבן גבירול",
