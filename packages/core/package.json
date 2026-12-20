@@ -1,6 +1,6 @@
 {
   "name": "@il-address/core",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Headless Israeli locality & street autocomplete for JavaScript — השלמת יישוב ורחוב מ-data.gov.il",
   "license": "MIT",
   "keywords": [
