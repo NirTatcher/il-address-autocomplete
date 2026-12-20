@@ -17,7 +17,7 @@
 | [שמות רחוב](https://il-address.netlify.app/street.html) | אילו יישובים חולקים אותו שם רשמי |
 | [יומן שינויים](https://il-address.netlify.app/changes.html) | עדכונים אחרי כל סנכרון תוכן |
 | [למפתחים](https://il-address.netlify.app/developers.html) | התקנה, דמו, מקורות ושכבות |
-| [רשימת יישובים (JSON)](https://cdn.jsdelivr.net/npm/@il-address/data@1.0.7/generated/cities.json) | רשימת היישובים הרשמית מ־npm (`generated/cities.json`) — לטפסים; לא כולל יישובי־רחובות לעיון באתר בלבד |
+| [רשימת יישובים (JSON)](https://cdn.jsdelivr.net/npm/@il-address/data@1.0.8/generated/cities.json) | רשימת היישובים הרשמית מ־npm (`generated/cities.json`) — לטפסים; לא כולל יישובי־רחובות לעיון באתר בלבד |
 
 ## ספריות npm (לטפסים ואפליקציות)
 
