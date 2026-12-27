@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T01:30:37.764Z",
+  "generatedAt": "2026-12-27T01:30:35.333Z",
   "regions": [
     {
       "regionCode": 24,
@@ -719,7 +719,7 @@
       "regionName": "באר שבע",
       "cityCount": 181,
       "citiesWithStreets": 181,
-      "streetCount": 6012,
+      "streetCount": 6015,
       "cbsPopulationSum": 793354,
       "cbsPopulationCityCount": 150,
       "topStreetNames": [
@@ -768,7 +768,7 @@
         {
           "code": 9000,
           "nameHe": "באר שבע",
-          "streetCount": 1301
+          "streetCount": 1304
         },
         {
           "code": 2600,
@@ -2080,7 +2080,7 @@
       "regionName": "פתח תקווה",
       "cityCount": 54,
       "citiesWithStreets": 54,
-      "streetCount": 4557,
+      "streetCount": 4560,
       "cbsPopulationSum": 828473,
       "cbsPopulationCityCount": 54,
       "topStreetNames": [
@@ -2129,7 +2129,7 @@
         {
           "code": 7900,
           "nameHe": "פתח תקווה",
-          "streetCount": 1177
+          "streetCount": 1180
         },
         {
           "code": 6900,
@@ -3177,7 +3177,7 @@
       "regionName": "חיפה",
       "cityCount": 26,
       "citiesWithStreets": 26,
-      "streetCount": 3742,
+      "streetCount": 3754,
       "cbsPopulationSum": 633460,
       "cbsPopulationCityCount": 26,
       "topStreetNames": [
@@ -3276,7 +3276,7 @@
         {
           "code": 96,
           "nameHe": "יגור",
-          "streetCount": 66
+          "streetCount": 77
         },
         {
           "code": 922,
@@ -3289,13 +3289,13 @@
           "streetCount": 53
         },
         {
-          "code": 278,
-          "nameHe": "אושה",
-          "streetCount": 34
-        },
-        {
           "code": 1284,
           "nameHe": "נופית",
+          "streetCount": 35
+        },
+        {
+          "code": 278,
+          "nameHe": "אושה",
           "streetCount": 34
         },
         {
@@ -4441,7 +4441,7 @@
       "regionName": "עפולה",
       "cityCount": 119,
       "citiesWithStreets": 119,
-      "streetCount": 2838,
+      "streetCount": 2953,
       "cbsPopulationSum": 301975,
       "cbsPopulationCityCount": 117,
       "topStreetNames": [
@@ -4458,6 +4458,10 @@
           "localityCount": 10
         },
         {
+          "nameHe": "האלה",
+          "localityCount": 9
+        },
+        {
           "nameHe": "השקד",
           "localityCount": 9
         },
@@ -4472,10 +4476,6 @@
         {
           "nameHe": "רימון",
           "localityCount": 9
-        },
-        {
-          "nameHe": "האלה",
-          "localityCount": 8
         },
         {
           "nameHe": "החורש",
@@ -4558,8 +4558,18 @@
           "streetCount": 29
         },
         {
+          "code": 497,
+          "nameHe": "טייבה (בעמק)",
+          "streetCount": 27
+        },
+        {
           "code": 140,
           "nameHe": "כפר יהושע",
+          "streetCount": 27
+        },
+        {
+          "code": 524,
+          "nameHe": "נאעורה",
           "streetCount": 27
         },
         {
@@ -4583,6 +4593,11 @@
           "streetCount": 24
         },
         {
+          "code": 636,
+          "nameHe": "צנדלה",
+          "streetCount": 24
+        },
+        {
           "code": 1337,
           "nameHe": "שמשית",
           "streetCount": 24
@@ -4590,6 +4605,11 @@
         {
           "code": 285,
           "nameHe": "אלונים",
+          "streetCount": 23
+        },
+        {
+          "code": 547,
+          "nameHe": "טמרה (יזרעאל)",
           "streetCount": 23
         },
         {
@@ -4610,6 +4630,11 @@
         {
           "code": 429,
           "nameHe": "אלוני אבא",
+          "streetCount": 22
+        },
+        {
+          "code": 335,
+          "nameHe": "רמת השופט",
           "streetCount": 22
         },
         {
@@ -4673,11 +4698,6 @@
           "streetCount": 18
         },
         {
-          "code": 636,
-          "nameHe": "צנדלה",
-          "streetCount": 18
-        },
-        {
           "code": 241,
           "nameHe": "יקנעם (מושבה)",
           "streetCount": 17
@@ -4686,6 +4706,11 @@
           "code": 142,
           "nameHe": "שדה יעקב",
           "streetCount": 17
+        },
+        {
+          "code": 250,
+          "nameHe": "הזורע",
+          "streetCount": 16
         },
         {
           "code": 613,
@@ -4838,11 +4863,6 @@
           "streetCount": 2
         },
         {
-          "code": 335,
-          "nameHe": "רמת השופט",
-          "streetCount": 2
-        },
-        {
           "code": 304,
           "nameHe": "שדה אליהו",
           "streetCount": 2
@@ -4928,11 +4948,6 @@
           "streetCount": 1
         },
         {
-          "code": 250,
-          "nameHe": "הזורע",
-          "streetCount": 1
-        },
-        {
           "code": 677,
           "nameHe": "הסוללים",
           "streetCount": 1
@@ -4945,16 +4960,6 @@
         {
           "code": 90,
           "nameHe": "חפצי-בה",
-          "streetCount": 1
-        },
-        {
-          "code": 497,
-          "nameHe": "טייבה (בעמק)",
-          "streetCount": 1
-        },
-        {
-          "code": 547,
-          "nameHe": "טמרה (יזרעאל)",
           "streetCount": 1
         },
         {
@@ -5005,11 +5010,6 @@
         {
           "code": 298,
           "nameHe": "מסילות",
-          "streetCount": 1
-        },
-        {
-          "code": 524,
-          "nameHe": "נאעורה",
           "streetCount": 1
         },
         {
@@ -7570,7 +7570,7 @@
       "regionName": "ג'נין",
       "cityCount": 20,
       "citiesWithStreets": 20,
-      "streetCount": 136,
+      "streetCount": 137,
       "cbsPopulationSum": 4318,
       "cbsPopulationCityCount": 5,
       "topStreetNames": [
@@ -7634,7 +7634,7 @@
         {
           "code": 3569,
           "nameHe": "מבוא דותן",
-          "streetCount": 11
+          "streetCount": 12
         },
         {
           "code": 3717,
