@@ -1,5 +1,95 @@
 [
   {
+    "code": 124,
+    "nameHe": "אבן אלהיתם",
+    "aliases": []
+  },
+  {
+    "code": 115,
+    "nameHe": "אבן סינה",
+    "aliases": []
+  },
+  {
+    "code": 120,
+    "nameHe": "אל קודס",
+    "aliases": []
+  },
+  {
+    "code": 102,
+    "nameHe": "אלאנואר",
+    "aliases": []
+  },
+  {
+    "code": 126,
+    "nameHe": "אלביר",
+    "aliases": []
+  },
+  {
+    "code": 116,
+    "nameHe": "אלבסאתין",
+    "aliases": []
+  },
+  {
+    "code": 105,
+    "nameHe": "אלואדי",
+    "aliases": []
+  },
+  {
+    "code": 125,
+    "nameHe": "אלח'ווארזמי",
+    "aliases": []
+  },
+  {
+    "code": 114,
+    "nameHe": "אלמזאר",
+    "aliases": []
+  },
+  {
+    "code": 110,
+    "nameHe": "אלנדא",
+    "aliases": []
+  },
+  {
+    "code": 122,
+    "nameHe": "אלסבר",
+    "aliases": []
+  },
+  {
+    "code": 106,
+    "nameHe": "אלסדיק",
+    "aliases": []
+  },
+  {
+    "code": 107,
+    "nameHe": "אלסלאם",
+    "aliases": []
+  },
+  {
+    "code": 123,
+    "nameHe": "אלסלטאני",
+    "aliases": []
+  },
+  {
+    "code": 101,
+    "nameHe": "אלעין",
+    "aliases": []
+  },
+  {
+    "code": 119,
+    "nameHe": "אלקאדסיה",
+    "aliases": []
+  },
+  {
+    "code": 104,
+    "nameHe": "אלרודה",
+    "aliases": []
+  },
+  {
+    "code": 113,
+    "nameHe": "אם אל סנאדיק",
+    "aliases": []
+  },
+  {
     "code": 9000,
     "nameHe": "טייבה (בעמק)",
     "aliases": [
@@ -12,5 +102,45 @@
       "טייבה בעמק",
       "טייבה(בעמק)"
     ]
+  },
+  {
+    "code": 108,
+    "nameHe": "מועאויה",
+    "aliases": []
+  },
+  {
+    "code": 112,
+    "nameHe": "סלאח אלדין",
+    "aliases": []
+  },
+  {
+    "code": 121,
+    "nameHe": "עומר בן אלחטאב",
+    "aliases": []
+  },
+  {
+    "code": 103,
+    "nameHe": "עותמן בן עפאן",
+    "aliases": []
+  },
+  {
+    "code": 117,
+    "nameHe": "עלי בן אבי טאלב",
+    "aliases": []
+  },
+  {
+    "code": 118,
+    "nameHe": "קוקב אל הווא",
+    "aliases": []
+  },
+  {
+    "code": 111,
+    "nameHe": "שהאב אל דין",
+    "aliases": []
+  },
+  {
+    "code": 109,
+    "nameHe": "תל אלפול",
+    "aliases": []
   }
 ]

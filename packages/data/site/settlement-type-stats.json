@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T01:30:37.764Z",
+  "generatedAt": "2026-12-27T01:30:35.333Z",
   "source": {
     "resourceId": "d47a54ff-87f0-44b3-b33a-f284c0c38e5a",
     "packageTitle": "יישובים בישראל - קובצי יישובים",
@@ -18,7 +18,7 @@
     {
       "bucket": "יישוב חבר במועצה אזורית",
       "count": 1030,
-      "streetCount": 10378,
+      "streetCount": 10506,
       "topStreetNames": [
         {
           "nameHe": "הזית",
@@ -54,7 +54,7 @@
         },
         {
           "nameHe": "האלה",
-          "localityCount": 58
+          "localityCount": 59
         },
         {
           "nameHe": "האלון",
@@ -112,7 +112,7 @@
     {
       "bucket": "עירייה",
       "count": 82,
-      "streetCount": 39256,
+      "streetCount": 39262,
       "topStreetNames": [
         {
           "nameHe": "הגפן",
@@ -210,7 +210,7 @@
       "subDistrictName": "באר שבע",
       "districtNameCbs": "הדרום",
       "cityCount": 180,
-      "streetCount": 5986,
+      "streetCount": 5989,
       "populationSum": 790650
     },
     {
@@ -226,7 +226,7 @@
       "subDistrictName": "יזרעאל",
       "districtNameCbs": "הצפון",
       "cityCount": 122,
-      "streetCount": 2889,
+      "streetCount": 3004,
       "populationSum": 305476
     },
     {
@@ -274,7 +274,7 @@
       "subDistrictName": "פתח תקווה",
       "districtNameCbs": "המרכז",
       "cityCount": 54,
-      "streetCount": 4557,
+      "streetCount": 4560,
       "populationSum": 828473
     },
     {
@@ -330,7 +330,7 @@
       "subDistrictName": "חיפה",
       "districtNameCbs": "חיפה",
       "cityCount": 25,
-      "streetCount": 3741,
+      "streetCount": 3753,
       "populationSum": 633254
     },
     {
@@ -378,7 +378,7 @@
       "subDistrictName": "ג'נין",
       "districtNameCbs": "אזור יהודה ושומרון",
       "cityCount": 5,
-      "streetCount": 121,
+      "streetCount": 122,
       "populationSum": 4318
     },
     {
@@ -461,7 +461,7 @@
       "labelHe": "קיבוץ",
       "shortLabelHe": "קיבוץ",
       "countInPackage": 266,
-      "streetCount": 1540,
+      "streetCount": 1586,
       "topStreetNames": [
         {
           "nameHe": "בית ראשון במולדת",
@@ -510,7 +510,7 @@
       "labelHe": "יישוב קהילתי",
       "shortLabelHe": "יישוב קהילתי",
       "countInPackage": 109,
-      "streetCount": 1417,
+      "streetCount": 1418,
       "topStreetNames": [
         {
           "nameHe": "הזית",
@@ -559,7 +559,7 @@
       "labelHe": "עיר (2,000–4,999)",
       "shortLabelHe": "עיר (לפי גודל)",
       "countInPackage": 56,
-      "streetCount": 1960,
+      "streetCount": 1961,
       "topStreetNames": [
         {
           "nameHe": "הזית",
@@ -951,7 +951,7 @@
       "labelHe": "יישוב כפרי אחר (לא יהודי)",
       "shortLabelHe": "כפרי אחר",
       "countInPackage": 27,
-      "streetCount": 262,
+      "streetCount": 290,
       "topStreetNames": [
         {
           "nameHe": "רח 14",
@@ -974,6 +974,10 @@
           "localityCount": 3
         },
         {
+          "nameHe": "אבו בכר אלסדיק",
+          "localityCount": 2
+        },
+        {
           "nameHe": "אל ביידר",
           "localityCount": 2
         },
@@ -986,11 +990,7 @@
           "localityCount": 2
         },
         {
-          "nameHe": "ברקוק",
-          "localityCount": 2
-        },
-        {
-          "nameHe": "רח 1",
+          "nameHe": "אלסלאם",
           "localityCount": 2
         }
       ]
@@ -1000,22 +1000,34 @@
       "labelHe": "עיר ערבית לא־תושבית (2,000–4,999)",
       "shortLabelHe": "עיר (ערבית/בדואית)",
       "countInPackage": 26,
-      "streetCount": 614,
+      "streetCount": 666,
       "topStreetNames": [
         {
           "nameHe": "אלזיתון",
           "localityCount": 6
         },
         {
+          "nameHe": "אבן סינא",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "אלביאדר",
+          "localityCount": 5
+        },
+        {
           "nameHe": "אליאסמין",
           "localityCount": 5
         },
         {
-          "nameHe": "אבן סינא",
+          "nameHe": "אלסלאם",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "אלאנואר",
           "localityCount": 4
         },
         {
-          "nameHe": "אלביאדר",
+          "nameHe": "אלעין",
           "localityCount": 4
         },
         {
@@ -1028,18 +1040,6 @@
         },
         {
           "nameHe": "אלבוסתאן",
-          "localityCount": 3
-        },
-        {
-          "nameHe": "אלורוד",
-          "localityCount": 3
-        },
-        {
-          "nameHe": "אלנח'יל",
-          "localityCount": 3
-        },
-        {
-          "nameHe": "אלסלאם",
           "localityCount": 3
         }
       ]
@@ -1343,7 +1343,7 @@
       "labelHe": "עיר (100,000+ תושבים)",
       "shortLabelHe": "עיר (לפי גודל)",
       "countInPackage": 8,
-      "streetCount": 10278,
+      "streetCount": 10284,
       "topStreetNames": [
         {
           "nameHe": "אבן גבירול",

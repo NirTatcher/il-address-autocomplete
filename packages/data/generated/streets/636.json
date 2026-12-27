@@ -8,6 +8,16 @@
     ]
   },
   {
+    "code": 120,
+    "nameHe": "אלאמל",
+    "aliases": []
+  },
+  {
+    "code": 121,
+    "nameHe": "אלאנואר",
+    "aliases": []
+  },
+  {
     "code": 114,
     "nameHe": "אלאנסר",
     "aliases": [
@@ -20,6 +30,11 @@
     "aliases": [
       "אל ביאדר"
     ]
+  },
+  {
+    "code": 122,
+    "nameHe": "אלחרוב",
+    "aliases": []
   },
   {
     "code": 113,
@@ -61,11 +76,26 @@
     ]
   },
   {
+    "code": 119,
+    "nameHe": "אלסלאם",
+    "aliases": []
+  },
+  {
+    "code": 118,
+    "nameHe": "אלפארוק",
+    "aliases": []
+  },
+  {
     "code": 112,
     "nameHe": "אלקדס",
     "aliases": [
       "אל קדס"
     ]
+  },
+  {
+    "code": 123,
+    "nameHe": "אלרואבי",
+    "aliases": []
   },
   {
     "code": 116,

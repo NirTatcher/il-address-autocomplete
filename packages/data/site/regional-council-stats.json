@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T01:30:37.764Z",
+  "generatedAt": "2026-12-27T01:30:35.333Z",
   "summary": {
     "unaffiliatedCount": 233,
     "regionalCouncilCount": 54,
@@ -450,7 +450,7 @@
       "regionName": "ג'נין",
       "cityCount": 48,
       "citiesWithStreets": 48,
-      "streetCount": 448,
+      "streetCount": 449,
       "cbsPopulationSum": 46698,
       "cbsPopulationCityCount": 25,
       "topStreetNames": [
@@ -581,6 +581,12 @@
           "regionName": "טול כרם"
         },
         {
+          "code": 3569,
+          "nameHe": "מבוא דותן",
+          "streetCount": 12,
+          "regionName": "ג'נין"
+        },
+        {
           "code": 3768,
           "nameHe": "פדואל",
           "streetCount": 12,
@@ -591,12 +597,6 @@
           "nameHe": "רחלים",
           "streetCount": 12,
           "regionName": "שכם"
-        },
-        {
-          "code": 3569,
-          "nameHe": "מבוא דותן",
-          "streetCount": 11,
-          "regionName": "ג'נין"
         },
         {
           "code": 3717,
@@ -2244,10 +2244,18 @@
       "regionName": "עפולה",
       "cityCount": 33,
       "citiesWithStreets": 33,
-      "streetCount": 272,
+      "streetCount": 352,
       "cbsPopulationSum": 34029,
       "cbsPopulationCityCount": 32,
       "topStreetNames": [
+        {
+          "nameHe": "אלסלאם",
+          "localityCount": 5
+        },
+        {
+          "nameHe": "אלאנואר",
+          "localityCount": 4
+        },
         {
           "nameHe": "הזית",
           "localityCount": 4
@@ -2255,6 +2263,14 @@
         {
           "nameHe": "השקד",
           "localityCount": 4
+        },
+        {
+          "nameHe": "אלביאדר",
+          "localityCount": 3
+        },
+        {
+          "nameHe": "אלעין",
+          "localityCount": 3
         },
         {
           "nameHe": "הגלבוע",
@@ -2271,22 +2287,6 @@
         {
           "nameHe": "נורית",
           "localityCount": 3
-        },
-        {
-          "nameHe": "נרקיס",
-          "localityCount": 3
-        },
-        {
-          "nameHe": "רקפת",
-          "localityCount": 3
-        },
-        {
-          "nameHe": "אורן",
-          "localityCount": 2
-        },
-        {
-          "nameHe": "אלביאדר",
-          "localityCount": 2
         }
       ],
       "cities": [
@@ -2297,9 +2297,33 @@
           "regionName": "עפולה"
         },
         {
+          "code": 497,
+          "nameHe": "טייבה (בעמק)",
+          "streetCount": 27,
+          "regionName": "עפולה"
+        },
+        {
+          "code": 524,
+          "nameHe": "נאעורה",
+          "streetCount": 27,
+          "regionName": "עפולה"
+        },
+        {
           "code": 1274,
           "nameHe": "גן נר",
           "streetCount": 25,
+          "regionName": "עפולה"
+        },
+        {
+          "code": 636,
+          "nameHe": "צנדלה",
+          "streetCount": 24,
+          "regionName": "עפולה"
+        },
+        {
+          "code": 547,
+          "nameHe": "טמרה (יזרעאל)",
+          "streetCount": 23,
           "regionName": "עפולה"
         },
         {
@@ -2317,12 +2341,6 @@
         {
           "code": 833,
           "nameHe": "נורית",
-          "streetCount": 18,
-          "regionName": "עפולה"
-        },
-        {
-          "code": 636,
-          "nameHe": "צנדלה",
           "streetCount": 18,
           "regionName": "עפולה"
         },
@@ -2423,18 +2441,6 @@
           "regionName": "עפולה"
         },
         {
-          "code": 497,
-          "nameHe": "טייבה (בעמק)",
-          "streetCount": 1,
-          "regionName": "עפולה"
-        },
-        {
-          "code": 547,
-          "nameHe": "טמרה (יזרעאל)",
-          "streetCount": 1,
-          "regionName": "עפולה"
-        },
-        {
           "code": 452,
           "nameHe": "יזרעאל",
           "streetCount": 1,
@@ -2449,12 +2455,6 @@
         {
           "code": 2054,
           "nameHe": "מיטב",
-          "streetCount": 1,
-          "regionName": "עפולה"
-        },
-        {
-          "code": 524,
-          "nameHe": "נאעורה",
           "streetCount": 1,
           "regionName": "עפולה"
         },
@@ -6990,7 +6990,7 @@
       "regionName": "חיפה",
       "cityCount": 15,
       "citiesWithStreets": 15,
-      "streetCount": 247,
+      "streetCount": 259,
       "cbsPopulationSum": 13507,
       "cbsPopulationCityCount": 14,
       "topStreetNames": [
@@ -7039,7 +7039,7 @@
         {
           "code": 96,
           "nameHe": "יגור",
-          "streetCount": 66,
+          "streetCount": 77,
           "regionName": "חיפה"
         },
         {
@@ -7049,14 +7049,14 @@
           "regionName": "חיפה"
         },
         {
-          "code": 278,
-          "nameHe": "אושה",
-          "streetCount": 34,
+          "code": 1284,
+          "nameHe": "נופית",
+          "streetCount": 35,
           "regionName": "חיפה"
         },
         {
-          "code": 1284,
-          "nameHe": "נופית",
+          "code": 278,
+          "nameHe": "אושה",
           "streetCount": 34,
           "regionName": "חיפה"
         },
@@ -7950,7 +7950,7 @@
       "regionName": "עפולה",
       "cityCount": 13,
       "citiesWithStreets": 13,
-      "streetCount": 70,
+      "streetCount": 105,
       "cbsPopulationSum": 12643,
       "cbsPopulationCityCount": 13,
       "topStreetNames": [
@@ -7971,6 +7971,10 @@
           "localityCount": 2
         },
         {
+          "nameHe": "שביל החלב",
+          "localityCount": 2
+        },
+        {
           "nameHe": "אגרא",
           "localityCount": 1
         },
@@ -7987,11 +7991,7 @@
           "localityCount": 1
         },
         {
-          "nameHe": "גבעת המגדל",
-          "localityCount": 1
-        },
-        {
-          "nameHe": "גבעת עוז",
+          "nameHe": "בית ראשונים",
           "localityCount": 1
         }
       ],
@@ -8003,9 +8003,21 @@
           "regionName": "עפולה"
         },
         {
+          "code": 335,
+          "nameHe": "רמת השופט",
+          "streetCount": 22,
+          "regionName": "עפולה"
+        },
+        {
           "code": 241,
           "nameHe": "יקנעם (מושבה)",
           "streetCount": 17,
+          "regionName": "עפולה"
+        },
+        {
+          "code": 250,
+          "nameHe": "הזורע",
+          "streetCount": 16,
           "regionName": "עפולה"
         },
         {
@@ -8033,12 +8045,6 @@
           "regionName": "עפולה"
         },
         {
-          "code": 335,
-          "nameHe": "רמת השופט",
-          "streetCount": 2,
-          "regionName": "עפולה"
-        },
-        {
           "code": 682,
           "nameHe": "אליקים",
           "streetCount": 1,
@@ -8059,12 +8065,6 @@
         {
           "code": 300,
           "nameHe": "דליה",
-          "streetCount": 1,
-          "regionName": "עפולה"
-        },
-        {
-          "code": 250,
-          "nameHe": "הזורע",
           "streetCount": 1,
           "regionName": "עפולה"
         },

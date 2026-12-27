@@ -1,5 +1,82 @@
 [
   {
+    "code": 103,
+    "nameHe": "אבו בכר אלסדיק",
+    "aliases": []
+  },
+  {
+    "code": 114,
+    "nameHe": "אבן אלהיתם",
+    "aliases": []
+  },
+  {
+    "code": 115,
+    "nameHe": "אלאקסא",
+    "aliases": []
+  },
+  {
+    "code": 116,
+    "nameHe": "אלבסאתין",
+    "aliases": []
+  },
+  {
+    "code": 109,
+    "nameHe": "אלסלאם",
+    "aliases": []
+  },
+  {
+    "code": 112,
+    "nameHe": "אלסנאבל",
+    "aliases": []
+  },
+  {
+    "code": 117,
+    "nameHe": "אלעין",
+    "aliases": []
+  },
+  {
+    "code": 104,
+    "nameHe": "אלקאסמי",
+    "aliases": []
+  },
+  {
+    "code": 105,
+    "nameHe": "אלקודס",
+    "aliases": []
+  },
+  {
+    "code": 113,
+    "nameHe": "אלראזי",
+    "aliases": []
+  },
+  {
+    "code": 120,
+    "nameHe": "אלשורפא",
+    "aliases": []
+  },
+  {
+    "code": 111,
+    "nameHe": "אלשפא",
+    "aliases": []
+  },
+  {
+    "code": 108,
+    "nameHe": "המסגד",
+    "aliases": [
+      "אלמסגד"
+    ]
+  },
+  {
+    "code": 106,
+    "nameHe": "חאלד בן אלואליד",
+    "aliases": []
+  },
+  {
+    "code": 121,
+    "nameHe": "טיור אלגנה",
+    "aliases": []
+  },
+  {
     "code": 9000,
     "nameHe": "טמרה (יזרעאל)",
     "aliases": [
@@ -8,5 +85,40 @@
       "טמרה(יזרעאל)",
       "תמרה יזרעאל"
     ]
+  },
+  {
+    "code": 107,
+    "nameHe": "יוסף אלסדיק",
+    "aliases": []
+  },
+  {
+    "code": 118,
+    "nameHe": "מכה",
+    "aliases": []
+  },
+  {
+    "code": 119,
+    "nameHe": "סלאח אלדין",
+    "aliases": []
+  },
+  {
+    "code": 122,
+    "nameHe": "עבד אלקאדר אלגילאני",
+    "aliases": []
+  },
+  {
+    "code": 101,
+    "nameHe": "עומר בן אלח'טאב",
+    "aliases": []
+  },
+  {
+    "code": 102,
+    "nameHe": "עותמאן בן עפאן",
+    "aliases": []
+  },
+  {
+    "code": 110,
+    "nameHe": "עמר אבן אל עאץ",
+    "aliases": []
   }
 ]
