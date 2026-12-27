@@ -2,9 +2,16 @@ import { cityPageUrl, streetPageUrl } from "./data-urls";
 import { displayHebrew, escapeHtml, hebrewLabelHtml } from "./hebrew-display";
 import type { SyncStreetDelta } from "./sync-delta";
 
+export type SyncStreetRename = {
+  code: number;
+  nameHeBefore: string;
+  nameHeAfter: string;
+};
+
 export type ChangelogRenderOptions = {
   streetsAddedByCity?: Record<string, SyncStreetDelta[]>;
   streetsRemovedByCity?: Record<string, SyncStreetDelta[]>;
+  streetsRenamedByCity?: Record<string, SyncStreetRename[]>;
 };
 
 function deltaBadge(delta: number, suffix?: string): string {
@@ -173,6 +180,36 @@ function gainedTableHtml(rows: string[]): string {
   </div>`;
 }
 
+function renamedTableHtml(rows: string[]): string {
+  return `<div class="table-wrap">
+    <table class="data-table changelog-deltas changelog-deltas--renamed">
+      <thead><tr><th>יישוב</th><th>קוד רחוב</th><th>שם רשמי</th></tr></thead>
+      <tbody>${rows.join("")}</tbody>
+    </table>
+  </div>`;
+}
+
+function parseCityRenameRow(line: string): string | null {
+  const m = line.match(/^(.+?) \(קוד (\d+)\): רחוב (\d+) — (.+?) ← (.+)$/);
+  if (!m) return null;
+  const [, cityName, cityCode, streetCode, before, after] = m;
+  const codeNum = Number(cityCode);
+  const streetNum = Number(streetCode);
+  const cityHref = cityPageUrl(codeNum);
+  const streetHref = streetPageUrl(after!);
+  return `<tr>
+    <td class="changelog-delta__city">
+      <a class="changelog-delta__link" href="${cityHref}">${hebrewLabelHtml(cityName!)}</a>
+      <a class="changelog-delta__code" href="${cityHref}" dir="ltr">${codeNum}</a>
+    </td>
+    <td dir="ltr">${streetNum}</td>
+    <td>
+      <span class="changelog-street-renamed">${hebrewLabelHtml(before!)}</span>
+      → <a href="${streetHref}">${hebrewLabelHtml(after!)}</a>
+    </td>
+  </tr>`;
+}
+
 /** Top-of-entry bullets only (ערים / רחובות / קבצים) — for overview teaser. */
 export function renderChangelogSummaryKpis(body: string): string {
   const summaryKpis: string[] = [];
@@ -195,9 +232,10 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
   let inList = false;
   let deltaRows: string[] | null = null;
   let gainedRows: string[] | null = null;
+  let renamedRows: string[] | null = null;
   let addedChips: string[] | null = null;
 
-  type Section = "summary" | "count" | "added" | "gained" | "other" | "skip";
+  type Section = "summary" | "count" | "added" | "gained" | "renamed" | "other" | "skip";
   let section: Section = "summary";
 
   const isRedundantStatsSection = (title: string): boolean =>
@@ -237,6 +275,15 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
     gainedRows = null;
   };
 
+  const flushRenamedTable = () => {
+    if (!renamedRows || renamedRows.length === 0) {
+      renamedRows = null;
+      return;
+    }
+    parts.push(renamedTableHtml(renamedRows));
+    renamedRows = null;
+  };
+
   const flushAddedChips = () => {
     if (!addedChips || addedChips.length === 0) {
       addedChips = null;
@@ -250,6 +297,7 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
     closeList();
     flushDeltaTable();
     flushGainedTable();
+    flushRenamedTable();
     flushAddedChips();
     if (section === "summary") flushSummary();
   };
@@ -285,6 +333,12 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
       if (title.includes("קיבלו רחובות") || title.includes("gained streets")) {
         section = "gained";
         gainedRows = [];
+        parts.push(`<h3 class="changelog-section__title">${heading}</h3>`);
+        continue;
+      }
+      if (title.includes("שינוי שם רחוב") || title.includes("Street renamed")) {
+        section = "renamed";
+        renamedRows = [];
         parts.push(`<h3 class="changelog-section__title">${heading}</h3>`);
         continue;
       }
@@ -333,6 +387,14 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
         }
       }
 
+      if (section === "renamed" && renamedRows) {
+        const row = parseCityRenameRow(bullet);
+        if (row) {
+          renamedRows.push(row);
+          continue;
+        }
+      }
+
       if (!inList) {
         parts.push('<ul class="changelog-fallback-list">');
         inList = true;
@@ -357,6 +419,7 @@ export function renderChangelogBodyRich(body: string, options?: ChangelogRenderO
   flushSummary();
   flushDeltaTable();
   flushGainedTable();
+  flushRenamedTable();
   flushAddedChips();
   closeList();
 

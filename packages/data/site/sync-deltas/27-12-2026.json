@@ -561,5 +561,21 @@
       }
     ]
   },
-  "streetsRemovedByCity": {}
+  "streetsRemovedByCity": {},
+  "streetsRenamedByCity": {
+    "157": [
+      {
+        "code": 119,
+        "nameHeBefore": "השזיף",
+        "nameHeAfter": "השיזף"
+      }
+    ],
+    "6900": [
+      {
+        "code": 429,
+        "nameHeBefore": "סירני",
+        "nameHeAfter": "אנצו ועדה סרני"
+      }
+    ]
+  }
 }
