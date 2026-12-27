@@ -11,6 +11,10 @@ export type SiteSyncDelta = {
   citiesAdded: number[];
   streetsAddedByCity: Record<string, { code: number; nameHe: string }[]>;
   streetsRemovedByCity?: Record<string, { code: number; nameHe: string }[]>;
+  streetsRenamedByCity?: Record<
+    string,
+    { code: number; nameHeBefore: string; nameHeAfter: string }[]
+  >;
 };
 
 export const syncDeltasByDate: Record<string, SiteSyncDelta> = {

@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import type { BuiltCity } from "../src/types.ts";
+import type { SyncStreetRename } from "./sync-delta.ts";
 import { CHANGELOG_PATH, SYNC_SUMMARY_PATH } from "./utils.ts";
 
 const MAX_LISTED = 40;
@@ -18,6 +19,7 @@ export type SyncSummaryInput = {
   generatedAtDate: string;
   /** Street-only city_codes — not treated as add/remove from the official package list in changelog copy */
   orphanStreetCityCodes?: number[];
+  streetsRenamedByCity?: Record<string, SyncStreetRename[]>;
 };
 
 function formatCountChange(
@@ -181,13 +183,33 @@ export function buildSyncChangeBullets(input: SyncSummaryInput): string {
     );
   }
 
+  const renamedByCity = input.streetsRenamedByCity ?? {};
+  const renamedLines: string[] = [];
+  for (const [cityKey, rows] of Object.entries(renamedByCity)) {
+    const cityCode = Number(cityKey);
+    for (const row of rows) {
+      renamedLines.push(
+        `- ${cityLabel(cityCode, byCode)}: רחוב ${row.code} — ${row.nameHeBefore} ← ${row.nameHeAfter}`,
+      );
+    }
+  }
+  renamedLines.sort((a, b) => a.localeCompare(b, "he"));
+  if (renamedLines.length > 0) {
+    lines.push(
+      "",
+      `### שינוי שם רחוב רשמי — אותו קוד (${renamedLines.length})`,
+    );
+    lines.push(...formatLimitedList(renamedLines));
+  }
+
   if (
     previous != null &&
     citiesAdded.length === 0 &&
     citiesRemoved.length === 0 &&
     gainedStreets.length === 0 &&
     lostStreets.length === 0 &&
-    countChanges.length === 0
+    countChanges.length === 0 &&
+    renamedLines.length === 0
   ) {
     lines.push(
       "",

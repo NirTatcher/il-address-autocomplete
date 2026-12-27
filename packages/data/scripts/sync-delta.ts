@@ -9,6 +9,12 @@ export type SyncStreetDelta = {
   nameHe: string;
 };
 
+export type SyncStreetRename = {
+  code: number;
+  nameHeBefore: string;
+  nameHeAfter: string;
+};
+
 export type SyncDeltaLatest = {
   syncDate: string;
   citiesAdded: number[];
@@ -16,6 +22,8 @@ export type SyncDeltaLatest = {
   streetsAddedByCity: Record<string, SyncStreetDelta[]>;
   /** Keys are city codes; streets removed vs previous built snapshot. */
   streetsRemovedByCity: Record<string, SyncStreetDelta[]>;
+  /** Keys are city codes; official street name change on the same gov code. */
+  streetsRenamedByCity?: Record<string, SyncStreetRename[]>;
 };
 
 function streetKeys(streets: BuiltStreet[]): Set<number> {
@@ -38,6 +46,23 @@ function diffRemovedStreets(previous: BuiltStreet[], next: BuiltStreet[]): SyncS
     .sort((a, b) => a.nameHe.localeCompare(b.nameHe, "he"));
 }
 
+function diffRenamedStreets(previous: BuiltStreet[], next: BuiltStreet[]): SyncStreetRename[] {
+  const nextByCode = new Map(next.map((s) => [s.code, s]));
+  const out: SyncStreetRename[] = [];
+  for (const prev of previous) {
+    const n = nextByCode.get(prev.code);
+    if (!n) continue;
+    if (prev.nameHe === n.nameHe) continue;
+    out.push({
+      code: prev.code,
+      nameHeBefore: prev.nameHe,
+      nameHeAfter: n.nameHe,
+    });
+  }
+  out.sort((a, b) => a.code - b.code);
+  return out;
+}
+
 async function loadCityStreets(cityCode: number): Promise<BuiltStreet[]> {
   try {
     return await readJsonFile<BuiltStreet[]>(path.join(STREETS_DIR, `${cityCode}.json`));
@@ -55,6 +80,7 @@ export async function computeSyncDeltaLatest(
 ): Promise<SyncDeltaLatest> {
   const streetsAddedByCity: Record<string, SyncStreetDelta[]> = {};
   const streetsRemovedByCity: Record<string, SyncStreetDelta[]> = {};
+  const streetsRenamedByCity: Record<string, SyncStreetRename[]> = {};
 
   const prevCityCodes = new Set(Object.keys(previous?.streetCountByCity ?? {}).map(Number));
   const nextCityCodes = new Set(Object.keys(nextStreetCountByCity).map(Number));
@@ -63,14 +89,17 @@ export async function computeSyncDeltaLatest(
   for (const cityCode of candidateCodes) {
     const before = previous?.streetCountByCity[String(cityCode)] ?? 0;
     const after = nextStreetCountByCity[String(cityCode)] ?? 0;
-    if (after === before) continue;
+    if (after === 0 && before === 0) continue;
 
     const prevStreets = await loadCityStreets(cityCode);
     const nextStreets = await loadCityStreets(cityCode);
     const added = diffAddedStreets(prevStreets, nextStreets);
     const removed = diffRemovedStreets(prevStreets, nextStreets);
+    const renamed = diffRenamedStreets(prevStreets, nextStreets);
+    if (added.length === 0 && removed.length === 0 && renamed.length === 0) continue;
     if (added.length > 0) streetsAddedByCity[String(cityCode)] = added;
     if (removed.length > 0) streetsRemovedByCity[String(cityCode)] = removed;
+    if (renamed.length > 0) streetsRenamedByCity[String(cityCode)] = renamed;
   }
 
   return {
@@ -78,6 +107,7 @@ export async function computeSyncDeltaLatest(
     citiesAdded: [...citiesAdded].sort((a, b) => a - b),
     streetsAddedByCity,
     streetsRemovedByCity,
+    ...(Object.keys(streetsRenamedByCity).length > 0 ? { streetsRenamedByCity } : {}),
   };
 }
 
@@ -90,6 +120,7 @@ export function computeSyncDeltaFromMaps(
 ): SyncDeltaLatest {
   const streetsAddedByCity: Record<string, SyncStreetDelta[]> = {};
   const streetsRemovedByCity: Record<string, SyncStreetDelta[]> = {};
+  const streetsRenamedByCity: Record<string, SyncStreetRename[]> = {};
 
   const cityCodes = new Set<number>([
     ...previousStreetsByCity.keys(),
@@ -103,16 +134,15 @@ export function computeSyncDeltaFromMaps(
     const prevLoaded = previousStreetsByCity.has(cityCode);
     const prevStreets = previousStreetsByCity.get(cityCode) ?? [];
 
-    // Build only loads previous street JSON for changed cities — skip the rest.
-    if (!prevLoaded && before === after) continue;
     if (!prevLoaded) continue;
-
-    if (after === before && prevStreets.length === nextStreets.length) continue;
 
     const added = diffAddedStreets(prevStreets, nextStreets);
     const removed = diffRemovedStreets(prevStreets, nextStreets);
+    const renamed = diffRenamedStreets(prevStreets, nextStreets);
+    if (added.length === 0 && removed.length === 0 && renamed.length === 0) continue;
     if (added.length > 0) streetsAddedByCity[String(cityCode)] = added;
     if (removed.length > 0) streetsRemovedByCity[String(cityCode)] = removed;
+    if (renamed.length > 0) streetsRenamedByCity[String(cityCode)] = renamed;
   }
 
   return {
@@ -120,6 +150,7 @@ export function computeSyncDeltaFromMaps(
     citiesAdded: [...citiesAdded].sort((a, b) => a - b),
     streetsAddedByCity,
     streetsRemovedByCity,
+    ...(Object.keys(streetsRenamedByCity).length > 0 ? { streetsRenamedByCity } : {}),
   };
 }
 
@@ -155,6 +186,10 @@ export type SiteSyncDelta = {
   citiesAdded: number[];
   streetsAddedByCity: Record<string, { code: number; nameHe: string }[]>;
   streetsRemovedByCity?: Record<string, { code: number; nameHe: string }[]>;
+  streetsRenamedByCity?: Record<
+    string,
+    { code: number; nameHeBefore: string; nameHeAfter: string }[]
+  >;
 };
 
 export const syncDeltasByDate: Record<string, SiteSyncDelta> = {

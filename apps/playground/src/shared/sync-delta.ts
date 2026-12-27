@@ -7,11 +7,18 @@ export type SyncStreetDelta = {
   nameHe: string;
 };
 
+export type SyncStreetRename = {
+  code: number;
+  nameHeBefore: string;
+  nameHeAfter: string;
+};
+
 export type SyncDeltaLatest = {
   syncDate: string;
   citiesAdded: number[];
   streetsAddedByCity: Record<string, SyncStreetDelta[]>;
   streetsRemovedByCity?: Record<string, SyncStreetDelta[]>;
+  streetsRenamedByCity?: Record<string, SyncStreetRename[]>;
 };
 
 const delta = syncDelta as SyncDeltaLatest;
@@ -54,6 +61,7 @@ function changelogOptionsFromDelta(archived: SyncDeltaLatest): ChangelogRenderOp
   return {
     streetsAddedByCity: archived.streetsAddedByCity,
     streetsRemovedByCity: archived.streetsRemovedByCity ?? {},
+    streetsRenamedByCity: archived.streetsRenamedByCity,
   };
 }
 

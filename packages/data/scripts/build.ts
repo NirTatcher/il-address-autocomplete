@@ -410,6 +410,25 @@ async function main(): Promise<void> {
         previousStreetsByCity.set(cityCode, []);
       }
     }
+    // Same street count — still diff for official renames on the same code.
+    for (const key of new Set([
+      ...Object.keys(previousBuilt.streetCountByCity),
+      ...Object.keys(streetCountByCity),
+    ])) {
+      const cityCode = Number(key);
+      if (previousStreetsByCity.has(cityCode)) continue;
+      const before = previousBuilt.streetCountByCity[key] ?? 0;
+      const after = streetCountByCity[key] ?? 0;
+      if (before !== after || before === 0) continue;
+      try {
+        const prev = await readJsonFile<BuiltStreet[]>(
+          path.join(STREETS_DIR, `${cityCode}.json`),
+        );
+        previousStreetsByCity.set(cityCode, prev);
+      } catch {
+        previousStreetsByCity.set(cityCode, []);
+      }
+    }
   }
   const generatedAt = maxGovSourceLastModified(sources);
   const generatedAtDate = formatGovSyncDate(generatedAt);
@@ -456,6 +475,7 @@ async function main(): Promise<void> {
     nextUniqueStreetCount: uniqueStreetCount,
     generatedAtDate,
     orphanStreetCityCodes: orphanStreetCityCodes.map((o) => o.code),
+    streetsRenamedByCity: syncDelta.streetsRenamedByCity,
   });
 
   await writeSyncDeltaLatest(syncDelta);
